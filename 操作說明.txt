@@ -11,7 +11,7 @@ Neuro、Evil 和烏龜 Vedal 會在你的桌面上走動、聊天、跳舞、唱
 1. 打開 https://github.com/Weiwei1129/NeuroPet/releases/latest （不用註冊帳號）
 2. 往下找到「Assets」，沒展開的話點一下。
 3. 下載 NeuroPet.zip.001 和 NeuroPet.zip.002，兩個都要，共約 2.4 GB。放在同一個資料夾，不要改檔名。
-   已經有桌寵的話，只要下載 NeuroPet_update.zip（73 MB），直接看「五、更新到新版」。
+   已經有桌寵的話，只要下載 NeuroPet_update.zip（204 MB），直接看「五、更新到新版」。
    不要下載「Source code」，那個裡面沒有桌寵。
 
 
@@ -41,7 +41,10 @@ Neuro、Evil 和烏龜 Vedal 會在你的桌面上走動、聊天、跳舞、唱
 
 
 【四、唱歌】
-安裝包裡沒有附歌，有兩種方法：
+裡面已經有 14 首 Neuro 和 Evil 的原創曲：右鍵 → 唱歌，選一首就會唱。
+歌詞第一次唱的時候會自己上網找，沒連網就沒有歌詞。
+
+想加別的歌，有兩種方法：
 
 從網站點歌
 1. 右鍵 → 唱歌 →「從網站點歌…」
@@ -53,8 +56,7 @@ Neuro、Evil 和烏龜 Vedal 會在你的桌面上走動、聊天、跳舞、唱
    Neuro - 歌名.mp3、Evil - 歌名.mp3、Neuro & Evil - 歌名.mp3（合唱）、
    Neuro & Vedal - 歌名.mp3（烏龜在她頭上一起唱）
 3. 右鍵 → 唱歌，就會看到。不用重開。
-songs 裡已經有 17 首歌的節拍檔（.sing），mp3 檔名跟它一模一樣就會用上，
-例如 Neuro - LIFE.sing 配 Neuro - LIFE.mp3。更詳細的寫在 songs 裡的「把歌放這裡.txt」。
+更詳細的寫在 songs 裡的「把歌放這裡.txt」。
 
 停下來：打「別唱了」。
 燈光、歌詞、在哪裡唱：右鍵 → 設定 → 語音 → 唱歌。
