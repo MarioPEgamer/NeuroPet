@@ -13,11 +13,12 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ## 已經有桌寵，只要更新
 
-下載 `NeuroPet_update.zip`（73 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定和記憶會留著。
+下載 `NeuroPet_update.zip`（204 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定和記憶會留著。
 
 ## 說明
 
 - [操作說明](https://github.com/Weiwei1129/NeuroPet/blob/main/操作說明.txt)：下載、安裝、怎麼玩、更新、遇到問題
+- 裡面已經有 14 首原創曲：右鍵 → 唱歌
 - [放歌說明](https://github.com/Weiwei1129/NeuroPet/blob/main/放歌說明.txt)：怎麼把歌放進去、檔名怎麼取
 
 ## Install (Windows 10 / 11)
