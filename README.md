@@ -27,3 +27,9 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 3. Open the `NeuroPet` folder and start `Start.bat`.
 
 Already have it? Download `NeuroPet_update.zip`, close the pet, and copy the files over your `NeuroPet` folder.
+
+## 授權 / Credits
+
+粉絲自製，不可商用。角色圖、引擎、聲音、字體和模型是別人的作品，列在安裝包的 `LICENSES` 資料夾；設定畫面的插圖版權屬於各位原作者。原作者如果希望移除，請開 Issue 告訴我。
+
+Fan-made and non-commercial. Character art, engine, voices, fonts and models belong to their authors; see `LICENSES` in the package. The illustrations in the settings belong to their artists. If you are one of them and want yours removed, please open an issue.
