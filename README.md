@@ -28,8 +28,21 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 Already have it? Download `NeuroPet_update.zip`, close the pet, and copy the files over your `NeuroPet` folder.
 
-## 授權 / Credits
+## 致謝 / Credits
 
-粉絲自製，不可商用。角色圖、引擎、聲音、字體和模型是別人的作品，列在安裝包的 `LICENSES` 資料夾；設定畫面的插圖版權屬於各位原作者。原作者如果希望移除，請開 Issue 告訴我。
+- 角色圖：[Paccha](https://linktr.ee/paccha_)（Neuron、Eviling、Weuron）、[Moneka](https://linktr.ee/monikaphobia)（Tuteling、Vedaling）
+- 參考的專案：[NeurolingsCE-Qt](https://github.com/qingchenyouforcc/NeurolingsCE-Qt)（轻尘呦）、[web-mascot](https://github.com/CommentOut64/web-mascot)（CommentOut64）、[Shijima-Qt](https://github.com/pixelomer/Shijima-Qt)（pixelomer）
+- 引擎：[Shimeji-ee](https://kilkakon.com/shimeji)（Kilkakon）、[Shimeji](http://www.group-finity.com/Shimeji/)（Group Finity）
+- 語音：[NeoTTS](https://github.com/CommentOut64/neo-tts)（CommentOut64）、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)（RVC-Boss）、聲音模型 XiaoYuanAI
 
-Fan-made and non-commercial. Character art, engine, voices, fonts and models belong to their authors; see `LICENSES` in the package. The illustrations in the settings belong to their artists. If you are one of them and want yours removed, please open an issue.
+完整名單：[授權與來源](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
+
+## 授權 / Licence
+
+- **程式碼**（本專案新增和改寫的，在安裝包的 `source` 資料夾）：[GPL-3.0](LICENSE)
+- **角色圖**和由它們改畫的圖：[CC BY-NC-SA 4.0](licenses/art_CC-BY-NC-SA-4.0.txt)，**不可商用**
+- **視窗裡的插圖**：版權屬於各位原作者，不包含在本專案的授權裡
+
+整包不可商用或販售。再發布時請保留作者和授權資訊，不要冒充官方版本。非官方的同人作品，跟 Vedal 沒有關係。
+
+The code is GPL-3.0; the sprites are CC BY-NC-SA 4.0 (non-commercial); the illustrations belong to their artists. Keep the credits, do not sell it, and do not present it as official. If something of yours is in here and you want it removed, please open an issue.
