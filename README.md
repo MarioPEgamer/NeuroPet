@@ -35,6 +35,7 @@ Already have it? Download `NeuroPet_update.zip`, close the pet, and copy the fil
 - 角色圖：[Paccha](https://linktr.ee/paccha_)（Neuron、Eviling、Weuron）、[Moneka](https://linktr.ee/monikaphobia)（Tuteling、Vedaling）
 - 參考的專案：[NeurolingsCE-Qt](https://github.com/qingchenyouforcc/NeurolingsCE-Qt)（轻尘呦）、[web-mascot](https://github.com/CommentOut64/web-mascot)（CommentOut64）、[Shijima-Qt](https://github.com/pixelomer/Shijima-Qt)（pixelomer）
 - 引擎：[Shimeji-ee](https://kilkakon.com/shimeji)（Kilkakon）、[Shimeji](http://www.group-finity.com/Shimeji/)（Group Finity）
+- 特別感謝 [CommentOut64](https://github.com/CommentOut64)（@comment_out）：開發了桌寵用的 NeoTTS，也幫忙上傳百度網盤
 - 語音：[NeoTTS](https://github.com/CommentOut64/neo-tts)（CommentOut64）、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)（RVC-Boss）、聲音模型 XiaoYuanAI
 
 完整名單：[授權與來源](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
