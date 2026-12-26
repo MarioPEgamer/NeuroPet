@@ -1,0 +1,52 @@
+怎麼把歌放進來
+================================================
+(English: see the end of this file.)
+
+最簡單：在桌寵身上按右鍵 → 唱歌 →「從網站點歌…」，搜尋、按「唱」，歌會自己放進來。
+
+
+【放自己的 mp3】
+1. 把 mp3 貼到這個資料夾（NeuroPet\songs）。
+2. 改檔名，檔名決定誰唱。「-」前後都要有一個空格：
+
+   Neuro - 歌名.mp3             Neuro 唱
+   Evil - 歌名.mp3              Evil 唱
+   Neuro & Evil - 歌名.mp3      兩個合唱
+   Neuro & Vedal - 歌名.mp3     Neuro 唱，烏龜在她頭上一起唱
+   Evil & Vedal - 歌名.mp3      Evil 唱，烏龜在她頭上一起唱
+   歌名.mp3                     誰都可以唱
+
+3. 在桌寵身上按右鍵 → 唱歌，選那首歌。不用重開桌寵。
+   停下來：打「別唱了」。
+
+
+【這裡的 17 個 .sing 是什麼】
+是事先做好的節拍和嘴型。這裡沒有附歌（有版權），所以只有 .sing，沒有 mp3。
+mp3 的檔名跟 .sing 一模一樣就會用上，例如：
+   Neuro - LIFE.sing
+   Neuro - LIFE.mp3
+要是同一個版本的歌才會對得準。
+朋友直接傳給你的 mp3，檔名如果已經一樣，貼進來就好，不用改。
+
+
+【其他的歌】
+沒有 .sing 也能唱：第一次唱之前牠會先聽一遍，大約幾秒鐘，自己算出節拍和嘴型。
+
+
+【歌詞】
+放一個同名的 .lrc 就會顯示，例如 Neuro - 歌名.lrc；中文翻譯放在 Neuro - 歌名.zh-TW.lrc。
+沒放的話，檔名有寫誰唱的歌，牠會拿歌名去 lrclib.net（公開的歌詞庫）找一次，找得到就顯示。
+
+
+【選單裡看不到歌】
+- 檔案要直接放在 songs 裡，不要再包一層資料夾。
+- 確定是 .mp3，不是 .zip 或捷徑。
+
+
+ENGLISH
+Easiest: right-click the pet > Sing > From the site.
+Your own files: put the mp3 into this folder and name it after who sings: "Neuro - Title.mp3", "Evil - Title.mp3",
+"Neuro & Evil - Title.mp3" (both), "Neuro & Vedal - Title.mp3" (the turtle sings along on her head). Keep the spaces around "-".
+Then right-click the pet > Sing. No restart needed. No songs are included (copyright).
+The .sing files hold beats and mouth movements for 17 songs; they are used when the mp3 has exactly the same name.
+For lyrics put a .lrc file with the same name beside the song. Without one, the pet looks for the title once at lrclib.net.
