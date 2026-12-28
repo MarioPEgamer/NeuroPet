@@ -7,13 +7,13 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ## 第一次安裝（Windows 10 / 11）
 
-1. 下載 `NeuroPet.zip.001` 和 `NeuroPet.zip.002`，兩個都要，放在**同一個資料夾**，不要改檔名。
-2. 用 [7-Zip](https://www.7-zip.org/)（免費）或 WinRAR 解壓縮 **`.001`** 就好，`.002` 會自動一起解開。Windows 內建的解壓縮打不開分卷。
-3. 打開 `NeuroPet` 資料夾，點兩下 `Start.bat`。
+1. 下載 `NeuroPet_lite.zip`（815 MB），解壓縮到一個資料夾。Windows 內建的解壓縮就可以。
+2. 打開 `NeuroPet` 資料夾，點兩下 `Start.bat`。
+3. 第一次打開的視窗裡，可以按「安裝」補上小模型（想好好聊天）和即時語音，各約 1 GB。不裝也能玩，錄好的台詞和歌都有聲音。
 
 ## 已經有桌寵，只要更新
 
-下載 `NeuroPet_update.zip`（204 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定和記憶會留著。
+如果你的是 v2026.12.26-5，下載 `NeuroPet_update.zip`（178 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
 
 ## 說明
 
@@ -23,11 +23,11 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ## Install (Windows 10 / 11)
 
-1. Download `NeuroPet.zip.001` and `NeuroPet.zip.002`. You need both, in **the same folder**, with their names unchanged.
-2. Extract **`.001`** with [7-Zip](https://www.7-zip.org/) (free) or WinRAR; `.002` is read automatically. The extractor built into Windows cannot open split files.
-3. Open the `NeuroPet` folder and start `Start.bat`.
+1. Download `NeuroPet_lite.zip` (815 MB) and extract it; the extractor built into Windows is fine.
+2. Open the `NeuroPet` folder and start `Start.bat`.
+3. In the first window you can press Install to add the small language model and the live voice (about 1 GB each). The pet works without them: the recorded lines and the songs have sound.
 
-Already have it? Download `NeuroPet_update.zip`, close the pet, and copy the files over your `NeuroPet` folder.
+Already have v2026.12.26-5? Download `NeuroPet_update.zip` (178 MB), close the pet, and copy the files over your `NeuroPet` folder. Older versions: download `NeuroPet_lite.zip`.
 
 ## 致謝 / Credits
 
