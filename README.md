@@ -13,7 +13,7 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ## 已經有桌寵，只要更新
 
-如果你的是 v2026.12.26-5，下載 `NeuroPet_update.zip`（178 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
+如果你的是 v2026.12.28，下載 `NeuroPet_update.zip`（2.4 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
 
 ## 說明
 
@@ -27,7 +27,7 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 2. Open the `NeuroPet` folder and start `Start.bat`.
 3. In the first window you can press Install to add the small language model and the live voice (about 1 GB each). The pet works without them: the recorded lines and the songs have sound.
 
-Already have v2026.12.26-5? Download `NeuroPet_update.zip` (178 MB), close the pet, and copy the files over your `NeuroPet` folder. Older versions: download `NeuroPet_lite.zip`.
+Already have v2026.12.28? Download `NeuroPet_update.zip` (2.4 MB), close the pet, and copy the files over your `NeuroPet` folder. Older versions: download `NeuroPet_lite.zip`.
 
 ## 致謝 / Credits
 
