@@ -32,6 +32,7 @@ If yours is v2026.12.28, download `NeuroPet_update.zip` (2.4 MB). The file `READ
 - Engine: [Shimeji-ee](https://kilkakon.com/shimeji) (Kilkakon), [Shimeji](http://www.group-finity.com/Shimeji/) (Group Finity)
 - Special thanks to [CommentOut64](https://github.com/CommentOut64) (@comment_out), who made NeoTTS, the voice engine the pet uses, and also helped by uploading to Baidu Netdisk
 - Voice: [NeoTTS](https://github.com/CommentOut64/neo-tts) (CommentOut64), [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) (RVC-Boss), voice model by XiaoYuanAI
+- Code assistance: Claude (AI assistant by Anthropic)
 
 Full list: [Licence and credits](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
 
@@ -75,6 +76,7 @@ Neuro、Evil 和 Vedal 的桌面寵物（粉絲自製，非官方）。
 - 引擎：[Shimeji-ee](https://kilkakon.com/shimeji)（Kilkakon）、[Shimeji](http://www.group-finity.com/Shimeji/)（Group Finity）
 - 特別感謝 [CommentOut64](https://github.com/CommentOut64)（@comment_out）：開發了桌寵用的 NeoTTS，也幫忙上傳百度網盤
 - 語音：[NeoTTS](https://github.com/CommentOut64/neo-tts)（CommentOut64）、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)（RVC-Boss）、聲音模型 XiaoYuanAI
+- 程式碼協助：Claude（Anthropic 的 AI 助理）
 
 完整名單：[授權與來源](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
 
@@ -118,6 +120,7 @@ Neuro、Evil 和 Vedal 的桌面宠物（粉丝自制，非官方）。
 - 引擎：[Shimeji-ee](https://kilkakon.com/shimeji)（Kilkakon）、[Shimeji](http://www.group-finity.com/Shimeji/)（Group Finity）
 - 特别感谢 [CommentOut64](https://github.com/CommentOut64)（@comment_out）：开发了桌宠用的 NeoTTS，也帮忙上传百度网盘
 - 语音：[NeoTTS](https://github.com/CommentOut64/neo-tts)（CommentOut64）、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)（RVC-Boss）、声音模型 XiaoYuanAI
+- 代码协助：Claude（Anthropic 的 AI 助手）
 
 完整名单：[授权与来源](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
 
