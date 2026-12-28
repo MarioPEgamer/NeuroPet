@@ -16,7 +16,7 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ### Updating a pet you already have
 
-If yours is v2026.12.28, download `NeuroPet_update.zip` (2.4 MB). The file `README 怎麼更新` inside has the steps: close the pet, extract the zip, then copy the files into your `NeuroPet` folder and replace the old ones. Your settings, memories and playlists are kept. For older versions, download `NeuroPet_lite.zip`.
+If yours is v2026.12.28, download `NeuroPet_update.zip` (2.4 MB). The file `README 怎麼更新 How to update.txt` inside has the steps: close the pet, extract the zip, then copy the files into your `NeuroPet` folder and replace the old ones. Your settings, memories and playlists are kept. For older versions, download `NeuroPet_lite.zip`.
 
 ### Guides
 
