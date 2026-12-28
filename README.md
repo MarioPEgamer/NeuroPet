@@ -10,13 +10,15 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ### First install (Windows 10 / 11)
 
-1. Download `NeuroPet_lite.zip` (815 MB) and extract it to a folder. The extractor built into Windows is fine.
+1. Download `NeuroPet_lite.zip` (514 MB) and extract it to a folder. The extractor built into Windows is fine.
 2. Open the `NeuroPet` folder and double-click `Start.bat`.
 3. In the window that opens the first time, you can press Install to add the small language model (for proper chatting) and the live voice, about 1 GB each. The pet works without them: the recorded lines and the songs have sound.
 
 ### Updating a pet you already have
 
-If yours is v2026.12.28, download `NeuroPet_update.zip` (2.4 MB). The file `README 怎麼更新 How to update.txt` inside has the steps: close the pet, extract the zip, then copy the files into your `NeuroPet` folder and replace the old ones. Your settings, memories and playlists are kept. For older versions, download `NeuroPet_lite.zip`.
+From v2026.12.29 on, the pet tells you when there is a new version: press "Update now" and it does the rest. You can also look yourself: right-click → Settings → Basics → Check for updates.
+
+To get there from v2026.12.28 or v2026.12.28-2, update by hand one last time: download `NeuroPet_update.zip` (2.5 MB). The file `README 怎麼更新 How to update.txt` inside has the steps: close the pet, extract the zip, then copy the files into your `NeuroPet` folder and replace the old ones. Your settings, memories and playlists are kept. For older versions, download `NeuroPet_lite.zip`.
 
 ### Guides
 
@@ -54,13 +56,15 @@ Neuro、Evil 和 Vedal 的桌面寵物（粉絲自製，非官方）。
 
 ### 第一次安裝（Windows 10 / 11）
 
-1. 下載 `NeuroPet_lite.zip`（815 MB），解壓縮到一個資料夾。Windows 內建的解壓縮就可以。
+1. 下載 `NeuroPet_lite.zip`（514 MB），解壓縮到一個資料夾。Windows 內建的解壓縮就可以。
 2. 打開 `NeuroPet` 資料夾，點兩下 `Start.bat`。
 3. 第一次打開的視窗裡，可以按「安裝」補上小模型（想好好聊天）和即時語音，各約 1 GB。不裝也能玩，錄好的台詞和歌都有聲音。
 
 ### 已經有桌寵，只要更新
 
-如果你的是 v2026.12.28，下載 `NeuroPet_update.zip`（2.4 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
+v2026.12.29 以後，有新版本時桌寵會自己說，按「現在更新」就好。也可以自己看：右鍵 → 設定 → 桌寵基本 →「檢查更新」。
+
+如果你的是 v2026.12.28 或 v2026.12.28-2，要手動更新最後一次：下載 `NeuroPet_update.zip`（2.5 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
 
 ### 說明
 
@@ -98,13 +102,15 @@ Neuro、Evil 和 Vedal 的桌面宠物（粉丝自制，非官方）。
 
 ### 第一次安装（Windows 10 / 11）
 
-1. 下载 `NeuroPet_lite.zip`（815 MB），解压到一个文件夹。Windows 自带的解压就可以。
+1. 下载 `NeuroPet_lite.zip`（514 MB），解压到一个文件夹。Windows 自带的解压就可以。
 2. 打开 `NeuroPet` 文件夹，双击 `Start.bat`。
 3. 第一次打开的窗口里，可以按“安装”补上小模型（想好好聊天）和实时语音，各约 1 GB。不装也能玩，录好的台词和歌都有声音。
 
 ### 已经有桌宠，只要更新
 
-如果你的是 v2026.12.28，下载 `NeuroPet_update.zip`（2.4 MB），里面的“README 怎麼更新”有步骤：关掉桌宠、解压、把文件粘贴到原来的 `NeuroPet` 文件夹并替换。设置、记忆和歌单会保留。更早的版本请下载 `NeuroPet_lite.zip`。
+v2026.12.29 以后，有新版本时桌宠会自己说，按“现在更新”就好。也可以自己看：右键 → 设置 → 桌宠基本 →“检查更新”。
+
+如果你的是 v2026.12.28 或 v2026.12.28-2，要手动更新最后一次：下载 `NeuroPet_update.zip`（2.5 MB），里面的“README 怎麼更新”有步骤：关掉桌宠、解压、把文件粘贴到原来的 `NeuroPet` 文件夹并替换。设置、记忆和歌单会保留。更早的版本请下载 `NeuroPet_lite.zip`。
 
 ### 说明
 
