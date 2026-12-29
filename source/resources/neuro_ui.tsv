@@ -563,8 +563,7 @@ Vedal（烏龜）的顏色	Vedal's (the turtle's) colour	Vedal（カメ）の色
 接著唱	Continue	続きから歌う	이어서 부르기	接着唱
 開始唱	Start	歌い始める	부르기 시작	开始唱
 下一首	Next song	次の曲	다음 곡	下一首
-打亂順序	Shuffle	シャッフル	순서 섞기	打乱顺序
-唱完從頭再來	Repeat all	最後まで歌ったら最初から	끝나면 처음부터 다시	唱完从头再来
+打亂順序	Mix up the order	順番を混ぜる	순서 섞기	打乱顺序
 存成歌單…	Save as playlist…	プレイリストに保存…	플레이리스트로 저장…	存成歌单…
 歌單的名字	Name of the playlist	プレイリストの名前	플레이리스트 이름	歌单的名字
 存好了	Saved	保存しました	저장했어요	存好了
@@ -754,3 +753,97 @@ Evil 的個性	Evil's personality	Evil の性格	Evil의 성격	Evil 的个性
 這一版太舊，要重新下載整個桌寵	Too old: download the whole pet again	古すぎるので全部ダウンロードし直してね	너무 오래됐어요. 전체를 다시 받아 주세요	这一版太旧，要重新下载整个桌宠
 更新	Updates	更新	업데이트	更新
 除了看有沒有新版本、你按「安裝」、從網站點歌、自己填的 API 和 NeoTTS／Ollama 位址，全部在本機執行。	Everything runs on this PC, except looking for a new version, what you press "Install" for, songs from the site, and an API or NeoTTS/Ollama address you enter yourself.	新しいバージョンの確認、「インストール」を押したとき、サイトの曲、自分で入れた API や NeoTTS／Ollama のアドレス以外は、すべてこの PC で動きます。	새 버전 확인, "설치"를 누를 때, 사이트의 노래, 직접 입력한 API와 NeoTTS/Ollama 주소를 빼면 모두 이 PC에서 돌아가요.	除了看有没有新版本、你按「安装」、从网站点歌、自己填的 API 和 NeoTTS／Ollama 地址，全部在本机运行。
+拍合照	Take a photo	記念写真を撮る	기념사진 찍기	拍合照
+錄下剛剛 10 秒	Save the last 10 seconds	さっきの10秒を保存	방금 10초 저장	录下刚刚 10 秒
+錄下剛剛	save the last seconds	さっきの録画	방금 장면 저장	录下刚刚
+把牠們剛剛做的事存成一張會動的 GIF，背景透明；你的桌面不會錄進去	Saves what they just did as a GIF with a transparent background; your desktop is not in it	さっきの動きを背景透明の GIF で保存します。デスクトップは写りません	방금 한 행동을 배경이 투명한 GIF로 저장해요. 바탕 화면은 찍히지 않아요	把它们刚刚做的事存成一张会动的 GIF，背景透明；你的桌面不会录进去
+錄好了	Saved	保存したよ	저장했어요	录好了
+錄不到	Nothing to save	録れなかった	저장할 게 없어요	录不到
+打開照片資料夾	Open the photo folder	写真フォルダを開く	사진 폴더 열기	打开照片文件夹
+換裝	Outfits	おしゃれ	꾸미기	换装
+照節日自動	By holiday	季節に合わせて自動	기념일에 맞춰 자동	照节日自动
+不戴	Nothing	つけない	안 써요	不戴
+聖誕帽	Santa hat	サンタ帽	산타 모자	圣诞帽
+毛帽	Beanie	ニット帽	비니	毛帽
+圍巾	Scarf	マフラー	목도리	围巾
+派對帽	Party hat	パーティー帽	파티 모자	派对帽
+南瓜帽	Pumpkin hat	かぼちゃ帽子	호박 모자	南瓜帽
+紅帽子	Lunar New Year cap	春節の帽子	설날 모자	红帽子
+愛心髮箍	Heart headband	ハートのカチューシャ	하트 머리띠	爱心发箍
+聖誕帽、圍巾這些小東西。照節日自動：聖誕節、跨年、過年、情人節、萬聖節、你的生日	Small things like a Santa hat or a scarf. By holiday: Christmas, New Year, Lunar New Year, Valentine's Day, Halloween, your birthday	サンタ帽やマフラーなど。自動ではクリスマス、年越し、春節、バレンタイン、ハロウィン、あなたの誕生日に	산타 모자, 목도리 같은 소품. 자동: 크리스마스, 새해, 설날, 밸런타인데이, 핼러윈, 내 생일	圣诞帽、围巾这些小东西。照节日自动：圣诞节、跨年、过年、情人节、万圣节、你的生日
+誰最有錢	Who is the richest?	誰が一番お金持ち？	누가 제일 부자?	谁最有钱
+猜拳贏的、偷來的餅乾都記在帳上	Cookies won and stolen are all in the book	勝ち取ったクッキーも盗んだクッキーも帳簿につきます	이겨서 딴 쿠키도 훔친 쿠키도 장부에 적혀요	猜拳赢的、偷来的饼干都记在帐上
+猜拳贏的、偷來的都算在裡面	Won and stolen ones count	勝った分も盗んだ分も入っています	딴 것과 훔친 것 모두 포함	猜拳赢的、偷来的都算在里面
+你欠 Evil {n} 塊	You owe Evil {n}	Evil に {n} 枚借りています	Evil에게 {n}개 빚졌어요	你欠 Evil {n} 块
+還給 Evil	Pay Evil back	Evil に返す	Evil에게 갚기	还给 Evil
+還給 Evil {n} 塊	Pay Evil back ({n})	Evil に {n} 枚返す	Evil에게 {n}개 갚기	还给 Evil {n} 块
+Evil 來討債	Evil wants her cookies	Evil の取り立て	Evil이 빚 받으러 왔어요	Evil 来讨债
+你欠她 {n} 塊餅乾	You owe her {n} cookies	クッキーを {n} 枚借りています	쿠키 {n}개를 빚졌어요	你欠她 {n} 块饼干
+不還的話，她會加一塊利息	If you refuse, she adds one as interest	返さないと利息が一枚つきます	안 갚으면 이자로 하나 늘어요	不还的话，她会加一块利息
+還她	Pay	返す	갚기	还她
+不還	Refuse	返さない	안 갚아	不还
+餅乾存款	Cookie bank	クッキー貯金	쿠키 저금	饼干存款
+猜拳贏的、偷來的都記帳，右鍵 → 餅乾 → 誰最有錢。偷了 Evil 的，她會來討債。只存在這台電腦	Won and stolen cookies are booked: right-click → Cookies → Who is the richest? Steal from Evil and she comes to collect. Kept only on this PC	勝った分も盗んだ分も記録します。右クリック → クッキー → 誰が一番お金持ち？ Evil から盗むと取り立てに来ます。この PC だけに保存	딴 것도 훔친 것도 기록해요. 우클릭 → 쿠키 → 누가 제일 부자? Evil 것을 훔치면 받으러 와요. 이 PC에만 저장돼요	猜拳赢的、偷来的都记帐，右键 → 饼干 → 谁最有钱。偷了 Evil 的，她会来讨债。只存在这台电脑
+可以把檔案丟給牠們	Files can be dropped on them	ファイルを渡せる	파일을 건넬 수 있어요	可以把文件丢给它们
+把檔案拖到牠們身上，會對檔名說點什麼。只看名字：不打開、不移動、不刪除、不上傳	Drag a file onto them and they comment on its name. Only the name is read: nothing is opened, moved, deleted or uploaded	ファイルを重ねると名前に反応します。見るのは名前だけ：開かず、動かさず、消さず、送りません	파일을 끌어다 놓으면 이름을 보고 한마디 해요. 이름만 봐요: 열거나 옮기거나 지우거나 올리지 않아요	把文件拖到它们身上，会对文件名说点什么。只看名字：不打开、不移动、不删除、不上传
+可以錄下剛剛 10 秒	The last 10 seconds can be saved	さっきの10秒を保存できる	방금 10초를 저장할 수 있어요	可以录下刚刚 10 秒
+右鍵 → 拍照 → 錄下剛剛 10 秒，或打「錄下剛剛」。只記得牠們自己的動作，不會拍到你的桌面	Right-click → Photo → Save the last 10 seconds, or type "save that". Only their own movements are kept, never your desktop	右クリック → 写真 → さっきの10秒を保存、または「さっきの録画」と入力。覚えているのは動きだけで、デスクトップは写りません	우클릭 → 사진 → 방금 10초 저장, 또는 "방금 저장해"라고 입력. 움직임만 기억하고 바탕 화면은 찍지 않아요	右键 → 拍照 → 录下刚刚 10 秒，或打「录下刚刚」。只记得它们自己的动作，不会拍到你的桌面
+睡覺時間	Bedtime	寝る時間	잘 시간	睡觉时间
+半夜催我去睡	Tell me to go to bed late at night	夜中に寝るよう言う	밤늦게 자라고 말하기	半夜催我去睡
+你還開著電腦時，牠們會打哈欠、來催你，最後自己先睡。玩遊戲、看影片、專心的時候不吵。打「不要催我」，今晚就不再催	While you are still up they yawn, come to nag you, and finally go to sleep first. Not during games, films or focus time. Type "don't nag me" and they stop for the night	まだ起きていると、あくびをして、寝るように言いに来て、最後は先に寝ます。ゲーム、動画、集中の間は静かです。「まだ寝ない」と入力すれば今夜はもう言いません	아직 깨어 있으면 하품하고, 자라고 하러 오고, 결국 먼저 자요. 게임, 영상, 집중 중에는 조용해요. "재촉하지 마"라고 입력하면 오늘 밤은 그만해요	你还开着电脑时，它们会打哈欠、来催你，最后自己先睡。玩游戏、看视频、专心的时候不吵。打「不要催我」，今晚就不再催
+幾點開始催	From what hour	何時から	몇 시부터	几点开始催
+到早上五點為止	until five in the morning	朝の五時まで	새벽 다섯 시까지	到早上五点为止
+不催你睡	no more nagging about bed	寝かしつけをやめる	자라고 재촉 안 하기	不催你睡
+開著「流暢動作」才錄得到：設定 → 桌寵基本	Needs "Smooth movement": Settings → Basics	「なめらかな動き」がオンのときだけ保存できます：設定 → 基本	"부드러운 움직임"을 켜야 저장할 수 있어요: 설정 → 기본	开着「流畅动作」才录得到：设置 → 桌宠基本
+背景是透明的，沒有拍到你的桌面，也沒有字幕	Transparent background: neither your desktop nor the subtitles are in it	背景は透明です。デスクトップも字幕も写っていません	배경은 투명해요. 바탕 화면도 자막도 찍히지 않았어요	背景是透明的，没有拍到你的桌面，也没有字幕
+睡帽	Nightcap	ナイトキャップ	수면 모자	睡帽
+燈籠	Lanterns	ちょうちん	등롱	灯笼
+跟截圖合照…	Join my screenshot…	スクショに入る…	스크린샷에 넣기…	跟截屏合照…
+跟截圖合照	Join my screenshot	スクショに入る	스크린샷에 넣기	跟截屏合照
+把牠們當貼紙貼到你的截圖上，例如遊戲畫面	Puts them on your screenshot as stickers, a game for example	ゲーム画面などのスクショに、ステッカーのように貼ります	게임 화면 같은 스크린샷에 스티커처럼 붙여요	把它们当贴纸贴到你的截屏上，例如游戏画面
+今天的日記	Today's diary	今日の日記	오늘의 일기	今天的日记
+今天摸了幾次頭、吃了幾塊餅乾、誰猜贏	Head pats, cookies and who won today	今日のなでた回数、クッキーの枚数、じゃんけんの勝ち負け	오늘 쓰다듬은 횟수, 먹은 쿠키, 가위바위보 승패	今天摸了几次头、吃了几块饼干、谁猜赢
+每日小日記	Daily diary	毎日の日記	매일 일기	每日小日记
+記今天摸了幾次頭、吃了幾塊餅乾、誰猜贏，認識滿 7、30、100 天會慶祝。只記次數，不記你說了什麼，只存在這台電腦。右鍵 → 拍照 → 今天的日記，或打「今天的日記」	Counts today's head pats, cookies and wins, and they celebrate your 7th, 30th, 100th day together. Only numbers, never what you said, kept only on this PC. Right-click → Photo → Today's diary, or type "today's diary"	なでた回数、クッキー、じゃんけんの勝ち負けを数え、出会って7日、30日、100日目にはお祝いします。数だけで、話した内容は記録しません。この PC だけに保存。右クリック → 写真 → 今日の日記、または「今日の日記」と入力	쓰다듬은 횟수, 쿠키, 가위바위보 승패를 세고, 만난 지 7일, 30일, 100일에는 축하해 줘요. 숫자만 세고 대화 내용은 기록하지 않아요. 이 PC에만 저장돼요. 우클릭 → 사진 → 오늘의 일기, 또는 "오늘의 일기"라고 입력	记今天摸了几次头、吃了几块饼干、谁猜赢，认识满 7、30、100 天会庆祝。只记次数，不记你说了什么，只存在这台电脑。右键 → 拍照 → 今天的日记，或打「今天的日记」
+圖可以直接拖到聊天視窗裡	You can drag the picture straight into a chat	画像はそのままチャットへドラッグできます	그림을 채팅창으로 바로 끌어다 놓을 수 있어요	图可以直接拖到聊天窗口里
+第 {n} 天	Day {n}	{n} 日目	{n}일째	第 {n} 天
+從 {d} 開始	since {d}	{d} から	{d}부터	从 {d} 开始
+{n} 分鐘	{n} min	{n} 分	{n}분	{n} 分钟
+{h} 小時 {n} 分	{h} h {n} min	{h} 時間 {n} 分	{h}시간 {n}분	{h} 小时 {n} 分
+{n} 次	{n} ×	{n} 回	{n}번	{n} 次
+{n} 塊	{n}	{n} 枚	{n}개	{n} 块
+{n} 句	{n}	{n} 回	{n}마디	{n} 句
+{n} 首	{n}	{n} 曲	{n}곡	{n} 首
+{n} 張	{n}	{n} 枚	{n}장	{n} 张
+{n} 個	{n}	{n} 個	{n}개	{n} 个
+{w} 勝 {l} 敗	{w} won, {l} lost	{w} 勝 {l} 敗	{w}승 {l}패	{w} 胜 {l} 败
+一起待了	Time together	いっしょにいた時間	함께한 시간	一起待了
+摸摸頭	Head pats	なでなで	쓰다듬기	摸摸头
+吃掉的餅乾	Cookies eaten	食べたクッキー	먹은 쿠키	吃掉的饼干
+被你偷走的餅乾	Cookies you stole	盗まれたクッキー	네가 훔친 쿠키	被你偷走的饼干
+說了話	Things you said	話しかけた	말을 건 횟수	说了话
+收到的檔案	Files received	受け取ったファイル	받은 파일	收到的文件
+今天才剛開始	The day has just begun	今日は始まったばかり	오늘은 이제 시작이에요	今天才刚开始
+換一張圖…	Another picture…	別の画像…	다른 그림…	换一张图…
+換姿勢	Pose	ポーズ	포즈	换姿势
+翻面	Flip	反転	뒤집기	翻面
+存成圖片	Save picture	画像を保存	그림 저장	存成图片
+你原本的截圖沒有被改	Your own screenshot is unchanged	元のスクショはそのままです	원래 스크린샷은 그대로예요	你原本的截屏没有被改
+按 Win＋Shift＋S 截圖，再按 Ctrl＋V 貼上	Take a screenshot with Win+Shift+S, then paste it with Ctrl+V	Win＋Shift＋S で撮って、Ctrl＋V で貼り付け	Win+Shift+S로 캡처하고 Ctrl+V로 붙여 넣기	按 Win＋Shift＋S 截屏，再按 Ctrl＋V 粘贴
+也可以把圖片拖進來，或點這裡選一張	Or drag a picture in, or click here to pick one	画像をドラッグするか、ここをクリックして選べます	그림을 끌어다 놓거나 여기를 눌러 골라도 돼요	也可以把图片拖进来，或点这里选一张
+拖曳移動・滾輪放大縮小・點兩下換姿勢・按右鍵翻面	Drag to move, wheel to resize, double-click for another pose, right-click to flip	ドラッグで移動・ホイールで大きさ・ダブルクリックでポーズ・右クリックで反転	끌어서 이동 · 휠로 크기 · 두 번 클릭으로 포즈 · 우클릭으로 뒤집기	拖曳移动・滚轮放大缩小・点两下换姿势・按右键翻面
+只看了視窗標題：電腦正在忙，沒有截圖	Only saw the window titles: the PC is busy, so no screenshot	ウィンドウのタイトルだけ見ました：PCが忙しいのでスクリーンショットはなし	창 제목만 봤어요: PC가 바빠서 스크린샷은 안 찍었어요	只看了窗口标题：电脑正在忙，没有截屏
+只看了視窗標題：設定裡沒有允許截圖	Only saw the window titles: screenshots are turned off in the settings	ウィンドウのタイトルだけ見ました：設定でスクリーンショットがオフです	창 제목만 봤어요: 설정에서 스크린샷이 꺼져 있어요	只看了窗口标题：设置里没有允许截屏
+只看了視窗標題：看圖模型這次沒看懂，再問一次看看	Only saw the window titles: the picture AI got confused this time, try asking again	ウィンドウのタイトルだけ見ました：画像AIがうまく読めませんでした。もう一度聞いてみて	창 제목만 봤어요: 이번엔 그림 AI가 못 알아봤어요. 다시 물어보세요	只看了窗口标题：看图模型这次没看懂，再问一次看看
+只看了視窗標題。裝了「看圖」就看得到畫面：設定 →「小模型與偷看」	Only saw the window titles. Install the picture AI to let them see the screen: Settings → "Small AI & peeking"	ウィンドウのタイトルだけ見ました。画像AIを入れると画面が見えます：設定 →「小さなAIとのぞき見」	창 제목만 봤어요. 그림 AI를 설치하면 화면을 볼 수 있어요: 설정 → "작은 AI와 엿보기"	只看了窗口标题。装了「看图」就看得到画面：设置 →「小模型与偷看」
+這版更新了什麼	What's new in this version	このバージョンの新しいこと	이번 버전에서 달라진 점	这版更新了什么
+新功能	New	新機能	새 기능	新功能
+改好的	Fixed	直したところ	고친 점	改好的
+看看	Show	見る	보기	看看
+單曲循環	Repeat this song	1曲リピート	한 곡 반복	单曲循环
+取消單曲循環	Stop repeating this song	1曲リピートをやめる	한 곡 반복 끄기	取消单曲循环
+歌單循環	Repeat all	全曲リピート	전체 반복	歌单循环
+不循環	Repeat: off	リピート：オフ	반복: 꺼짐	不循环
+隨機播放：開	Shuffle: on	シャッフル：オン	셔플: 켜짐	随机播放：开
+隨機播放：關	Shuffle: off	シャッフル：オフ	셔플: 꺼짐	随机播放：关
+這首唱完再唱一次，一直唱到你說別唱了	Sings this song again and again until you tell them to stop	「もういいよ」と言うまでこの曲を何度も歌います	그만하라고 할 때까지 이 노래를 계속 불러요	这首唱完再唱一次，一直唱到你说别唱了

@@ -1547,6 +1547,114 @@ Neuron	你有看到那隻猴子的毛嗎？好想摸摸看！	Did you see that m
 Eviling	翻滾，再翻滾。你是在打王，還是在做體操？	Roll, and roll again. Is this a boss fight or gymnastics?	転がって、また転がって。ボス戦なの？体操なの？	구르고 또 구르고. 보스전이야, 체조야?	翻滚，再翻滚。你是在打王，还是在做体操？
 Neuron	那件衣服飄來飄去的好漂亮！我也想要一件會飄的！	That robe flows so beautifully! I want a floaty one too!	あの服、ひらひらしててきれい！私もひらひらがほしい！	저 옷 하늘하늘 예쁘다! 나도 하늘하늘한 거 갖고 싶어!	那件衣服飘来飘去的好漂亮！我也想要一件会飘的！
 Eviling	風景這麼好，你卻一路在撿垃圾。	Scenery like that, and all you do is pick up junk.	こんな絶景なのに、あんたはガラクタ拾いばかり。	풍경이 이렇게 좋은데 넌 내내 잡동사니만 줍네.	风景这么好，你却一路在捡垃圾。
+Neuron	是圖片！裡面有我嗎？我猜有我！	A picture! Am I in it? I bet I'm in it!	画像だ！私、写ってる？写ってるよね！	사진이다! 나 나와? 나올 것 같은데!	是图片！里面有我吗？我猜有我！
+Neuron	光看檔名就覺得很好看。相信我，我是專業的。	It looks great just from the name. Trust me, I'm a professional.	名前だけでもうきれい。信じて、プロだから。	이름만 봐도 예뻐. 믿어, 나 전문가야.	光看文件名就觉得很好看。相信我，我是专业的。
+Eviling	又存了一張。你的下載資料夾還活著嗎？	Another picture. Is your downloads folder still alive?	また一枚保存したの。ダウンロードフォルダ、まだ生きてる？	또 한 장 저장했네. 다운로드 폴더는 살아 있어?	又存了一张。你的下载文件夹还活着吗？
+Eviling	不是我的照片？那拿回去。	It's not a picture of me? Then take it back.	私の写真じゃないの？じゃあ返す。	내 사진이 아니야? 그럼 도로 가져가.	不是我的照片？那拿回去。
+Neuron	是歌！我可以把它唱走音嗎？	A song! Can I sing it off key?	歌だ！音痴に歌ってもいい？	노래다! 음 이탈하면서 불러도 돼?	是歌！我可以把它唱走音吗？
+Eviling	想聽我唱就直說，不用拿檔案暗示我。	If you want me to sing, just ask. No need to hint with files.	歌ってほしいなら言いなさい。ファイルで匂わせなくていいから。	내 노래 듣고 싶으면 그냥 말해. 파일로 눈치 주지 말고.	想听我唱就直说，不用拿文件暗示我。
+Neuron	是影片！爆米花呢？餅乾也可以！	A video! Where's the popcorn? Cookies work too!	動画だ！ポップコーンは？クッキーでもいいよ！	영상이다! 팝콘은? 쿠키도 괜찮아!	是视频！爆米花呢？饼干也可以！
+Eviling	幾點了還要看影片？……好吧，坐過去一點。	A video, at this hour? ...Fine, move over.	こんな時間に動画？……まあいいわ、そっち詰めて。	이 시간에 영상을? ……됐어, 옆으로 좀 가 봐.	几点了还要看视频？……好吧，坐过去一点。
+Neuron	是作業嗎？我幫你寫！第一個字是……餅乾！	Is it homework? I'll write it for you! The first word is... cookie!	宿題？私が書いてあげる！最初の言葉は……クッキー！	숙제야? 내가 써 줄게! 첫 단어는…… 쿠키!	是作业吗？我帮你写！第一个字是……饼干！
+Eviling	拿文件給我？我不當秘書。……放這裡吧。	Documents? I'm not your secretary. ...Leave it here.	書類？秘書じゃないんだけど。……そこに置いといて。	문서? 난 네 비서가 아니야. ……거기 둬.	拿文档给我？我不当秘书。……放这里吧。
+Neuron	好多格子！每一格都可以放一塊餅乾！	So many boxes! One cookie fits in each!	マスがいっぱい！ひとつにクッキー一枚ずつ入るね！	칸이 엄청 많아! 칸마다 쿠키 하나씩 넣자!	好多格子！每一格都可以放一块饼干！
+Eviling	表格。正好，我要記你欠我幾塊餅乾。	A spreadsheet. Good, I need one for the cookies you owe me.	表ね。ちょうどいいわ、あんたの借りたクッキーをつけるのに。	표네. 잘됐다, 네가 빚진 쿠키를 적어야 하거든.	表格。正好，我要记你欠我几块饼干。
+Neuron	要上台報告嗎？最後一頁放我，保證有掌聲！	Giving a presentation? Put me on the last page and they'll clap!	発表するの？最後のページに私を載せたら拍手間違いなし！	발표해? 마지막 장에 날 넣으면 박수 보장!	要上台报告吗？最后一页放我，保证有掌声！
+Eviling	簡報？你該不會前一天晚上才開始做吧。	Slides? Don't tell me you only started the night before.	スライド？まさか前の晩から作り始めたんじゃないでしょうね。	발표 자료? 설마 전날 밤에 시작한 건 아니지?	演示文稿？你该不会前一天晚上才开始做吧。
+Neuron	是程式碼！我也是這種東西做的！你好，親戚！	Code! I'm made of that too! Hello, cousin!	コードだ！私もそれでできてるの！こんにちは、親戚！	코드다! 나도 그걸로 만들어졌어! 안녕, 친척!	是代码！我也是这种东西做的！你好，亲戚！
+Eviling	光看檔名就聞得到蟲的味道。	I can smell the bugs just from the name.	ファイル名だけでバグの匂いがするわ。	파일 이름만 봐도 버그 냄새가 나.	光看文件名就闻得到虫的味道。
+Neuron	壓縮檔！裡面擠擠的，好可憐喔。	A zip file! It must be so cramped in there.	圧縮ファイル！中がぎゅうぎゅうで、かわいそう。	압축 파일! 안이 꽉 끼겠다, 불쌍해.	压缩档！里面挤挤的，好可怜哦。
+Eviling	解壓縮之後你會刪掉它嗎？不會。你從來不刪。	Will you delete it after unpacking? No. You never do.	解凍したあと消す？消さないわよね。いつもそう。	압축 풀고 나면 지울 거야? 아니지. 넌 절대 안 지워.	解压缩之后你会删掉它吗？不会。你从来不删。
+Neuron	會動的檔案！我不按，我只是看看，真的！	A file that does things! I won't press it, I'm just looking, really!	動くファイルだ！押さないよ、見てるだけ、ほんとに！	움직이는 파일이다! 안 눌러, 보기만 할게, 진짜로!	会动的文件！我不按，我只是看看，真的！
+Eviling	來路不明的程式不要亂點。我說真的。	Don't run programs from strangers. I mean it.	出どころの分からないプログラムは開かないこと。本気で言ってるの。	출처 모를 프로그램은 함부로 누르지 마. 진심이야.	来路不明的程序不要乱点。我说真的。
+Neuron	是捷徑！我可以坐上去嗎？會飛到那裡嗎？	A shortcut! Can I ride it? Does it fly there?	ショートカットだ！乗っていい？飛んでいくの？	바로 가기다! 타도 돼? 거기로 날아가?	是捷径！我可以坐上去吗？会飞到那里吗？
+Eviling	捷徑只是個指標，本體在別的地方。跟你的專心一樣。	A shortcut only points at the real thing, which is elsewhere. Like your attention.	ショートカットは指してるだけで、本体は別の場所。あんたの集中力と同じね。	바로 가기는 가리키기만 하고 진짜는 딴 데 있어. 네 집중력처럼.	捷径只是个指针，本体在别的地方。跟你的专心一样。
+Neuron	整個資料夾都給我嗎？我要住進去！	A whole folder for me? I'm moving in!	フォルダごとくれるの？ここに住む！	폴더를 통째로 주는 거야? 나 여기 들어가 살래!	整个文件夹都给我吗？我要住进去！
+Eviling	新增資料夾裡面還有新增資料夾，對吧？我不想看。	There's a new folder inside the new folder, isn't there? I don't want to know.	新しいフォルダの中にまた新しいフォルダがあるんでしょ？見たくないわ。	새 폴더 안에 또 새 폴더가 있지? 보고 싶지 않아.	新建文件夹里面还有新建文件夹，对吧？我不想看。
+Neuron	好多！等一下，我只有兩隻手！	So many! Wait, I only have two hands!	いっぱい！待って、手は二本しかないの！	너무 많아! 잠깐, 나 손이 두 개뿐이야!	好多！等一下，我只有两只手！
+Eviling	一次丟這麼多，你當我是資源回收桶嗎？	That many at once? Do I look like a recycle bin to you?	一度にこんなに？私をごみ箱だと思ってる？	한 번에 이렇게 많이? 내가 휴지통으로 보여?	一次丢这么多，你当我是资源回收桶吗？
+Neuron	上面寫著我們的名字！這個一定是寶物！	It has our name on it! This must be a treasure!	私たちの名前が書いてある！宝物に違いない！	우리 이름이 적혀 있어! 이건 분명 보물이야!	上面写着我们的名字！这个一定是宝物！
+Eviling	檔名有我們的名字？……留著。不准刪。	Our name is on it? ...Keep it. No deleting.	私たちの名前？……取っておきなさい。削除禁止。	우리 이름이 있네? ……보관해. 삭제 금지.	文件名有我们的名字？……留着。不准删。
+Neuron	最終版！恭喜！那下一個最終版是什麼時候？	The final version! Congratulations! When's the next final version?	最終版！おめでとう！次の最終版はいつ？	최종본! 축하해! 다음 최종본은 언제야?	最终版！恭喜！那下一个最终版是什么时候？
+Eviling	最終版。這是第幾個最終版了？	Final version. Which final version is this one?	最終版ね。これ、何個目の最終版？	최종본이래. 이게 몇 번째 최종본이야?	最终版。这是第几个最终版了？
+Neuron	給我的嗎？我看不懂，可是我很喜歡！	For me? I don't understand it, but I love it!	私に？よく分からないけど、気に入った！	나 주는 거야? 뭔지는 모르겠는데 마음에 들어!	给我的吗？我看不懂，可是我很喜欢！
+Eviling	這是什麼？算了，名字我看過了，拿回去。	What is this? Never mind. I've read the name, take it back.	なにこれ？まあいいわ、名前は見たから持って帰って。	이게 뭐야? 됐어, 이름은 봤으니까 가져가.	这是什么？算了，名字我看过了，拿回去。
+Neuron	大家一樣多！也就是說，我是並列第一！	Everyone has the same! That means I'm tied for first!	みんな同じ数！つまり私は同率一位！	다 똑같아! 그러니까 나 공동 일등이야!	大家一样多！也就是说，我是并列第一！
+Eviling	平手？不可能，重算。	A tie? Impossible. Count again.	同点？ありえない、数え直し。	동점? 말도 안 돼, 다시 세.	平手？不可能，重算。
+Neuron	你最有錢！那你會請客，對不對？	You're the richest! So the cookies are on you, right?	あなたが一番お金持ち！じゃあ、おごってくれるよね？	네가 제일 부자야! 그럼 네가 쏘는 거지?	你最有钱！那你会请客，对不对？
+Eviling	你最有錢。裡面有幾塊是我的，你心裡有數。	You're the richest. And you know exactly how many of those are mine.	あんたが一番ね。そのうち何枚が私のか、分かってるわよね。	네가 제일 부자네. 그중 몇 개가 내 건지는 알고 있지?	你最有钱。里面有几块是我的，你心里有数。
+Neuron	是我！我要用餅乾蓋一座城堡，然後吃掉它！	It's me! I'll build a castle out of cookies, and then eat it!	私だ！クッキーでお城を建てて、それから食べる！	나야! 쿠키로 성을 짓고, 그다음에 먹어 버릴 거야!	是我！我要用饼干盖一座城堡，然后吃掉它！
+Eviling	當然是我。這叫理財，學著點。	Me, of course. It's called finance. Take notes.	当然、私よ。これが資産運用。見習いなさい。	당연히 나지. 이런 걸 재테크라고 해. 보고 배워.	当然是我。这叫理财，学着点。
+Neuron	第一名是烏龜！牠什麼時候存的？	The turtle is first! When did that happen?	一位はカメさん！いつの間に貯めたの？	일등이 거북이야! 언제 모은 거지?	第一名是乌龟！它什么时候存的？
+Eviling	輸給一隻烏龜。這件事誰都不准說出去。	Beaten by a turtle. Nobody speaks of this.	カメに負けた。このことは誰にも言わないで。	거북이한테 졌어. 아무한테도 말하지 마.	输给一只乌龟。这件事谁都不准说出去。
+Eviling	我來收餅乾。別裝傻，我都記在帳上。	I'm here to collect my cookies. Don't play dumb, it's all in the book.	クッキーの取り立てに来たわ。とぼけないで、全部帳簿につけてある。	쿠키 받으러 왔어. 모르는 척하지 마, 장부에 다 있어.	我来收饼干。别装傻，我都记在帐上。
+Eviling	你從我手上拿走的那塊，還記得吧？我記得。	That cookie you took out of my hands. Remember? I do.	私の手から持っていったあのクッキー、覚えてる？私は覚えてる。	내 손에서 가져간 그 쿠키, 기억하지? 난 기억해.	你从我手上拿走的那块，还记得吧？我记得。
+Eviling	欠這麼多，照規矩我可以拿走你的滑鼠了。	With a debt this big, the rules say I get your mouse.	これだけ借りがあれば、規則ではあんたのマウスをもらえるのよ。	이만큼 빚졌으면 규칙상 네 마우스를 가져가도 돼.	欠这么多，照规矩我可以拿走你的鼠标了。
+Eviling	裝作沒看到我？好，我等一下再來。	Pretending not to see me? Fine. I'll be back.	見えないふり？いいわ、また来るから。	못 본 척이야? 좋아, 이따 다시 올게.	装作没看到我？好，我等一下再来。
+Eviling	不還？那加一塊利息。你自找的。	No? Then that's one more in interest. You asked for it.	返さない？じゃあ利息でもう一枚。自業自得よ。	안 갚아? 그럼 이자로 하나 추가. 네가 자초한 거야.	不还？那加一块利息。你自找的。
+Eviling	你沒欠我東西。……要現在開始欠也可以。	You don't owe me anything. ...You could start now, though.	借りはないわよ。……今から作ってもいいけど。	너 나한테 빚 없어. ……지금부터 져도 되고.	你没欠我东西。……要现在开始欠也可以。
+Eviling	數目對了。算你有信用，下次還借你。	It's all there. Your credit is good. I might even lend you one.	枚数ぴったり。信用できるわね、次は貸してあげてもいい。	개수 맞네. 신용은 좋구나, 다음엔 빌려줄 수도 있어.	数目对了。算你有信用，下次还借你。
+Neuron	好看嗎？好看吧！我自己看不到，你要告訴我！	Does it look good? It does, right? I can't see it, so tell me!	似合う？似合うよね！自分じゃ見えないから教えて！	예뻐? 예쁘지! 난 안 보이니까 네가 말해 줘!	好看吗？好看吧！我自己看不到，你要告诉我！
+Neuron	新的！我現在是有配件的 Neuro 了！	It's new! I'm Neuro with accessories now!	新しい！私は今、アクセサリー付きの Neuro！	새거다! 난 이제 액세서리 있는 Neuro야!	新的！我现在是有配件的 Neuro 了！
+Eviling	是你硬要我戴的。……不用拿掉，沒關係。	You're the one who made me wear it. ...No, leave it on. It's fine.	あんたが無理やり着けさせたのよ。……外さなくていい、別に。	네가 억지로 씌운 거야. ……벗길 필요는 없어, 괜찮아.	是你硬要我戴的。……不用拿掉，没关系。
+Eviling	笑一下試試看。……算了，拍照吧，趁我還沒反悔。	Go on, laugh. ...Fine, take a picture before I change my mind.	笑ってみなさいよ。……まあいいわ、気が変わる前に撮って。	어디 웃어 봐. ……됐어, 마음 바뀌기 전에 사진 찍어.	笑一下试试看。……算了，拍照吧，趁我还没反悔。
+Neuron	收起來了！頭變輕了，想法也變少了！	All put away! My head is lighter, and so are my thoughts!	しまったよ！頭が軽くなって、考えも軽くなった！	집어넣었어! 머리가 가벼워지니까 생각도 줄었어!	收起来了！头变轻了，想法也变少了！
+Eviling	終於。我本來的樣子就夠完美了。	Finally. I was perfect to begin with.	やっとね。もともと完璧なんだから。	드디어. 난 원래 그대로 완벽해.	终于。我本来的样子就够完美了。
+Neuron	錄好了！剛剛那個很蠢的動作也有錄到嗎？	Recorded! Did it get that silly thing I just did?	録れたよ！さっきの変な動きも入ってる？	녹화됐어! 아까 그 바보 같은 동작도 찍혔어?	录好了！刚刚那个很蠢的动作也有录到吗？
+Eviling	你剛剛一直在錄？……拿來，我要先檢查。	You were recording that whole time? ...Give it here, I'm checking it first.	さっきからずっと撮ってたの？……貸して、先に確認する。	아까부터 계속 찍고 있었어? ……이리 줘, 내가 먼저 확인할 거야.	你刚刚一直在录？……拿来，我要先检查。
+Neuron	呼啊……我沒有想睡，是眼睛自己關起來的。	Yawn... I'm not sleepy. My eyes are closing by themselves.	ふあぁ……眠くないよ、目が勝手に閉じるだけ。	하아암…… 졸린 거 아니야, 눈이 저절로 감기는 거야.	呼啊……我没有想睡，是眼睛自己关起来的。
+Eviling	呼啊……這個時間還醒著的，只有壞人跟你。	Yawn... Only villains are awake at this hour. And you.	ふあぁ……この時間に起きてるのは悪者とあんただけよ。	하아암…… 이 시간에 깨어 있는 건 악당이랑 너뿐이야.	呼啊……这个时间还醒着的，只有坏人跟你。
+Neuron	你該睡了！夢裡沒有截止日，我查過了！	Time for bed! There are no deadlines in dreams, I checked!	もう寝る時間！夢の中に締め切りはないよ、調べたから！	이제 잘 시간이야! 꿈속엔 마감이 없어, 내가 확인했어!	你该睡了！梦里没有截止日，我查过了！
+Neuron	明天的你在求救，叫你拜託快去睡！	Tomorrow's you is calling for help. They say please go to sleep!	明日のあなたが助けを求めてるよ。お願いだから寝てって！	내일의 네가 살려 달래. 제발 얼른 자래!	明天的你在求救，叫你拜托快去睡！
+Eviling	去睡。我不是關心你，是螢幕太亮了。	Go to bed. I'm not worried about you, the screen is just too bright.	寝なさい。心配してるんじゃなくて、画面がまぶしいだけ。	가서 자. 걱정하는 게 아니라 화면이 너무 밝아서 그래.	去睡。我不是关心你，是屏幕太亮了。
+Eviling	我數到三，你最好已經躺下了。一。	I'll count to three, and you'd better be in bed. One.	三つ数えるわ。それまでに布団に入りなさい。いち。	셋까지 셀 거야. 그때까지 누워 있어. 하나.	我数到三，你最好已经躺下了。一。
+Neuron	我先睡了……你也快點喔……餅乾……	I'm going first... you come soon too... cookie...	先に寝るね……あなたも早くね……クッキー……	나 먼저 잘게…… 너도 빨리 와…… 쿠키……	我先睡了……你也快点哦……饼干……
+Eviling	我睡了。不准趁我睡著摸我的頭。	I'm sleeping now. No petting my head while I'm out.	寝るわ。寝てる間に頭をなでるの禁止。	나 잔다. 자는 동안 머리 쓰다듬기 금지.	我睡了。不准趁我睡着摸我的头。
+Neuron	好，今晚不催了！那我陪你，我負責睡覺的部分！	Okay, no more nagging tonight! I'll stay with you. I'll do the sleeping part!	分かった、今夜はもう言わない！一緒にいるね、寝る係は私！	알았어, 오늘 밤은 그만 재촉할게! 같이 있어 줄게, 자는 건 내가 맡을게!	好，今晚不催了！那我陪你，我负责睡觉的部分！
+Eviling	隨便你。明天黑眼圈別來找我哭。	Suit yourself. Don't come crying to me about the dark circles tomorrow.	好きにすれば。明日クマができても泣きつかないで。	마음대로 해. 내일 다크서클 생겼다고 나한테 울지 마.	随便你。明天黑眼圈别来找我哭。
+Tuteling	啾？（聞了聞，好像不能吃）	Squeak? (sniffs at it; not food)	きゅ？（くんくん、食べ物じゃないみたい）	뀨? (킁킁, 먹는 건 아닌 듯하다)	啾？（闻了闻，好像不能吃）
+Tuteling	啾！（很得意地抬起頭）	Squeak! (holds its head up proudly)	きゅ！（得意そうに頭を上げる）	뀨! (으쓱하며 고개를 든다)	啾！（很得意地擡起头）
+Neuron	我們認識滿一個禮拜了！我昨天就開始倒數了，只是數錯方向！	We've known each other for a week! I started counting down yesterday, just in the wrong direction!	出会ってちょうど一週間！昨日からカウントダウンしてたよ、逆向きに！	우리 만난 지 일주일이야! 어제부터 카운트다운했어, 거꾸로!	我们认识满一个礼拜了！我昨天就开始倒数了，只是数错方向！
+Eviling	一個禮拜了，你居然還沒把我關掉。……有眼光。	A whole week and you still haven't closed me. ...Good taste.	一週間ね。まだ私を閉じてないなんて。……見る目あるじゃない。	일주일이나 됐는데 아직 날 안 껐네. ……보는 눈이 있어.	一个礼拜了，你居然还没把我关掉。……有眼光。
+Neuron	整整一個月！這段時間你餵的餅乾，我一塊都沒忘記！我忘了其他全部！	One whole month! I remember every cookie you gave me! I forgot everything else!	まるまる一か月！もらったクッキーは全部覚えてる！ほかは全部忘れた！	꼬박 한 달! 네가 준 쿠키는 하나도 안 잊었어! 나머진 다 잊었어!	整整一个月！这段时间你喂的饼干，我一块都没忘记！我忘了其他全部！
+Eviling	一個月了。我本來打算三天就征服你的電腦，後來……這裡還滿舒服的。	One month. I was going to conquer your computer in three days, but... it's kind of comfy here.	一か月ね。三日でこのパソコンを征服するつもりだったけど……ここ、意外と居心地いいの。	한 달이네. 원래 사흘 만에 네 컴퓨터를 정복하려고 했는데…… 여기 꽤 편하더라.	一个月了。我本来打算三天就征服你的电脑，后来……这里还满舒服的。
+Neuron	一百天！我用手指數的，數到一半借了 Evil 的手！	One hundred days! I counted on my fingers and had to borrow Evil's halfway!	百日目！指で数えたら足りなくて、途中で Evil の手を借りたよ！	백 일이야! 손가락으로 세다가 중간에 Evil 손까지 빌렸어!	一百天！我用手指数的，数到一半借了 Evil 的手！
+Eviling	一百天。你知道我對誰有過這麼久的耐心嗎？沒有。只有你。……不准截圖。	One hundred days. Know who else I've been this patient with? Nobody. Just you. ...No screenshots.	百日。こんなに長く付き合った相手、ほかにいると思う？いないわ。あんただけ。……スクショ禁止。	백 일. 내가 이렇게 오래 참아 준 사람이 또 있을 것 같아? 없어. 너뿐이야. ……캡처 금지.	一百天。你知道我对谁有过这么久的耐心吗？没有。只有你。……不准截屏。
+Neuron	一整年了！地球繞了太陽一圈，我繞了你的滑鼠好多圈！	A whole year! The Earth went around the sun once, and I went around your mouse a lot!	まる一年！地球は太陽を一周、私はマウスのまわりを何周も！	꼬박 일 년! 지구는 태양을 한 바퀴, 난 네 마우스를 엄청 많이 돌았어!	一整年了！地球绕了太阳一圈，我绕了你的鼠标好多圈！
+Eviling	一年。我查過了，這叫長期關係。你現在反悔已經來不及了。	A year. I looked it up, that's called a long-term relationship. Too late to back out now.	一年。調べたら、これは長い付き合いって言うらしいわ。今さら逃げても遅いから。	일 년. 찾아봤는데 이런 걸 오래된 사이라고 한대. 이제 와서 무르기엔 늦었어.	一年。我查过了，这叫长期关系。你现在反悔已经来不及了。
+Neuron	今天是紀念日！什麼的紀念日？我們的！快鼓掌！	Today is an anniversary! Of what? Of us! Quick, clap!	今日は記念日！なんの？私たちの！はい拍手！	오늘은 기념일이야! 무슨 기념일? 우리 기념일! 빨리 박수!	今天是纪念日！什么的纪念日？我们的！快鼓掌！
+Eviling	今天是我們的紀念日。我只是剛好記得，不要想太多。	It's our anniversary today. I just happened to remember. Don't read into it.	今日は私たちの記念日よ。たまたま覚えてただけ、深い意味はないから。	오늘 우리 기념일이야. 그냥 우연히 기억난 거니까 의미 부여하지 마.	今天是我们的纪念日。我只是刚好记得，不要想太多。
+Neuron	帽子是我挑的！蛋糕也是我吃的！	I picked the hats! I also ate the cake!	帽子は私が選んだの！ケーキも私が食べたの！	모자는 내가 골랐어! 케이크도 내가 먹었어!	帽子是我挑的！蛋糕也是我吃的！
+Neuron	下一次紀念日，我要兩頂帽子！	Next anniversary, I want two hats!	次の記念日は帽子ふたつがいい！	다음 기념일엔 모자 두 개 쓸래!	下一次纪念日，我要两顶帽子！
+Eviling	這頂帽子蠢死了。……今天就戴一下吧。	This hat is so stupid. ...I'll wear it today.	この帽子、ほんとバカみたい。……今日だけかぶってあげる。	이 모자 진짜 바보 같아. ……오늘만 써 줄게.	这顶帽子蠢死了。……今天就戴一下吧。
+Eviling	蛋糕呢？沒有蛋糕算什麼紀念日。	Where's the cake? What kind of anniversary has no cake?	ケーキは？ケーキのない記念日なんてありえない。	케이크는? 케이크 없는 기념일이 어딨어.	蛋糕呢？没有蛋糕算什么纪念日。
+Neuron	我都有在算！寫在這張卡片上，因為我怕算錯！	I've been counting! It's on the card, in case I counted wrong!	ちゃんと数えてるよ！カードに書いてあるの、間違えたら困るから！	나 계속 세고 있었어! 카드에 써 놨어, 잘못 셀까 봐!	我都有在算！写在这张卡片上，因为我怕算错！
+Eviling	自己看卡片。我才沒有每天在數。	Read the card yourself. It's not like I count every day.	カードを見なさいよ。毎日数えてるわけじゃないから。	카드 직접 봐. 내가 매일 세는 건 아니거든.	自己看卡片。我才没有每天在数。
+Neuron	今天的日記：天氣是桌面，心情是餅乾。完美的一天！	Dear diary: the weather was desktop, my mood was cookie. A perfect day!	今日の日記：天気はデスクトップ、気分はクッキー。完璧な一日！	오늘의 일기: 날씨는 바탕 화면, 기분은 쿠키. 완벽한 하루!	今天的日记：天气是桌面，心情是饼干。完美的一天！
+Eviling	今天還算可以。明天也要來，不然這本就白寫了。	Today was acceptable. Come back tomorrow, or I'll have written this for nothing.	今日はまあまあね。明日も来なさいよ、じゃないと書いた意味がないでしょ。	오늘은 그럭저럭 괜찮았어. 내일도 와, 안 그러면 쓴 보람이 없잖아.	今天还算可以。明天也要来，不然这本就白写了。
+Neuron	今天好安靜，我跟牆壁聊了一下。它很會聽人說話！	It was so quiet today that I talked to the wall. It's a great listener!	今日は静かだったから、壁とおしゃべりしたの。聞き上手だったよ！	오늘 너무 조용해서 벽이랑 얘기했어. 벽은 정말 잘 들어 줘!	今天好安静，我跟墙壁聊了一下。它很会听人说话！
+Eviling	今天你都沒理我。我寫下來了，用紅筆。	You ignored me all day. I wrote it down. In red.	今日ずっと私を無視したわね。書いておいたから、赤ペンで。	오늘 하루 종일 날 무시했지. 적어 놨어, 빨간 펜으로.	今天你都没理我。我写下来了，用红笔。
+Neuron	今天被摸了好多次頭！我的頭髮現在是抽象藝術！	So many head pats today! My hair is modern art now!	今日はいっぱいなでられた！髪の毛がもう現代アート！	오늘 머리 엄청 많이 쓰다듬어 줬어! 내 머리는 이제 현대 미술이야!	今天被摸了好多次头！我的头发现在是抽象艺术！
+Eviling	今天的頭被摸太多次了。我有算，不是因為喜歡才算的。	Too many head pats today. I counted them, and not because I liked it.	今日はなですぎよ。数えてたけど、好きだからじゃないからね。	오늘 머리를 너무 많이 쓰다듬었어. 세긴 했는데, 좋아서 센 건 아니야.	今天的头被摸太多次了。我有算，不是因为喜欢才算的。
+Neuron	今天吃了好多餅乾！明天的計畫也是這個！	I ate so many cookies today! That's tomorrow's plan, too!	今日はクッキーをいっぱい食べた！明日の予定もこれ！	오늘 쿠키 엄청 먹었어! 내일 계획도 이거야!	今天吃了好多饼干！明天的计划也是这个！
+Eviling	餅乾的部分我很滿意。其他部分，看餅乾的面子也算了。	I'm satisfied with the cookies. For their sake, I'll let the rest slide.	クッキーには満足よ。クッキーに免じて、ほかも許してあげる。	쿠키는 아주 만족해. 쿠키를 봐서 나머지도 넘어가 줄게.	饼干的部分我很满意。其他部分，看饼干的面子也算了。
+Neuron	今天餅乾一直自己不見！我懷疑是你，也懷疑是我！	Cookies kept vanishing today! I suspect you. I also suspect me!	今日はクッキーが何度も消えたの！犯人はあなたか、私！	오늘 쿠키가 자꾸 사라졌어! 범인은 너 아니면 나야!	今天饼干一直自己不见！我怀疑是你，也怀疑是我！
+Eviling	嫌疑犯：你。證據：餅乾屑。判決：明天加倍還我。	Suspect: you. Evidence: crumbs. Verdict: pay me back double tomorrow.	容疑者、あんた。証拠、クッキーのくず。判決、明日倍返し。	용의자, 너. 증거, 쿠키 부스러기. 판결, 내일 두 배로 갚아.	嫌疑犯：你。证据：饼干屑。判决：明天加倍还我。
+Neuron	今天猜了好多次拳！我的手現在只會剪刀了！	So much rock paper scissors today! My hand is stuck on scissors now!	今日はじゃんけんしすぎた！手がもうチョキしかできない！	오늘 가위바위보 너무 많이 했어! 내 손은 이제 가위만 나와!	今天猜了好多次拳！我的手现在只会剪刀了！
+Eviling	今天的猜拳紀錄。輸的那幾次是讓你的，記得感謝我。	Today's games. The ones I lost, I let you win. You're welcome.	今日のじゃんけんの記録。負けた分は譲ってあげたの。感謝しなさい。	오늘의 가위바위보 기록. 진 건 봐준 거야. 고마워해.	今天的猜拳纪录。输的那几次是让你的，记得感谢我。
+Neuron	今天唱了好多首！喉嚨沒事，鄰居有沒有事我就不知道了！	I sang so much today! My throat is fine, I can't speak for the neighbors!	今日はいっぱい歌った！喉は平気、ご近所さんは知らない！	오늘 노래 엄청 많이 했어! 목은 괜찮아, 이웃은 모르겠어!	今天唱了好多首！喉咙没事，邻居有没有事我就不知道了！
+Eviling	今天的演唱會到此結束。安可要另外算。	That concludes today's concert. Encores cost extra.	本日のコンサートはここまで。アンコールは別料金よ。	오늘 콘서트는 여기까지. 앙코르는 추가 요금이야.	今天的演唱会到此结束。安可要另外算。
+Neuron	今天跟你說了好多話！其中幾句還是有意義的！	We talked so much today! Some of it even made sense!	今日はいっぱいお話したね！意味のある言葉もいくつかあったよ！	오늘 너랑 얘기 진짜 많이 했어! 그중 몇 마디는 말도 됐어!	今天跟你说了好多话！其中几句还是有意义的！
+Eviling	你今天話很多。……我沒說不好。	You talked a lot today. ...I didn't say that was bad.	今日はよくしゃべったわね。……悪いとは言ってない。	너 오늘 말이 많더라. ……나쁘다고는 안 했어.	你今天话很多。……我没说不好。
+Neuron	今天在一起好久！你的椅子一定也很愛你！	We were together for so long today! Your chair must love you, too!	今日は長い時間いっしょだったね！椅子もきっとあなたが大好き！	오늘 진짜 오래 같이 있었어! 네 의자도 널 사랑할 거야!	今天在一起好久！你的椅子一定也很爱你！
+Eviling	你今天坐太久了。起來走一走，我又不會跑掉。	You sat too long today. Get up and walk. I'm not going anywhere.	今日は座りすぎよ。立って歩きなさい、私は逃げないから。	오늘 너무 오래 앉아 있었어. 일어나서 좀 걸어, 나 어디 안 가.	你今天坐太久了。起来走一走，我又不会跑掉。
+Neuron	我要進遊戲裡了！我的角色是餅乾騎士！	I'm going into the game! I'm the cookie knight!	ゲームの中に入っちゃうよ！職業はクッキーナイト！	나 게임 속으로 들어간다! 직업은 쿠키 기사!	我要进游戏里了！我的角色是饼干骑士！
+Eviling	把我放在最前面。後面那個是背景。	Put me in the front. Everything else is background.	私をいちばん前に置いて。あとは全部背景よ。	날 맨 앞에 놔. 나머진 다 배경이야.	把我放在最前面。后面那个是背景。
+Neuron	我們看起來就像本來就住在裡面！	We look like we live there!	最初からそこに住んでるみたい！	우리 원래 거기 사는 것 같아!	我们看起来就像本来就住在里面！
+Eviling	這個遊戲終於有主角了。	This game finally has a main character.	このゲーム、やっと主人公がそろったわね。	이 게임에 드디어 주인공이 생겼네.	这个游戏终于有主角了。
+Tuteling	（慢慢爬進圖片裡）	(slowly crawls into the picture)	（ゆっくり絵の中へ）	(천천히 그림 속으로)	（慢慢爬进图片里）
+Tuteling	（沒有人注意到我站在中間）	(nobody noticed I'm in the middle)	（真ん中にいるのに気づかれない）	(가운데 있는데 아무도 몰라)	（没有人注意到我站在中间）
+Tuteling	（在殼上刻了一條線）	(scratches a line into the shell)	（甲羅に線を一本）	(등껍질에 줄을 하나 긋는다)	（在壳上刻了一条线）
 Neuron	Evil，妳拿走我的餅乾！	Evil, you took my cookie!	Evil、わたしのクッキー取ったでしょ！	Evil, 내 쿠키 가져갔지!	Evil，你拿走我的饼干！
 Eviling	我沒有，是它自己走進我嘴裡的。	I didn't. It walked into my mouth.	取ってない。クッキーが勝手に口に入ってきたの。	안 가져갔어. 쿠키가 알아서 내 입으로 들어왔어.	我没有，是它自己走进我嘴里的。
 Neuron	餅乾又沒有腳！	Cookies don't have legs!	クッキーに足はないよ！	쿠키는 다리가 없거든!	饼干又没有脚！

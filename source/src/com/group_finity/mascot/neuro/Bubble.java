@@ -428,8 +428,9 @@ public final class Bubble {
             }
             double sx = bi(ni) > 0 ? (double) b.width / bi(ni) : 1.0;
             double sy = bh(ni) > 0 ? (double) b.height / bh(ni) : 1.0;
-            return new Rectangle(b.x + (int) Math.round(rel.x * sx), b.y + (int) Math.round(rel.y * sy),
-                Math.max(1, (int) Math.round(rel.width * sx)), Math.max(1, (int) Math.round(rel.height * sy)));
+            int hat = Wear.above(m, rel.y);                       // the hat stands out above the head
+            return new Rectangle(b.x + (int) Math.round(rel.x * sx), b.y + (int) Math.round(rel.y * sy) - hat,
+                Math.max(1, (int) Math.round(rel.width * sx)), Math.max(1, (int) Math.round(rel.height * sy)) + hat);
         } catch (Throwable t) { return b; }
     }
 
