@@ -16,7 +16,28 @@ public final class Ollama {
     /** Another model than the one that came with the pet was chosen, and the user's own Ollama has it: that one is asked then. */
     private static volatile boolean away = false;
     private static String chatBase() { return away && bundled() ? typed() : base(); }
-    private static String typed() { String u = NeuroCfg.get("LlmUrl").trim(); return u.endsWith("/") ? u.substring(0, u.length() - 1) : u; }
+    /** The address in the settings; the usual one however it was written (localhost, without http://, with a / or /v1 behind it, or left empty). */
+    private static String typed() { return tidy(NeuroCfg.get("LlmUrl")); }
+    private static final java.util.regex.Pattern USUAL = java.util.regex.Pattern.compile("(?i)https?://(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\])(:11434)?");
+    static String tidy(String address) {
+        String u = address.trim().replaceAll("/+$", "").replaceAll("(?i)/(v1|api)(/.*)?$", "").replaceAll("/+$", "");
+        if (!u.isEmpty() && !u.matches("(?i)https?://.*")) u = "http://" + u;
+        return u.isEmpty() || USUAL.matcher(u).matches() ? NeuroCfg.DEFAULTS.get("LlmUrl") : u;
+    }
+    /** An address of the user's own where nobody answered: then the small model of the pet is used, if it is there. */
+    private static volatile String deaf = null;
+    /** Asks that address again. Not on the event thread. */
+    static void listen() {
+        String u = typed();
+        if (!here() || u.equals(NeuroCfg.DEFAULTS.get("LlmUrl"))) { deaf = null; return; }
+        boolean there;
+        try { there = Http.request("GET", u + "/api/tags", null, 800, 1500).code == 200; } catch (Throwable t) { there = false; }
+        if (!there && !u.equals(deaf)) log.info("nobody answers at the address for Ollama, using the small model of the pet");
+        deaf = there ? null : u;
+        if (there && own != null) stopOwn();
+    }
+    /** The small model is in the folder of the pet. */
+    private static boolean here() { return Desktop.WIN && Own.file("ai/ollama.exe").isFile(); }
     static String base() {
         if (bundled()) return "http://127.0.0.1:" + OWN_PORT;
         return typed();
@@ -31,8 +52,8 @@ public final class Ollama {
     private static volatile long ownAt = 0;
     private static volatile boolean shortOfMemory = false;
 
-    /** ./ai/ollama.exe is there, and no other address was entered in the settings. */
-    static boolean bundled() { return Desktop.WIN && typed().equals(NeuroCfg.DEFAULTS.get("LlmUrl")) && Own.file("ai/ollama.exe").isFile(); }
+    /** ./ai/ollama.exe is there, and no other address was entered in the settings (or nobody answers there). */
+    static boolean bundled() { String u = typed(); return (u.equals(NeuroCfg.DEFAULTS.get("LlmUrl")) || u.equals(deaf)) && here(); }
 
     /** Starts it if it is there and not running; it takes a second or two until it answers. Not on the event thread. */
     static synchronized void startOwn() {
@@ -75,6 +96,7 @@ public final class Ollama {
         long now = System.currentTimeMillis();
         if (now - checkedAt < 60000) return available;
         checkedAt = now;
+        listen();
         startOwn();
         try {
             Http.Resp r = Http.request("GET", base() + "/api/tags", null, 800, 1500);
@@ -100,7 +122,7 @@ public final class Ollama {
         if (mock != null || available) return "準備好了";
         if (checkedAt == 0 || own != null && own.isAlive() && System.currentTimeMillis() - ownAt < OWN_START) return "正在準備";
         if (shortOfMemory) return "記憶體不夠，先用台詞庫";
-        return bundled() ? "沒有準備好，原因在 ai/server.log" : NeuroCfg.get("LlmUrl").equals(NeuroCfg.DEFAULTS.get("LlmUrl")) ? "還沒裝小模型，先用台詞庫" : "找不到 Ollama 或這個模型，先用台詞庫";
+        return bundled() ? "沒有準備好，原因在 ai/server.log" : typed().equals(NeuroCfg.DEFAULTS.get("LlmUrl")) ? "還沒裝小模型，先用台詞庫" : "找不到 Ollama 或這個模型，先用台詞庫";
     }
 
     public static void invalidate() { checkedAt = 0; visionCheckedAt = 0; }
@@ -112,6 +134,7 @@ public final class Ollama {
         if (Online.on() && NeuroCfg.on("Llm")) { if (mock == null) stopOwn(); return; }      // it is started again when a picture is to be looked at
         if (mock != null) return;
         Thread t = new Thread(() -> {
+            listen();
             boolean mine = NeuroCfg.on("Llm") && bundled();
             if (mine) startOwn(); else stopOwn();
             long end = System.currentTimeMillis() + OWN_START;
@@ -131,6 +154,7 @@ public final class Ollama {
 
     /** Ollama is there (the one that came with the pet is started for it). Not on the event thread. */
     static boolean answers() {
+        listen();
         startOwn();
         for (int i = 0; i < (bundled() ? 40 : 1); i++) {
             try { if (Http.request("GET", base() + "/api/tags", null, 800, 1500).code == 200) return true; } catch (Throwable t) { }
@@ -198,16 +222,13 @@ public final class Ollama {
             b.append("\"model\":").append(Http.q(NeuroCfg.get("LlmModel")));
             b.append(",\"system\":").append(Http.q(system));
             b.append(",\"prompt\":").append(Http.q(prompt));
-            b.append(",\"stream\":false");
+            b.append(",\"stream\":false,\"think\":false");
             b.append(",\"keep_alive\":").append(Http.q(NeuroCfg.get("LlmKeepAlive")));
             if (json) b.append(",\"format\":\"json\"");
             b.append(",\"options\":{\"temperature\":").append(json ? "0.2" : "0.9");
-            b.append(",\"num_predict\":").append(maxTokens);
             if (!NeuroCfg.on("LlmUseGpu")) b.append(",\"num_gpu\":0");
-            b.append("}}");
-            Http.Resp r = think(chatBase(), "/api/generate", b.toString(), 60000);
-            if (r.code != 200) { log.fine("ollama http " + r.code + " " + r.text()); return null; }
-            return json ? Http.str(r.text(), "response") : finished(r.text(), "response");
+            String r = ask("/api/generate", b.toString(), "response", maxTokens);
+            return r == null ? null : json ? unthought(Http.str(r, "response")) : finished(r, "response");
         } catch (Throwable t) {
             log.log(Level.FINE, "ollama failed", t);
             available = false;
@@ -221,9 +242,33 @@ public final class Ollama {
         try { return Http.request("POST", base + path, body, 1500, limit); } finally { Perf.own(false); }
     }
 
+    private static final int LIMIT_MS = 60000, ROOM = 1500;
+    /** The model that thinks before it speaks although it is told not to: it needs room for that. */
+    private static volatile String thinker = "";
+
+    /** Asks the model for at most {@code max} tokens ({@code open}: the request up to the options). One that has used them all up for thinking is asked once more, with room for it. Null: no answer. */
+    private static String ask(String path, String open, String field, int max) throws Exception {
+        String model = NeuroCfg.get("LlmModel");
+        long began = System.currentTimeMillis();
+        for (boolean room = model.equals(thinker); ; room = true) {
+            long left = LIMIT_MS - (System.currentTimeMillis() - began);
+            if (left < 3000) return null;
+            Http.Resp r = think(chatBase(), path, open + ",\"num_predict\":" + (room ? max + ROOM : max) + "}}", (int) left);
+            if (r.code != 200) { log.fine("ollama http " + r.code + " " + r.text()); return null; }
+            String t = r.text(), said = unthought(Http.str(t, field));
+            if (said != null && !said.trim().isEmpty()) return t;
+            if (room || !"length".equals(Http.str(t, "done_reason"))) return null;
+            thinker = model;
+            log.info("this model thinks first, it gets more room");
+        }
+    }
+
+    /** Without what it thought aloud, also when it never came to an end with that. */
+    static String unthought(String s) { return s == null ? null : s.replaceAll("(?s)<think>.*?</think>", "").replaceAll("(?s)<think>.*", "").replaceAll("(?s)^.*</think>", ""); }
+
     /** The answer; when the model reached its limit in the middle of a sentence, without that rest. */
     private static String finished(String json, String field) {
-        String s = Http.str(json, field);
+        String s = unthought(Http.str(json, field));
         return s != null && "length".equals(Http.str(json, "done_reason")) ? shorten(s.trim(), s.trim().length()) : s;
     }
 
@@ -284,13 +329,11 @@ public final class Ollama {
                 b.append(",{\"role\":\"assistant\",\"content\":").append(Http.q(e[1])).append("}");
             }
             b.append(",{\"role\":\"user\",\"content\":").append(Http.q(user)).append("}]");
-            b.append(",\"stream\":false,\"keep_alive\":").append(Http.q(NeuroCfg.get("LlmKeepAlive")));
-            b.append(",\"options\":{\"temperature\":").append(temperature).append(",\"num_predict\":").append(maxTokens);
+            b.append(",\"stream\":false,\"think\":false,\"keep_alive\":").append(Http.q(NeuroCfg.get("LlmKeepAlive")));
+            b.append(",\"options\":{\"temperature\":").append(temperature);
             if (!NeuroCfg.on("LlmUseGpu")) b.append(",\"num_gpu\":0");
-            b.append("}}");
-            Http.Resp r = think(chatBase(), "/api/chat", b.toString(), 60000);
-            if (r.code != 200) { log.fine("ollama chat http " + r.code + " " + r.text()); return null; }
-            return finished(r.text(), "content");
+            String r = ask("/api/chat", b.toString(), "content", maxTokens);
+            return r == null ? null : finished(r, "content");
         } catch (Throwable t) {
             log.log(Level.FINE, "ollama chat failed", t);
             available = false;

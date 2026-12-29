@@ -78,12 +78,15 @@ enum Addon {
     /** It is in the folder of the pet (and not somewhere else on this PC): then it can be taken away again. */
     boolean own() { return this == MODEL ? Ollama.bundled() : this == VOICE ? LiveVoice.bundled() : installed(); }
 
+    static int LOOK_AGAIN_MS = 1500;
     /** {@code zip}: a file somebody has already, or null to fetch it. */
     private void unpack(File zip, final Runnable changed) throws IOException {
         final String[] p = part();
         final long bytes = Long.parseLong(p[2]);
         final int[] shown = {-1};
         File dir = Own.file(p[0]), got = new File(Own.file("."), p[1]);
+        boolean ours = zip == null, lost = false;
+        if (ours && got.length() == bytes) zip = got;                      // still there from the last time, when something took a file away
         boolean fetched = zip == null;
         try {
             if (fetched) { zip = got; Net.file(p[5], got, p[4], bytes + 1000, (n, all) -> { step((int) (n * 85 / bytes), shown, changed); return !stop; }); }
@@ -115,10 +118,13 @@ enum Addon {
                     put.add(f);
                     try (OutputStream o = new java.io.FileOutputStream(f)) { for (int k; (k = in.read(b)) > 0; ) { o.write(b, 0, k); n += k; step(from + (int) (n * (99 - from) / Math.max(1, all)), shown, changed); if (stop) throw new Net.Stopped(); } }
                 }
+                Thread.sleep(LOOK_AGAIN_MS);                                 // a virus scanner takes a moment
+                for (File f : put) if (!f.isFile()) { lost = true; throw new IOException("裝好的 " + f.getName() + " 不見了，可能是防毒軟體拿走的。把桌寵的資料夾設成例外，再按一次安裝"); }
                 done = true;
+            } catch (InterruptedException e) { throw new IOException(e);
             } finally { if (!done) { for (File f : put) f.delete(); empty(dir); } }
         } catch (java.security.NoSuchAlgorithmException e) { throw new IOException(e); }
-        finally { if (fetched) got.delete(); }
+        finally { if (ours && !lost) got.delete(); }
     }
 
     /** Folders with nothing in them. */
@@ -143,6 +149,7 @@ enum Addon {
     boolean installed() {
         if (!Desktop.WIN && this == EYE) return false;
         if (this == EAR) return Desktop.WIN && server().isFile() && new File(ear(), MODEL_FILE).isFile();
+        if (this == MODEL) Ollama.listen();
         if (this == MODEL) return Ollama.bundled() || Ollama.has(NeuroCfg.get("LlmModel"));
         if (this == VOICE) return LiveVoice.bundled() || LiveVoice.installed();
         return Ollama.has(model());
@@ -311,7 +318,7 @@ enum Addon {
         }
         private void put(JButton... l) { buttons.removeAll(); for (JButton b : l) buttons.add(b); buttons.revalidate(); buttons.repaint(); }
         private void showState() {
-            int p = a.percent;
+            int p = a.percent; Boolean there = this.there;
             if (!Desktop.WIN && a.unsupportedOnLinux()) {
                 put();
                 state.setText(a == MODEL ? "Use external Ollama on Linux" :

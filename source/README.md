@@ -1,8 +1,8 @@
-# Source code of NeuroPet 2026.12.29-2
+# Source code of NeuroPet 2026.12.29-3
 
-This is the complete source code of `Neurolings.jar` in NeuroPet 2026.12.29-2. The program is under [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE); there is no warranty.
+This is the complete source code of `Neurolings.jar` in NeuroPet 2026.12.29-3. The program is under [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE); there is no warranty.
 
-這裡是 NeuroPet 2026.12.29-2 主程式 `Neurolings.jar` 的完整原始碼，整體以 [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE) 授權，不提供任何擔保。
+這裡是 NeuroPet 2026.12.29-3 主程式 `Neurolings.jar` 的完整原始碼，整體以 [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE) 授權，不提供任何擔保。
 
 ## Build / 編譯
 
@@ -51,10 +51,8 @@ and feature limitations.
 These files of the engine were changed for NeuroPet in December 2026. The originals are in `engine`, the changed ones in `src`; everything else in `src` is new. 下面這些引擎檔案在 2026 年 12 月改過，原本的在 `engine`，改過的在 `src`；`src` 其他的檔案都是新寫的。
 
 - `com/group_finity/mascot/Main.java`
-- `com/group_finity/mascot/NativeFactory.java` (Linux selects the generic X11 renderer)
-- `com/group_finity/mascot/generic/GenericEnvironment.java` (Linux monitor geometry)
-- `com/group_finity/mascot/generic/GenericTranslucentWindow.java` (Linux ARGB renderer and input-only shapes)
 - `com/group_finity/mascot/Mascot.java`
+- `com/group_finity/mascot/NativeFactory.java`
 - `com/group_finity/mascot/action/ActionBase.java`
 - `com/group_finity/mascot/action/Breed.java`
 - `com/group_finity/mascot/action/Fall.java`
@@ -63,6 +61,8 @@ These files of the engine were changed for NeuroPet in December 2026. The origin
 - `com/group_finity/mascot/behavior/UserBehavior.java`
 - `com/group_finity/mascot/config/Configuration.java`
 - `com/group_finity/mascot/environment/MascotEnvironment.java`
+- `com/group_finity/mascot/generic/GenericEnvironment.java`
+- `com/group_finity/mascot/generic/GenericTranslucentWindow.java`
 - `com/group_finity/mascot/image/ImagePair.java`
 - `com/group_finity/mascot/image/ImagePairLoader.java`
 - `com/group_finity/mascot/imagesetchooser/ImageSetChooser.java`

@@ -158,7 +158,7 @@ final class Bank {
             if (noCards) return;
             Toast was = card; card = null; if (was != null) was.shut();
             final Toast[] t = new Toast[1];
-            t[0] = Toast.card(NeuroUi.face(e), "Evil 來討債", Lang.t("你欠她 {n} 塊餅乾").replace("{n}", "" + owed()), Lang.t("不還的話，她會加一塊利息"), NeuroSettings.ACCENT, new String[]{"還她", "不還"}, b -> { t[0].shut(); answer(b == 0); });
+            t[0] = Toast.card(NeuroUi.face(e), "Evil 來討債", Lang.t("你欠她 {n} 塊餅乾").replace("{n}", "" + owed()).replace(" 1 cookies", " 1 cookie"), Lang.t("不還的話，她會加一塊利息"), NeuroSettings.ACCENT, new String[]{"還她", "不還"}, b -> { t[0].shut(); answer(b == 0); });
             card = t[0];
         });
         Brain.later(1500 + WAIT_MS, () -> { if (!asking) return; asking = false; Toast c = card; card = null; if (c != null) c.shut(); tell("no answer"); Brain.sayCategory(e, "bank.later", false); });
