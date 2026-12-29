@@ -1,6 +1,6 @@
 # NeuroPet
 
-**[English](#english)** ・ **[繁體中文](#繁體中文)** ・ **[简体中文](#简体中文)**
+**[English](#english)** ・ **[繁體中文](#繁體中文)** ・ **[简体中文](#简体中文)** ・ **[日本語](README.ja.md)**
 
 ## English
 
