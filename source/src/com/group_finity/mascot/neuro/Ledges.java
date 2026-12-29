@@ -66,7 +66,7 @@ public final class Ledges {
     private Ledges() {}
 
     static synchronized void start() {
-        if (eyes != null) return;
+        if (!Desktop.WIN || eyes != null) return;
         eyes = new Thread(Ledges::watch, "NeuroLedges");
         eyes.setDaemon(true);
         eyes.setPriority(Thread.MIN_PRIORITY + 1);

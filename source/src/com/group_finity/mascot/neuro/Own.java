@@ -34,6 +34,7 @@ final class Own {
 
     /** This program, and what it starts itself, ends together with the pet, and leaves the processor to others first. */
     static synchronized void tie(Process p) {
+        if (!Desktop.WIN) return;
         try {
             if (Native.POINTER_SIZE != 8) return;
             if (kernel == null) kernel = Native.load("kernel32", Kernel.class);

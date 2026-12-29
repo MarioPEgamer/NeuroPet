@@ -180,12 +180,12 @@ public final class LiveVoice {
         String r = (bundled() ? Own.file("voice_engine").getPath() : NeuroCfg.get("NeoTtsFolder")).replace('\\', '/');
         return r.endsWith("/") ? r.substring(0, r.length() - 1) : r;
     }
-    static boolean bundled() { return Own.file("voice_engine/cpu_voice/bert.onnx").isFile(); }
+    static boolean bundled() { return Desktop.WIN && Own.file("voice_engine/cpu_voice/bert.onnx").isFile(); }
     private static File python() { return new File(root() + (bundled() ? "/python/python.exe" : "/neo-tts/.venv/Scripts/python.exe")); }
     private static File script() { return new File("./tts/server.py"); }
 
     /** Everything it needs is there. */
-    static boolean installed() { return python().isFile() && script().isFile() && new File(root() + "/cpu_voice/bert.onnx").isFile(); }
+    static boolean installed() { return Desktop.WIN && python().isFile() && script().isFile() && new File(root() + "/cpu_voice/bert.onnx").isFile(); }
 
     static long freeMB() {
         if (mockFree >= 0) return mockFree;

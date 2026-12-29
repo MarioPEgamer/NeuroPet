@@ -10,6 +10,22 @@ You need a JDK 8. Run `build.bat` (Windows) or `sh build.sh`. It makes `Neurolin
 
 需要 JDK 8。執行 `build.bat`（Windows）或 `sh build.sh`，會做出 `Neurolings.jar`，放進 NeuroPet 資料夾取代原本的就可以執行。
 
+## Linux desktop support (29 December 2026)
+
+This Linux port is a modification of the GPL-3.0 NeuroPet source; existing
+engine and asset licence notices remain unchanged.
+
+## Linux developer validation
+
+Use a Java 8 desktop JDK and X11 (or XWayland). To compile and smoke-test with
+synthetic sprite artwork, run `sh tests/linux-smoke.sh` from this directory
+under an available X11 display, or `xvfb-run -a sh tests/linux-smoke.sh`.
+Use `sh tests/linux-smoke.sh --headless` for the launcher and Windows-only
+safety guards when no display is available. This does not test GUI rendering.
+The tests do not require the release assets, optional downloads or network.
+The Linux launcher is `package/Start.sh`; see the main README for deployment
+and feature limitations.
+
 ## What is in here / 內容
 
 | Folder | What | Licence |
@@ -28,6 +44,7 @@ You need a JDK 8. Run `build.bat` (Windows) or `sh build.sh`. It makes `Neurolin
 These files of the engine were changed for NeuroPet in December 2026. The originals are in `engine`, the changed ones in `src`; everything else in `src` is new. 下面這些引擎檔案在 2026 年 12 月改過，原本的在 `engine`，改過的在 `src`；`src` 其他的檔案都是新寫的。
 
 - `com/group_finity/mascot/Main.java`
+- `com/group_finity/mascot/NativeFactory.java` (Linux selects the existing generic X11 renderer)
 - `com/group_finity/mascot/Mascot.java`
 - `com/group_finity/mascot/action/ActionBase.java`
 - `com/group_finity/mascot/action/Breed.java`

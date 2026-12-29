@@ -352,6 +352,12 @@ public class Main {
 
     private void createTrayIcon() {
         log.log(Level.INFO, "create a tray icon");
+        // Some X11/XWayland desktops expose no Java-compatible system tray.
+        // The mascot context menu still provides settings and Exit.
+        if (com.sun.jna.Platform.isLinux() && !SystemTray.isSupported()) {
+            log.log(Level.INFO, "System tray unavailable; use the mascot context menu");
+            return;
+        }
         BufferedImage image = null;
         try {
             image = ImageIO.read(new File("./img/icon.png"));
@@ -643,7 +649,11 @@ public class Main {
             });
             SystemTray.getSystemTray().add(icon);
         }
-        catch (AWTException e) {
+        catch (AWTException | UnsupportedOperationException e) {
+            if (com.sun.jna.Platform.isLinux()) {
+                log.log(Level.INFO, "System tray unavailable; use the mascot context menu", e);
+                return;
+            }
             log.log(Level.SEVERE, "Failed to create tray icon", e);
             Main.showError(this.languageBundle.getString("FailedDisplaySystemTrayErrorMessage") + "\n" + this.languageBundle.getString("SeeLogForDetails"));
             this.exit();

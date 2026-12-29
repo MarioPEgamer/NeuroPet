@@ -32,7 +32,7 @@ public final class Ollama {
     private static volatile boolean shortOfMemory = false;
 
     /** ./ai/ollama.exe is there, and no other address was entered in the settings. */
-    static boolean bundled() { return typed().equals(NeuroCfg.DEFAULTS.get("LlmUrl")) && Own.file("ai/ollama.exe").isFile(); }
+    static boolean bundled() { return Desktop.WIN && typed().equals(NeuroCfg.DEFAULTS.get("LlmUrl")) && Own.file("ai/ollama.exe").isFile(); }
 
     /** Starts it if it is there and not running; it takes a second or two until it answers. Not on the event thread. */
     static synchronized void startOwn() {
