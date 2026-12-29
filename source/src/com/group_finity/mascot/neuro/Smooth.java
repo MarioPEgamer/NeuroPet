@@ -82,7 +82,7 @@ public final class Smooth {
         double lastChange = -1e9;
         boolean off = false;
         // the drawing; guarded by "this"
-        boolean held = false, through;
+        boolean held = false, through; boolean hid;
         double fadeAt = -1e9, fadeLen = 1, fadeX, fadeY, dx, dy;
         int[] px, canvas;                                         // px = what was drawn last
         int alpha, capW = 0, capH = 0, errors = 0;
@@ -315,8 +315,10 @@ public final class Smooth {
             Wear.Look hat = Wear.dress(p.m, a.img, a.look, px, w, h);                    // with a hat on it is a little larger
             if (hat != null) { px = hat.px; w = hat.w; h = hat.h; ox = hat.ox; oy = hat.oy; }
             double dx = Math.rint((x - a.img.getCenter().x - ox) * 16) / 16, dy = Math.rint((y - a.img.getCenter().y - oy) * 16) / 16;
+            Hide.View hid = Hide.view(p.m);                                              // hide and seek
+            if (hid != null) { dy = Math.rint((dy + hid.down) * 16) / 16; more = true; }
             boolean moved = !p.shown || x != p.shownX || y != p.shownY || px != p.px, same = p.shown && px == p.px
-                && dx == p.dx && dy == p.dy && alpha == p.alpha && a.through == p.through;
+                && hid == null && !p.hid && dx == p.dx && dy == p.dy && alpha == p.alpha && a.through == p.through;
             if (same) { p.shownX = x; p.shownY = y; return more; }
             double t0 = now();
             // the window lies on a coarse grid: it does not have to move for every pixel, and at 125 to 250 % there is nothing for Windows to round
@@ -327,6 +329,8 @@ public final class Smooth {
                 p.canvas = new int[p.capW * p.capH];
             }
             compose(px, w, h, dx - left, dy - top, p.canvas, p.capW, p.capH);
+            p.hid = hid != null;
+            if (hid != null) Hide.cut(hid, p.canvas, p.capW, p.capH, left, top);
             boolean ok = false;
             try { ok = !failNext && p.win.present(p.canvas, p.capW, p.capH, left, top, alpha); } catch (Throwable t) { log.log(Level.FINE, "present", t); }
             if (!ok) {

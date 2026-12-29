@@ -1,21 +1,61 @@
-version	2026.12.29-3
-0	fix	zh-TW	小模型裝到 100% 又變回「還沒裝」
-0	fix	zh-CN	小模型装到 100% 又变回「还没装」
-0	fix	en	The small model reached 100% and then said it was not installed
-0	fix	ja	小型モデルが100%になったのに「入っていない」に戻ってしまう
-0	fix	ko	소형 모델이 100%까지 갔는데 다시 "설치 안 됨"으로 돌아가던 문제
-1	fix	zh-TW	「Ollama 位址」改過、連不上時，她們就只講錄好的台詞。現在會改用附的小模型
-1	fix	zh-CN	「Ollama 地址」改过、连不上时，她们就只讲录好的台词。现在会改用附的小模型
-1	fix	en	With a changed "Ollama address" that did not answer, they only used recorded lines. Now they fall back to their own small model
-1	fix	ja	「Ollama のアドレス」を変えてつながらないと、録音済みのセリフだけになっていた。今は付属の小型モデルを使います
-1	fix	ko	"Ollama 주소"를 바꿨는데 연결이 안 되면 녹음된 대사만 하던 문제. 이제 함께 온 소형 모델을 써요
-2	fix	zh-TW	檔案被防毒軟體拿走時沒有說明。現在會告訴你，再按一次安裝也不用重新下載
-2	fix	zh-CN	文件被杀毒软件拿走时没有说明。现在会告诉你，再按一次安装也不用重新下载
-2	fix	en	No word when an antivirus took a file away. Now it tells you, and pressing Install again needs no new download
-2	fix	ja	ウイルス対策ソフトがファイルを消しても何も出なかった。今は知らせるので、もう一度インストールを押すだけ。再ダウンロードは不要です
-2	fix	ko	백신이 파일을 지워도 아무 말이 없던 문제. 이제 알려 주고, 설치를 다시 눌러도 새로 받지 않아요
-3	fix	zh-TW	會先思考的大模型，有時候什麼都不回答
-3	fix	zh-CN	会先思考的大模型，有时候什么都不回答
-3	fix	en	Larger models that think first sometimes gave no answer
-3	fix	ja	先に考えるタイプの大きなモデルが、何も答えないことがあった
-3	fix	ko	먼저 생각하는 큰 모델이 가끔 아무 대답도 하지 않던 문제
+version	2026.12.30
+0	new	zh-TW	十二月三十一日晚上一起倒數，零點放煙火。想先看：右鍵 → 跳舞 → 跨年倒數彩排
+0	new	zh-CN	十二月三十一日晚上一起倒数，零点放烟火。想先看：右键 → 跳舞 → 跨年倒数彩排
+0	new	en	They count down to the New Year with you, with fireworks at midnight. To see it now: right-click → Dance → Rehearse the countdown
+0	new	ja	大晦日の夜は一緒にカウントダウン。0時に花火が上がります。今すぐ見るなら：右クリック → 踊る → カウントダウンのリハーサル
+0	new	ko	12월 31일 밤에 같이 카운트다운하고 자정에 불꽃놀이를 해요. 지금 보려면: 우클릭 → 춤추기 → 카운트다운 연습
+1	new	zh-TW	香蕉蘭姆酒和記憶體條（右鍵 → 點心）。拿在手上餵，或直接放地上
+1	new	zh-CN	香蕉兰姆酒和内存条（右键 → 点心）。拿在手上喂，或直接放地上
+1	new	en	Banana rum and sticks of RAM (right-click → Snacks). Feed them by hand or leave them on the floor
+1	new	ja	バナナラム酒とメモリ（右クリック → おやつ）。手で渡しても、床に置いてもOK
+1	new	ko	바나나 럼주와 램 (우클릭 → 간식). 손으로 주거나 바닥에 놓아 보세요
+2	new	zh-TW	躲貓貓：牠們躲到你的視窗後面，點到就算找到（右鍵 → 遊戲）
+2	new	zh-CN	躲猫猫：它们躲到你的窗口后面，点到就算找到（右键 → 游戏）
+2	new	en	Hide and seek: they hide behind your windows, click to find them (right-click → Games)
+2	new	ja	かくれんぼ：ウィンドウの後ろに隠れるので、クリックで見つけてください（右クリック → 遊ぶ）
+2	new	ko	숨바꼭질: 창 뒤에 숨어요. 클릭하면 찾은 거예요 (우클릭 → 놀이)
+3	new	zh-TW	你的生日有蛋糕和生日歌，點蠟燭就吹熄（設定 → 提醒與記憶）
+3	new	zh-CN	你的生日有蛋糕和生日歌，点蜡烛就吹熄（设置 → 提醒与记忆）
+3	new	en	A cake and a song on your birthday, click the candles to blow them out (Settings → Reminders & memory)
+3	new	ja	誕生日にはケーキと歌。ろうそくはクリックで吹き消せます（設定 → お知らせと記憶）
+3	new	ko	생일에는 케이크와 노래. 촛불을 클릭하면 꺼져요 (설정 → 알림과 기억)
+4	new	zh-TW	效能模式：電腦比較慢時，一鍵關掉吃資源的東西（右鍵 → 更多）
+4	new	zh-CN	性能模式：电脑比较慢时，一键关掉吃资源的东西（右键 → 更多）
+4	new	en	Performance mode for slower PCs: one click turns off everything heavy (right-click → More)
+4	new	ja	パフォーマンスモード：遅めのパソコン向けに、重いものをまとめてオフ（右クリック → もっと見る）
+4	new	ko	성능 모드: 느린 컴퓨터를 위해 무거운 것을 한 번에 꺼요 (우클릭 → 더 보기)
+5	new	zh-TW	自訂名句：把句子貼進設定，牠們偶爾會說（設定 → 個性與提示詞）
+5	new	zh-CN	自订名句：把句子贴进设置，它们偶尔会说（设置 → 个性与提示词）
+5	new	en	Your own quotes: paste sentences into the settings and they say them now and then (Settings → Personality & prompt)
+5	new	ja	自分で決めたセリフ：設定に貼った文を、ときどき言います（設定 → 性格とプロンプト）
+5	new	ko	직접 넣는 명언: 설정에 붙여 넣은 문장을 가끔 말해요 (설정 → 성격과 프롬프트)
+6	new	zh-TW	安裝包裡的 14 首原創曲換成官方伴奏版，換你唱。你原本就有的歌不會被動到
+6	new	zh-CN	安装包里的 14 首原创曲换成官方伴奏版，换你唱。你原本就有的歌不会被动到
+6	new	en	The 14 original songs in the package are now the official instrumentals, so you do the singing. Songs you already have stay as they are
+6	new	ja	同梱のオリジナル曲14曲が公式インスト版になりました。歌うのはあなたです。すでに持っている曲はそのまま残ります
+6	new	ko	함께 들어 있는 오리지널 곡 14곡이 공식 반주 버전으로 바뀌었어요. 노래는 직접 불러 보세요. 이미 가지고 있는 곡은 그대로 남아요
+7	new	zh-TW	從網站點到我們做過嘴型的歌（像 WannaCry），會自動用上做好的嘴型和節拍
+7	new	zh-CN	从网站点到我们做过嘴型的歌（像 WannaCry），会自动用上做好的嘴型和节拍
+7	new	en	Songs we made mouth movements for (WannaCry, for one) now use them when you get them from the site
+7	new	ja	口の動きを用意してある曲（WannaCryなど）は、サイトから選んだときも自動で使われます
+7	new	ko	입 모양을 만들어 둔 곡(WannaCry 등)은 사이트에서 골라도 자동으로 적용돼요
+8	new	zh-TW	專心完會給你一塊餅乾，日記會記下專心了多久
+8	new	zh-CN	专心完会给你一块饼干，日记会记下专心了多久
+8	new	en	You get a cookie after a round of focus, and the diary notes how long you focused
+8	new	ja	集中が終わるとクッキーがもらえて、日記に集中した時間が残ります
+8	new	ko	집중을 마치면 쿠키를 받고, 일기에 집중한 시간이 남아요
+9	new	zh-TW	看天氣撐傘、圍圍巾。要連網，所以預設關著（設定 → 心情與行為）
+9	new	zh-CN	看天气撑伞、围围巾。要连网，所以默认关着（设置 → 心情与行为）
+9	new	en	Umbrellas and scarves by the real weather. Needs the internet, so it is off at first (Settings → Mood & behavior)
+9	new	ja	本当の天気に合わせて傘やマフラー。ネットを使うので最初はオフです（設定 → 気分と行動）
+9	new	ko	실제 날씨에 맞춰 우산과 목도리. 인터넷이 필요해서 처음엔 꺼져 있어요 (설정 → 기분과 행동)
+10	new	zh-TW	靜音、鎖定畫面時休息、選牠們待在哪個螢幕、偶爾自己唱歌，也會坐在沒放到最大的視窗裡
+10	new	zh-CN	静音、锁定画面时休息、选它们待在哪个屏幕、偶尔自己唱歌，也会坐在没放到最大的窗口里
+10	new	en	Mute, rest while the screen is locked, choose their screen, let them sing on their own, and they also sit inside smaller windows
+10	new	ja	ミュート、ロック中はお休み、いる画面を選ぶ、自分から歌う。最大化していないウィンドウの中にも座ります
+10	new	ko	음소거, 화면 잠금 중 휴식, 머물 화면 고르기, 스스로 노래하기. 최대화하지 않은 창 안에도 앉아요
+11	fix	zh-TW	唱歌唱到一半，舞台燈有時候會消失
+11	fix	zh-CN	唱歌唱到一半，舞台灯有时候会消失
+11	fix	en	The stage lights sometimes disappeared during a song
+11	fix	ja	歌の途中でステージライトが消えることがあった
+11	fix	ko	노래하는 중에 무대 조명이 가끔 사라지던 문제

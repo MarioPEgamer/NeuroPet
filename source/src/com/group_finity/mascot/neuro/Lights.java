@@ -32,22 +32,49 @@ final class Lights {
         final Mascot who; final int side, index; final boolean evil;                               // side: -1 left of her (it is seen in a mirror), 1 right
         int x, top, tx, ty, still;                                                                 // where it hangs; where it shines; for how long she has stood there
         Part body, beam;
-        int drawnBody = -1, drawnBeam = -1, nx, ny; double seen, level;
+        int drawnBody = -1, drawnBeam = -1, nx, ny; double seen, level; boolean bare;
         /** Its pictures, made beforehand: the light for each step of the swing; the lamp for each step and each strength of the kick. */
-        short[][] beams; int[][] bodies = new int[STEPS * KICKS][]; Rectangle[] places; int[] paper;
+        Beam[] beams; Rectangle[] places;
+        @SuppressWarnings("unchecked") final java.lang.ref.SoftReference<Pic>[] bodies = new java.lang.ref.SoftReference[STEPS * KICKS];      // (Java may throw them away when it needs the room; then they are drawn again)
         Lamp(Mascot who, int side, int index) { this.who = who; this.side = side; this.index = index; evil = "Eviling".equals(Brain.base(who.getImageSet())); }
     }
+    /** Of every row only the piece that has something in it: most of these pictures is empty, whole ones took more than 100 MB while two of them sang. */
+    private static class Rows {
+        final int w, h; final int[] from, at;
+        Rows(int w, int h, java.util.function.IntPredicate full) {
+            this.w = w; this.h = h; from = new int[h]; at = new int[h + 1];
+            for (int y = 0; y < h; y++) { int a = 0, b = w; while (a < b && !full.test(y * w + a)) a++; while (b > a && !full.test(y * w + b - 1)) b--; from[y] = a; at[y + 1] = at[y] + b - a; }
+        }
+    }
+    static final class Beam extends Rows {
+        final short[] v;
+        Beam(short[] px, int w, int h) { super(w, h, i -> px[i] != 0); v = new short[at[h]]; for (int y = 0; y < h; y++) System.arraycopy(px, y * w + from[y], v, at[y], at[y + 1] - at[y]); }
+        /** In a colour, on this paper (or on a larger one when it is too small). */
+        int[] paint(int[] hue, int[] o) {
+            if (o == null || o.length < w * h) o = new int[w * h]; else java.util.Arrays.fill(o, 0, w * h, 0);
+            for (int y = 0; y < h; y++) for (int i = at[y], to = y * w + from[y]; i < at[y + 1]; i++, to++) o[to] = colour(v[i], hue);
+            return o;
+        }
+    }
+    static final class Pic extends Rows {
+        final int[] v;
+        Pic(int[] px, int w, int h) { super(w, h, i -> px[i] != 0); v = new int[at[h]]; for (int y = 0; y < h; y++) System.arraycopy(px, y * w + from[y], v, at[y], at[y + 1] - at[y]); }
+        int[] paint(int[] o) { java.util.Arrays.fill(o, 0); for (int y = 0; y < h; y++) System.arraycopy(v, at[y], o, y * w + from[y], at[y + 1] - at[y]); return o; }
+    }
+    /** What goes to the windows is put together here, one after the other (only the thread of the lights uses it). */
+    private static int[] paper; private static final int[] sheet = new int[190 * 200];           // BODY_W x BODY_H
     /** A window and what is in it. */
     private static final class Part {
-        final TranslucentWindow w; final SmoothWindow s; int[] px; Rectangle at = new Rectangle(); int alpha = -1; boolean fresh;
+        final TranslucentWindow w; final SmoothWindow s; int[] px; Rectangle at = new Rectangle(); int alpha = -1; boolean fresh, up;
         Part() { w = NativeFactory.getInstance().newTransparentWindow(); s = SmoothWindow.of(w); if (s != null) { s.ghost(); w.setAlwaysOnTop(true); } }
-        void put(int alpha) {
+        void put(int alpha) { up = true;
             if (s == null || px == null) return;
             if (!fresh && alpha == this.alpha) return;
             s.present(fresh ? px : null, at.width, at.height, at.x, at.y, alpha);
             fresh = false; this.alpha = alpha;
             if (!w.asComponent().isVisible()) { w.asComponent().setBounds(at); w.asComponent().setVisible(true); s.present(px, at.width, at.height, at.x, at.y, alpha); }
         }
+        void hide() { up = false; if (w.asComponent().isVisible()) w.asComponent().setVisible(false); }
         /** Its window right behind hers. */
         void s_(Mascot m) { if (s != null) Songs.behind(s.handle(), m); }
         void close() { if (s != null) s.close(); try { w.dispose(); } catch (Throwable t) { log.log(Level.FINE, "close", t); } }
@@ -62,7 +89,7 @@ final class Lights {
         return b;
     }
 
-    static final int BODY_W = 190, BODY_H = 200;                                                    // the window of a lamp; it hangs in the middle of its upper edge
+    static final int BODY_W = 190, BODY_H = 200, BARE = 142;                                                    // the window of a lamp; it hangs in the middle of its upper edge
     /** Half the size of the drawing. The lamp hangs at (BODY_W/2, 0) and turns by "turn". */
     static BufferedImage body(boolean evil, int side, double turn, double kick) {
         BufferedImage o = new BufferedImage(BODY_W, BODY_H, BufferedImage.TYPE_INT_ARGB_PRE);
@@ -120,12 +147,13 @@ final class Lights {
     /** The same in a colour. */
     static int[] paint(short[] s, int[] hue, int[] o) {
         if (o == null || o.length != s.length) o = new int[s.length];
-        for (int i = 0; i < s.length; i++) {
-            int A = s[i] >> 8 & 255, w = s[i] & 255, c = A << 24;
-            if (A > 0) for (int n = 0; n < 3; n++) c |= (hue[n] * 255 + (255 - hue[n]) * w) * A / 65025 << (16 - 8 * n);
-            o[i] = c;
-        }
+        for (int i = 0; i < s.length; i++) o[i] = colour(s[i], hue);
         return o;
+    }
+    private static int colour(short s, int[] hue) {
+        int A = s >> 8 & 255, w = s & 255, c = A << 24;
+        if (A > 0) for (int n = 0; n < 3; n++) c |= (hue[n] * 255 + (255 - hue[n]) * w) * A / 65025 << (16 - 8 * n);
+        return c;
     }
 
     /** How bright a lamp is at this beat: they take turns, each beat one of them; at the loud places the other one does not go down so far. */
@@ -154,14 +182,21 @@ final class Lights {
     // ------------------------------------------------------------------ while the song goes on
 
     private static Thread thread;
+    static volatile boolean trouble;                                                                // for the tests: as if the memory were full, once
+    /** Test hook: how many lamps can be seen themselves. */
+    static volatile int bodies = 0;
     static volatile int seen;                                                                       // for the tests: lamps that are on
 
-    static boolean on() { return NeuroCfg.on("SongLights"); }
+    static boolean on() { return NeuroCfg.on("SongLights") && !Brain.eco(); }
 
     /** The song begins (or there is another one). */
     static synchronized void start() {
         if (!on() || thread != null && thread.isAlive()) return;
-        thread = new Thread("Neuro-Lights") { @Override public void run() { try { loop(); } catch (Throwable t) { log.log(Level.WARNING, "lights", t); } finally { seen = 0; } } };
+        thread = new Thread("Neuro-Lights") { @Override public void run() {
+            for (int go = 0; go < 5; go++) try { loop(); return; }
+            catch (OutOfMemoryError e) { seen = 0; paper = null; log.log(Level.WARNING, "lights: no memory left, once more in a moment", e); try { Thread.sleep(3000); } catch (InterruptedException x) { return; } if (!Songs.on()) return; }
+            catch (Throwable t) { log.log(Level.WARNING, "lights", t); return; } finally { seen = 0; paper = null; }
+        } };
         thread.setDaemon(true);
         thread.start();
     }
@@ -172,6 +207,7 @@ final class Lights {
             int n = 0, idle = 0;
             while (true) {
                 long t0 = System.nanoTime();
+                if (trouble) { trouble = false; throw new OutOfMemoryError("test"); }
                 List<Mascot> cast = on() ? Songs.lit() : new ArrayList<Mascot>();
                 for (Mascot m : cast) { boolean has = false; for (Lamp l : lamps) has |= l.who == m; if (!has) for (int s = -1; s < 2; s += 2) lamps.add(new Lamp(m, s, s < 0 ? 0 : 1)); }
                 double beat = Songs.beat();
@@ -181,7 +217,7 @@ final class Lights {
                     if (!wanted && l.seen <= 0) { if (l.body != null) { l.body.close(); l.beam.close(); } lamps.remove(l); continue; }
                     draw(l, beat, wanted, n);
                 }
-                seen = lamps.size();
+                seen = lamps.size(); int b = 0; for (Lamp l : lamps) if (l.body != null && l.body.up) b++; bodies = b;
                 if (!lamps.isEmpty() || Songs.on()) idle = 0; else if (++idle > 25) return;            // (it may be here a moment before the song is)
                 n++;
                 Thread.sleep(Math.max(5, 40 - (System.nanoTime() - t0) / 1000000));
@@ -194,34 +230,41 @@ final class Lights {
         com.group_finity.mascot.environment.Area w = l.who.getEnvironment().getWorkArea();
         int floor = Math.min(a.y, w.getBottom());
         if (l.body == null) {
-            l.body = new Part(); l.beam = new Part(); l.top = w.getTop();
+            l.body = new Part(); l.beam = new Part(); l.top = w.getTop(); l.bare = false;
             int d = (int) Math.min(330, (floor - l.top) * 0.42), x = a.x + l.side * d;
             l.x = Math.max(w.getLeft() + BODY_W / 2, Math.min(w.getRight() - BODY_W / 2, x));
         }
+        boolean bare = !NeuroCfg.on("SongLamps");
+        if (bare != l.bare) { l.bare = bare; l.top = w.getTop() - (bare ? BARE : 0); l.beams = null; l.nx = Integer.MIN_VALUE; if (bare) l.body.hide(); }      // only the light: it comes from above the edge of the screen
         if (Math.abs(a.x - l.nx) > 2 || Math.abs(floor - l.ny) > 2) { l.nx = a.x; l.ny = floor; l.still = 0; } else l.still++;
         if (l.beams == null || l.still > 8 && (l.nx != l.tx || l.ny != l.ty)) {                     // she stands somewhere else: all of it anew
             l.tx = l.nx; l.ty = l.ny;
             int side = l.x >= l.tx ? 1 : -1;                                                        // at the edge of the screen both may hang on the same side
-            short[][] beams = new short[STEPS][]; Rectangle[] places = new Rectangle[STEPS];
+            l.beams = null;
+            Beam[] beams = new Beam[STEPS]; Rectangle[] places = new Rectangle[STEPS];
             for (int i = 0; i < STEPS; i++) {
                 int to = spot(l.tx, side, i); double[] g = glass(turn(to - l.x, l.ty - l.top, side), side);
-                beams[i] = beam(l.x + g[0], l.top + g[1], to, l.ty, places[i] = new Rectangle());
+                short[] px = beam(l.x + g[0], l.top + g[1], to, l.ty, places[i] = new Rectangle());
+                int over = Math.max(0, Math.min(places[i].height - 1, w.getTop() - places[i].y));                   // nothing above the edge: another screen may be there
+                if (over > 0) { px = java.util.Arrays.copyOfRange(px, over * places[i].width, px.length); places[i].y += over; places[i].height -= over; }
+                beams[i] = new Beam(px, places[i].width, places[i].height);
             }
-            l.beams = beams; l.places = places; l.bodies = new int[STEPS * KICKS][]; l.drawnBody = l.drawnBeam = -1;
+            l.beams = beams; l.places = places; java.util.Arrays.fill(l.bodies, null); l.drawnBody = l.drawnBeam = -1;
         }
         boolean here = l.nx == l.tx && l.ny == l.ty, dances = here && wanted && Songs.moves() && NeuroCfg.on("SongLightsMove"), loud = Songs.loud();
         int side = l.x >= l.tx ? 1 : -1, step = dances ? step(beat, l.index, loud) : 0, kick = dances ? kick(beat, l.index, loud) : 0, pic = step * KICKS + kick;
         int down = (int) Math.round(-BODY_H * Math.pow(1 - l.seen, 3)), key = pic * 1000 - down;
-        if (key != l.drawnBody) {
-            if (l.bodies[pic] == null) l.bodies[pic] = ((DataBufferInt) body(l.evil, side, turn(spot(l.tx, side, step) - l.x, l.ty - l.top, side), kick / (KICKS - 1.0)).getRaster().getDataBuffer()).getData();
-            l.body.px = l.bodies[pic]; l.body.at.setBounds(l.x - BODY_W / 2, l.top + down, BODY_W, BODY_H); l.body.fresh = true; l.drawnBody = key;
+        if (!bare && key != l.drawnBody) {
+            Pic b = l.bodies[pic] == null ? null : l.bodies[pic].get();
+            if (b == null) l.bodies[pic] = new java.lang.ref.SoftReference<Pic>(b = new Pic(((DataBufferInt) body(l.evil, side, turn(spot(l.tx, side, step) - l.x, l.ty - l.top, side), kick / (KICKS - 1.0)).getRaster().getDataBuffer()).getData(), BODY_W, BODY_H));
+            l.body.px = b.paint(sheet); l.body.at.setBounds(l.x - BODY_W / 2, l.top + down, BODY_W, BODY_H); l.body.fresh = true; l.drawnBody = key;
             l.body.put(255);
         }
-        if (step != l.drawnBeam) { l.beam.px = l.paper = paint(l.beams[step], hue(l.evil, l.index), l.paper); l.beam.at = l.places[step]; l.beam.fresh = true; l.drawnBeam = step; }
+        if (step != l.drawnBeam) { l.beam.px = paper = l.beams[step].paint(hue(l.evil, l.index), paper); l.beam.at = l.places[step]; l.beam.fresh = true; l.drawnBeam = step; }
         boolean fine = l.seen > 0.95 && wanted && here && l.ty >= w.getBottom() - 3;                // it goes on when the lamp has arrived
         double to = fine ? Songs.moves() ? level(beat, l.index, loud, Songs.sounds(l.who)) : 0.3 : 0;
         l.level = to > l.level ? Math.min(to, l.level + 0.5) : Math.max(to, l.level - 0.16);
         l.beam.put((int) Math.round(255 * l.level));
-        if (n % 25 == 3) { l.body.s_(l.who); l.beam.s_(l.who); }                                        // from the back: the lamp, its light, she
+        if (n % 25 == 3) { if (!bare) l.body.s_(l.who); l.beam.s_(l.who); }                                        // from the back: the lamp, its light, she
     }
 }

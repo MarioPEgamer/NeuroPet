@@ -84,6 +84,8 @@ final class Lyrics {
     double end(int i) { return end(lines, i); }
     static double end(List<Line> lines, int i) { double a = lines.get(i).at; return i + 1 < lines.size() ? Math.min(lines.get(i + 1).at, a + 10) : a + 6; }
     /** When the voices behind are through: they may go on into the next line in front, but not into the next one of their own, nor past an empty line. */
+    /** The instrumental begins so many seconds later than the song the times are of. */
+    void later(double seconds) { for (Line x : all) x.at += seconds; }
     double backEnd(int i) {
         Line b = back.get(i);
         double next = b.at + 6, stop = i + 1 < back.size() ? back.get(i + 1).at : Double.MAX_VALUE;

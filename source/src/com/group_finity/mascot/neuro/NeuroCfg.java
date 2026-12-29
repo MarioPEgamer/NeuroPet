@@ -94,6 +94,8 @@ public final class NeuroCfg {
         DEFAULTS.put("PetHearts", "true");              // hearts rise from a stroked head
         DEFAULTS.put("SwitchReact", "true");
         DEFAULTS.put("SitOnUi", "true");
+        DEFAULTS.put("SitInWindows", "true");           // also inside a smaller window in front
+        DEFAULTS.put("StayOn", "any");                  // the screen they stay on: any, main, or x,y,width,height of another
         DEFAULTS.put("Smooth", "true");
         DEFAULTS.put("Tween", "true");                   // the drawn pictures in between
         DEFAULTS.put("TweenWhat", "all");                // all, or walk: only for walking and running
@@ -128,6 +130,7 @@ public final class NeuroCfg {
         DEFAULTS.put("Diary", "true");                   // how often what happened today, and since when they are here (conf/diary.tsv, only here)
         DEFAULTS.put("BedUrge", "true");                 // late at night they yawn and tell the user to go to bed
         DEFAULTS.put("BedHour", "1");
+        DEFAULTS.put("NewYear", "true");                 // they count down on New Year's Eve, with fireworks
         DEFAULTS.put("Lonely", "true");                 // now and then one of them dances all alone, until the other one comes
         DEFAULTS.put("Rps", "true");                    // now and then they play paper, scissors, stone by themselves
         DEFAULTS.put("KaraokeDelete", "false");          // a song from there is taken away again when it is over
@@ -149,12 +152,23 @@ public final class NeuroCfg {
         DEFAULTS.put("@RememberPositions", "true");
         DEFAULTS.put("@AlwaysShowShimejiChooser", "false");
         DEFAULTS.put("GameMode", "false");
+        DEFAULTS.put("PerfMode", "false");              // no small model, no live voice, no pictures in between, no stage lights; the switches themselves stay as they are
+        DEFAULTS.put("Weather", "false");               // asks open-meteo.com for the weather of WeatherTown
+        DEFAULTS.put("WeatherTown", "");
+        DEFAULTS.put("WeatherCold", "14");              // degrees Celsius: from here on scarves
+        DEFAULTS.put("Birthday", "");                   // of the user: MM-DD or YYYY-MM-DD
+        DEFAULTS.put("OwnQuotes", "");                  // sentences of the user, one in a line
         // voice
         DEFAULTS.put("Voice", "true");
         DEFAULTS.put("VoiceBackend", "cpu");             // for lines without a recording: cpu, neotts (that program itself), off
         DEFAULTS.put("NeoTtsFolder", "D:/NeoTTS");
         DEFAULTS.put("VoiceVolume", "80");
         DEFAULTS.put("SongLights", "true");              // stage lights while they sing
+        DEFAULTS.put("SongLamps", "true");               // the lamps themselves; without them only the light
+        DEFAULTS.put("SingAlone", "false");              // they begin to sing by themselves now and then
+        DEFAULTS.put("SingAloneMinutes", "45");
+        DEFAULTS.put("SingAloneFrom", "all");            // all, fav, list:<name>
+        DEFAULTS.put("LockRest", "true");                // quiet and still while the screen is locked
         DEFAULTS.put("SongLightsMove", "true");          // ... that swing to the beat
         DEFAULTS.put("SongCaption", "true");             // the words of the song (.lrc)
         DEFAULTS.put("SongTranslation", "true");         // ... and what they mean

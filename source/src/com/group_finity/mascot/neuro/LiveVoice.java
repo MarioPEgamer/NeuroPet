@@ -61,7 +61,7 @@ public final class LiveVoice {
 
     /** Would a new line get its voice within a few seconds? If not, the server is started, and until it is there they say recorded lines. */
     static boolean can(String set) {
-        if (!wanted() || "Tuteling".equals(set)) return true;
+        if (!wanted() || Hush.muted() || "Tuteling".equals(set)) return true;
         if (ready()) return true;
         warmUp();
         return false;
@@ -89,7 +89,7 @@ public final class LiveVoice {
      * {@code still}: asked while the server gets ready; false when there is no point in waiting any longer.
      */
     static boolean prepare(final String set, final String line, final boolean asked, long wait, long limit, java.util.function.BooleanSupplier still) {
-        if (!wanted() || "Tuteling".equals(set) || line == null || line.trim().isEmpty()) return true;
+        if (!wanted() || Hush.muted() || "Tuteling".equals(set) || line == null || line.trim().isEmpty()) return true;
         String text = Lang.spoken(set, line);                          // from here on: the words that are spoken
         if (NeuroCfg.on("ClipVoice") && VoiceClips.find(set, text) != null || ofWords(set, text) != null) return true;
         if (text.matches("(?s).*[\\u3041-\\u30ff\\uac00-\\ud7a3].*")) return false;       // the voices know English and Chinese only
@@ -108,10 +108,10 @@ public final class LiveVoice {
     /** For the talk box, after an answer without a voice: why it cannot be heard, or null when it was not meant to be. */
     static String silentBecause() {
         if (!wanted()) return null;
-        return Brain.gameMode() ? "遊戲模式開著，這句只有文字" : !trouble.isEmpty() ? "這句沒有聲音：" + trouble : "這句的聲音沒做好，先只有文字";
+        return Brain.gameMode() ? "遊戲模式開著，這句只有文字" : Brain.eco() ? "效能模式開著，這句只有文字" : !trouble.isEmpty() ? "這句沒有聲音：" + trouble : "這句的聲音沒做好，先只有文字";
     }
 
-    private static boolean tooBusy(boolean asked) { return asked ? Brain.gameMode() : Brain.busy(); }
+    private static boolean tooBusy(boolean asked) { return asked ? Brain.spare() : Brain.busy(); }
 
     private static boolean make(final String set, final String text, final boolean asked, long wait, long limit, java.util.function.BooleanSupplier still) {
         if (tooBusy(asked)) return false;
@@ -252,7 +252,7 @@ public final class LiveVoice {
         long now = System.currentTimeMillis();
         busySince = !busy ? 0 : busySince == 0 ? now : busySince;
         lowSince = freeMB() >= LOW_MB ? 0 : lowSince == 0 ? now : lowSince;
-        if (!cpu() || !wanted() || Brain.gameMode() || waiting.get() == 0 && busySince != 0 && now - busySince > 20000 || lowSince != 0 && now - lowSince > 10000) {
+        if (!cpu() || !wanted() || Brain.spare() || waiting.get() == 0 && busySince != 0 && now - busySince > 20000 || lowSince != 0 && now - lowSince > 10000) {
             boolean low = lowSince != 0;
             stop();
             if (low) fail("記憶體不夠，先關掉了");

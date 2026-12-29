@@ -209,7 +209,7 @@ final class Updater {
                 percent = 97; tell.run();
                 Files.copy(Own.file(Swap.JAR).toPath(), new File(d, "swap.jar").toPath(), StandardCopyOption.REPLACE_EXISTING);
                 List<String> c = new ArrayList<String>(Arrays.asList(System.getProperty("java.home") + "\\bin\\" + "javaw.exe", "-Xmx128m", "-Dfile.encoding=UTF-8", "-cp", "update/swap.jar", Swap.class.getName(), i.version));
-                if (!noCards) c.add(Lang.t("正在換成新版本，馬上就好…"));
+                if (!noCards) { Files.write(new File(d, Swap.WORDS).toPath(), Lang.t("正在換成新版本，馬上就好…").getBytes(StandardCharsets.UTF_8)); c.add("sign"); }      // in a file: on some PCs Java 8 cannot read an argument that is not plain ASCII
                 new ProcessBuilder(c).directory(Own.file(".")).redirectErrorStream(true).redirectOutput(new File(d, "swap_start.log")).start();
                 percent = 100; tell.run();
                 if (mockExit != null) mockExit.run(); else Main.getInstance().exit();

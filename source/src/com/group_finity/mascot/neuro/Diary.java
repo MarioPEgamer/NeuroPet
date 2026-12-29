@@ -82,7 +82,7 @@ final class Diary {
         } catch (Exception e) { log.log(Level.WARNING, "diary", e); }
     }
     static synchronized void again() { days = null; saved = 0; last = 0; }
-    /** Something has happened: pat, cookie, steal, win, lose, talk, song, photo, file, min. */
+    /** Something has happened: pat, cookie, steal, win, lose, talk, song, photo, file, min, focus (minutes), rounds. */
     static synchronized void count(String what) {
         if (!on()) return;
         load(); String k = key(Days.now()); Map<String, Integer> m = days.get(k); if (m == null) days.put(k, m = new LinkedHashMap<String, Integer>());
@@ -113,7 +113,7 @@ final class Diary {
         if (fresh && now - saved > 60000) save();
         int n = nth(); if (!milestone(n) || idle > 30000) return;
         synchronized (Diary.class) { if (party.equals(key(Days.now()))) return; }
-        if (Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen() || Desktop.locked() || Bank.asking() || !Roles.possible()) return;
+        if (NewYear.close() || Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen() || Desktop.locked() || Bank.asking() || !Roles.possible()) return;
         celebrate(n);
     }
     /** One says it, the other one says something too, there is a card, and they dance. */
@@ -137,6 +137,7 @@ final class Diary {
 
     /** What there is most to say about. */
     static String topic() {
+        if (today("focus") >= 25) return "focus";
         int steal = today("steal"), games = today("win") + today("lose"), song = today("song"), cookie = today("cookie"), pat = today("pat"), talk = today("talk"), min = today("min");
         if (steal >= 2) return "steal"; if (games >= 3) return "rps"; if (song >= 3) return "song"; if (cookie >= 4) return "cookie"; if (pat >= 8) return "pat"; if (talk >= 8) return "talk"; if (min >= 360) return "long";
         return pat + cookie + games + song + talk == 0 ? "quiet" : "plain";
@@ -171,6 +172,7 @@ final class Diary {
     static List<String[]> rows() {
         List<String[]> l = new ArrayList<String[]>(); int min = today("min");
         if (min > 0) l.add(new String[]{"一起待了", min < 60 ? Lang.t("{n} 分鐘").replace("{n}", "" + min) : Lang.t("{h} 小時 {n} 分").replace("{h}", "" + min / 60).replace("{n}", "" + min % 60)});
+        int f = today("focus"); if (f > 0) l.add(new String[]{"專心", f < 60 ? Lang.t("{n} 分鐘").replace("{n}", "" + f) : Lang.t("{h} 小時 {n} 分").replace("{h}", "" + f / 60).replace("{n}", "" + f % 60)});
         row(l, "摸摸頭", "pat", "{n} 次"); row(l, "吃掉的餅乾", "cookie", "{n} 塊"); row(l, "被你偷走的餅乾", "steal", "{n} 塊");
         if (today("win") + today("lose") > 0) l.add(new String[]{"猜拳", Lang.t("{w} 勝 {l} 敗").replace("{w}", "" + today("win")).replace("{l}", "" + today("lose"))});
         row(l, "說了話", "talk", "{n} 句"); row(l, "唱歌", "song", "{n} 首"); row(l, "拍照", "photo", "{n} 張"); row(l, "收到的檔案", "file", "{n} 個");

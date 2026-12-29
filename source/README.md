@@ -1,8 +1,8 @@
-# Source code of NeuroPet 2026.12.29-3
+# Source code of NeuroPet 2026.12.30
 
-This is the complete source code of `Neurolings.jar` in NeuroPet 2026.12.29-3. The program is under [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE); there is no warranty.
+This is the complete source code of `Neurolings.jar` in NeuroPet 2026.12.30. The program is under [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE); there is no warranty.
 
-這裡是 NeuroPet 2026.12.29-3 主程式 `Neurolings.jar` 的完整原始碼，整體以 [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE) 授權，不提供任何擔保。
+這裡是 NeuroPet 2026.12.30 主程式 `Neurolings.jar` 的完整原始碼，整體以 [GPL-3.0](https://github.com/Weiwei1129/NeuroPet/blob/main/LICENSE) 授權，不提供任何擔保。
 
 ## Build / 編譯
 

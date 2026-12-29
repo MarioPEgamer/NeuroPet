@@ -487,7 +487,7 @@ public final class NeuroExtras {
             int bestD = Integer.MAX_VALUE;
             for (Mascot m : all) {
                 try {
-                    if (m == self || m.getManager() == null || m.isDragging() || isBusy(m) || rests(m) || com.group_finity.mascot.neuro.Roles.of(m) != null || com.group_finity.mascot.neuro.Cookie.dines(m)) continue;      // (nobody hugs somebody away out of a dance or a game)
+                    if (m == self || m.getManager() == null || m.isDragging() || isBusy(m) || rests(m) || com.group_finity.mascot.neuro.Roles.of(m) != null || com.group_finity.mascot.neuro.Cookie.dines(m) || com.group_finity.mascot.neuro.Props.busy(m)) continue;      // (nobody hugs somebody away out of a dance or a game)
                     int dy = Math.abs(m.getAnchor().y - self.getAnchor().y);
                     if (bySet) {
                         if (!key.equals(m.getImageSet()) || !onFloor(m) || dy > 4) continue;
@@ -640,5 +640,27 @@ public final class NeuroExtras {
             return null;
         }
         return null;
+    }
+
+    private static boolean toldLost;
+    /**
+     * A character that does not load because pictures of our own are not there: somebody has put the small update over a version that was too old for it, or not unzipped everything.
+     * What to tell the user; "" when that has been told already; null when it is something else.
+     */
+    public static synchronized String filesLost(String set) {
+        java.util.regex.Pattern pic = java.util.regex.Pattern.compile("Image(?:Right|Left)?=\"/?([^\"]+\\.png)\"");
+        int lost = 0;
+        try {
+            java.io.File dir = new java.io.File("img", set), x = new java.io.File(dir, "conf/actions.xml");
+            if (!java.util.Arrays.asList("Neuron", "Eviling", "Tuteling", "Weuron").contains(set) || !x.isFile()) return null;
+            java.util.regex.Matcher m = pic.matcher(new String(java.nio.file.Files.readAllBytes(x.toPath()), java.nio.charset.StandardCharsets.UTF_8));
+            java.util.Set<String> all = new java.util.HashSet<String>(), here = new java.util.HashSet<String>();
+            String[] l = dir.list(); if (l != null) for (String f : l) here.add(f.toLowerCase(java.util.Locale.ROOT));
+            while (m.find()) if (all.add(m.group(1).toLowerCase(java.util.Locale.ROOT)) && !here.contains(m.group(1).toLowerCase(java.util.Locale.ROOT)) && !new java.io.File("img", m.group(1)).isFile()) lost++;
+        } catch (Exception e) { return null; }
+        if (lost == 0) return null;
+        if (toldLost) return "";
+        toldLost = true;
+        return com.group_finity.mascot.neuro.NeuroUi.filesLost(lost);
     }
 }

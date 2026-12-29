@@ -77,6 +77,16 @@ final class Replay {
         synchronized (tracks) { Object[] z = cookies.peekLast(); if (z != null && c.isEmpty() && ((Crumb[]) z[1]).length == 0) return; cookies.addLast(new Object[]{t, c.toArray(new Crumb[0])}); while (cookies.size() > 1 && (Long) cookies.peekFirst()[0] < t - KEEP_MS) cookies.pollFirst(); }
     }
 
+    private static final ArrayDeque<Object[]> props = new ArrayDeque<Object[]>();          // lock: tracks. When, and what Props.shot says of each
+    private static long thingsAt = 0;
+    /** The bottles and so on that lie or fly about. */
+    static void things(List<Props.Thing> l) {
+        if (!on()) return;
+        long t = System.currentTimeMillis(); if (!l.isEmpty() && t - thingsAt < 45) return; thingsAt = t;
+        List<Object[]> c = new ArrayList<Object[]>(); for (Props.Thing p : l) if (Props.seen(p)) c.add(Props.shot(p));
+        synchronized (tracks) { Object[] z = props.peekLast(); if (z != null && c.isEmpty() && ((Object[][]) z[1]).length == 0) return; props.addLast(new Object[]{t, c.toArray(new Object[0][])}); while (props.size() > 1 && (Long) props.peekFirst()[0] < t - KEEP_MS) props.pollFirst(); }
+    }
+
     // ------------------------------------------------------------ the film
 
     static boolean take(final Mascot near) {
@@ -131,10 +141,14 @@ final class Replay {
             }
             BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB_PRE); Graphics2D g = im.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
             Object[] now = null; for (Object[] b : bits) { if ((Long) b[0] > t) break; now = b; }
+            Object[] pr = null; synchronized (tracks) { for (Object[] b : props) { if ((Long) b[0] > t) break; pr = b; } }
+            if (pr != null) for (Object[] c : (Object[][]) pr[1]) Props.draw(g, (String) c[0], (Double) c[1] / s * BIG, (Double) c[2], (Double) c[3], ((Double) c[4] / s - cx) * BIG, ((Double) c[5] / s - cy) * BIG);
             for (Mascot m : cast) {
                 Seen k = at(all.get(m), t); if (k == null || k.alpha < 0.05) continue; BufferedImage p = picture(k.picture); double x = (k.x / s - cx) * BIG, y = (k.y / s - cy) * BIG, pw = p.getWidth() * BIG, ph = p.getHeight() * BIG;
                 if (k.alpha < 1) g.setComposite(java.awt.AlphaComposite.SrcOver.derive(Math.min(1, k.alpha)));
-                if (k.right) g.drawImage(p, (int) Math.round(x + pw), (int) Math.round(y), (int) -pw, (int) ph, null); else g.drawImage(p, (int) Math.round(x), (int) Math.round(y), (int) pw, (int) ph, null);
+                if (!k.covered && Weather.umbrella()) Wear.umbrella(g, k.picture, k.right, pw, BIG, Math.round(x), Math.round(y));
+                BufferedImage own = k.right && k.picture.startsWith("Tuteling/drink_") ? picture(k.picture.replace("/drink_", "/drink_r")) : null;      // the words on the bottle
+                if (own != null) g.drawImage(own, (int) Math.round(x), (int) Math.round(y), (int) pw, (int) ph, null); else if (k.right) g.drawImage(p, (int) Math.round(x + pw), (int) Math.round(y), (int) -pw, (int) ph, null); else g.drawImage(p, (int) Math.round(x), (int) Math.round(y), (int) pw, (int) ph, null);
                 if (!k.covered) Wear.draw(g, k.picture, k.right, pw, BIG, Math.round(x), Math.round(y), wear);
                 g.setComposite(java.awt.AlphaComposite.SrcOver);
             }

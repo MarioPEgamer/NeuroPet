@@ -10,7 +10,7 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 
 ### First install (Windows 10 / 11)
 
-1. Download `NeuroPet_lite.zip` (527 MB) and extract it to a folder. The extractor built into Windows is fine.
+1. Download `NeuroPet_lite.zip` (550 MB) and extract it to a folder. The extractor built into Windows is fine.
 2. Open the `NeuroPet` folder and double-click `Start.bat`.
 3. In the window that opens the first time, you can press Install to add the small language model (for proper chatting) and the live voice, about 1 GB each. The pet works without them: the recorded lines and the songs have sound.
 
@@ -58,13 +58,14 @@ experimental or unverified.
 
 From v2026.12.29 on, the pet tells you when there is a new version: press "Update now" and it does the rest. You can also look yourself: right-click → Settings → Basics → Check for updates.
 
-To get there from v2026.12.28 or v2026.12.28-2, update by hand one last time: download `NeuroPet_update.zip` (17 MB). The file `README 怎麼更新 How to update.txt` inside has the steps: close the pet, extract the zip, then copy the files into your `NeuroPet` folder and replace the old ones. Your settings, memories and playlists are kept. For older versions, download `NeuroPet_lite.zip`.
+To get there from v2026.12.28 or v2026.12.28-2, update by hand one last time: download `NeuroPet_update.zip` (170 MB). The file `README 怎麼更新 How to update.txt` inside has the steps: close the pet, extract the zip, then copy the files into your `NeuroPet` folder and replace the old ones. Your settings, memories and playlists are kept. For older versions, download `NeuroPet_lite.zip`.
 
 ### Guides
 
 - [User guide](https://github.com/Weiwei1129/NeuroPet/blob/main/操作說明.txt) (in Chinese): downloading, installing, how to play, updating, troubleshooting
-- 14 original songs are already included: right-click → Sing
+- The official [instrumentals](https://vedal.ai/instrumentals/) of 14 original songs are included: right-click → Sing. They dance and lip-sync, you sing along to the lyrics. To use a version with vocals, put your own mp3 into `songs` as `Neuro - LIFE (Vocals).mp3`: the lip-sync is applied automatically and the lyrics are looked up online
 - [Song guide](https://github.com/Weiwei1129/NeuroPet/blob/main/放歌說明.txt) (in Chinese): how to add songs and name the files
+- Tutel's own sound: make a folder named `Tuteling` inside `voice` and put short wav, mp3 or m4a files in it. One of them plays each time he makes a sound. Delete the folder to get the squeaks back
 
 ### Credits
 
@@ -74,6 +75,7 @@ To get there from v2026.12.28 or v2026.12.28-2, update by hand one last time: do
 - Engine: [Shimeji-ee](https://kilkakon.com/shimeji) (Kilkakon), [Shimeji](http://www.group-finity.com/Shimeji/) (Group Finity)
 - Special thanks to [CommentOut64](https://github.com/CommentOut64) (@comment_out), who made NeoTTS, the voice engine the pet uses, and also helped by uploading to Baidu Netdisk
 - Voice: [NeoTTS](https://github.com/CommentOut64/neo-tts) (CommentOut64), [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) (RVC-Boss), voice model by XiaoYuanAI
+- Weather (only when you switch it on): [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), place names from [GeoNames](https://www.geonames.org/)
 - Code assistance: Claude (AI assistant by Anthropic)
 
 Full list: [Licence and credits](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
@@ -96,7 +98,7 @@ Neuro、Evil 和 Vedal 的桌面寵物（粉絲自製，非官方）。
 
 ### 第一次安裝（Windows 10 / 11）
 
-1. 下載 `NeuroPet_lite.zip`（527 MB），解壓縮到一個資料夾。Windows 內建的解壓縮就可以。
+1. 下載 `NeuroPet_lite.zip`（550 MB），解壓縮到一個資料夾。Windows 內建的解壓縮就可以。
 2. 打開 `NeuroPet` 資料夾，點兩下 `Start.bat`。
 3. 第一次打開的視窗裡，可以按「安裝」補上小模型（想好好聊天）和即時語音，各約 1 GB。不裝也能玩，錄好的台詞和歌都有聲音。
 
@@ -104,13 +106,14 @@ Neuro、Evil 和 Vedal 的桌面寵物（粉絲自製，非官方）。
 
 v2026.12.29 以後，有新版本時桌寵會自己說，按「現在更新」就好。也可以自己看：右鍵 → 設定 → 桌寵基本 →「檢查更新」。
 
-如果你的是 v2026.12.28 或 v2026.12.28-2，要手動更新最後一次：下載 `NeuroPet_update.zip`（17 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
+如果你的是 v2026.12.28 或 v2026.12.28-2，要手動更新最後一次：下載 `NeuroPet_update.zip`（170 MB），裡面的「README 怎麼更新」有步驟：關掉桌寵、解壓縮、把檔案貼到原本的 `NeuroPet` 資料夾並取代。設定、記憶和歌單會留著。更早的版本請下載 `NeuroPet_lite.zip`。
 
 ### 說明
 
 - [操作說明](https://github.com/Weiwei1129/NeuroPet/blob/main/操作說明.txt)：下載、安裝、怎麼玩、更新、遇到問題
-- 裡面已經有 14 首原創曲：右鍵 → 唱歌
+- 裡面有 14 首原創曲的官方[伴奏版](https://vedal.ai/instrumentals/)：右鍵 → 唱歌。牠們跳舞、對嘴，你跟著歌詞唱。想用有人聲的，把自己的 mp3 放進 `songs`，取名 `Neuro - 歌名 (Vocals).mp3`，對嘴檔會自動套用，歌詞會自己上網找
 - [放歌說明](https://github.com/Weiwei1129/NeuroPet/blob/main/放歌說明.txt)：怎麼把歌放進去、檔名怎麼取
+- 換掉烏龜的聲音：在 `voice` 裡新增 `Tuteling` 資料夾，放進短短的 wav、mp3 或 m4a，每次出聲會隨機放一個。拿掉資料夾就變回啾啾聲
 
 ### 致謝
 
@@ -120,6 +123,7 @@ v2026.12.29 以後，有新版本時桌寵會自己說，按「現在更新」�
 - 引擎：[Shimeji-ee](https://kilkakon.com/shimeji)（Kilkakon）、[Shimeji](http://www.group-finity.com/Shimeji/)（Group Finity）
 - 特別感謝 [CommentOut64](https://github.com/CommentOut64)（@comment_out）：開發了桌寵用的 NeoTTS，也幫忙上傳百度網盤
 - 語音：[NeoTTS](https://github.com/CommentOut64/neo-tts)（CommentOut64）、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)（RVC-Boss）、聲音模型 XiaoYuanAI
+- 天氣（打開才會用）：[Open-Meteo.com](https://open-meteo.com/)（CC BY 4.0），地名來自 [GeoNames](https://www.geonames.org/)
 - 程式碼協助：Claude（Anthropic 的 AI 助理）
 
 完整名單：[授權與來源](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)
@@ -142,7 +146,7 @@ Neuro、Evil 和 Vedal 的桌面宠物（粉丝自制，非官方）。
 
 ### 第一次安装（Windows 10 / 11）
 
-1. 下载 `NeuroPet_lite.zip`（527 MB），解压到一个文件夹。Windows 自带的解压就可以。
+1. 下载 `NeuroPet_lite.zip`（550 MB），解压到一个文件夹。Windows 自带的解压就可以。
 2. 打开 `NeuroPet` 文件夹，双击 `Start.bat`。
 3. 第一次打开的窗口里，可以按“安装”补上小模型（想好好聊天）和实时语音，各约 1 GB。不装也能玩，录好的台词和歌都有声音。
 
@@ -150,13 +154,14 @@ Neuro、Evil 和 Vedal 的桌面宠物（粉丝自制，非官方）。
 
 v2026.12.29 以后，有新版本时桌宠会自己说，按“现在更新”就好。也可以自己看：右键 → 设置 → 桌宠基本 →“检查更新”。
 
-如果你的是 v2026.12.28 或 v2026.12.28-2，要手动更新最后一次：下载 `NeuroPet_update.zip`（17 MB），里面的“README 怎麼更新”有步骤：关掉桌宠、解压、把文件粘贴到原来的 `NeuroPet` 文件夹并替换。设置、记忆和歌单会保留。更早的版本请下载 `NeuroPet_lite.zip`。
+如果你的是 v2026.12.28 或 v2026.12.28-2，要手动更新最后一次：下载 `NeuroPet_update.zip`（170 MB），里面的“README 怎麼更新”有步骤：关掉桌宠、解压、把文件粘贴到原来的 `NeuroPet` 文件夹并替换。设置、记忆和歌单会保留。更早的版本请下载 `NeuroPet_lite.zip`。
 
 ### 说明
 
 - [操作说明](https://github.com/Weiwei1129/NeuroPet/blob/main/操作說明.txt)（繁体）：下载、安装、怎么玩、更新、遇到问题
-- 里面已经有 14 首原创曲：右键 → 唱歌
+- 里面有 14 首原创曲的官方[伴奏版](https://vedal.ai/instrumentals/)：右键 → 唱歌。它们跳舞、对嘴，你跟着歌词唱。想用有人声的，把自己的 mp3 放进 `songs`，取名 `Neuro - 歌名 (Vocals).mp3`，对嘴档会自动套用，歌词会自己上网找
 - [放歌说明](https://github.com/Weiwei1129/NeuroPet/blob/main/放歌說明.txt)（繁体）：怎么把歌放进去、文件名怎么取
+- 换掉乌龟的声音：在 `voice` 里新建 `Tuteling` 文件夹，放进短短的 wav、mp3 或 m4a，每次出声会随机放一个。拿掉文件夹就变回啾啾声
 
 ### 致谢
 
@@ -166,6 +171,7 @@ v2026.12.29 以后，有新版本时桌宠会自己说，按“现在更新”�
 - 引擎：[Shimeji-ee](https://kilkakon.com/shimeji)（Kilkakon）、[Shimeji](http://www.group-finity.com/Shimeji/)（Group Finity）
 - 特别感谢 [CommentOut64](https://github.com/CommentOut64)（@comment_out）：开发了桌宠用的 NeoTTS，也帮忙上传百度网盘
 - 语音：[NeoTTS](https://github.com/CommentOut64/neo-tts)（CommentOut64）、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)（RVC-Boss）、声音模型 XiaoYuanAI
+- 天气（打开才会用）：[Open-Meteo.com](https://open-meteo.com/)（CC BY 4.0），地名来自 [GeoNames](https://www.geonames.org/)
 - 代码协助：Claude（Anthropic 的 AI 助手）
 
 完整名单：[授权与来源](https://github.com/Weiwei1129/NeuroPet/blob/main/授權與來源.md)

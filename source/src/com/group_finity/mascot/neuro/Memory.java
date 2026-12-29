@@ -416,9 +416,11 @@ final class Memory {
 
     /** The birthday is today (29 February: the 28th in other years). */
     static boolean birthday(Calendar c) {
-        Fact f = NeuroCfg.on("Memory") ? one(BIRTHDAY) : null;
-        if (f == null) return false;
-        String day = f.what.equals("02-29") && c.getActualMaximum(Calendar.DAY_OF_YEAR) == 365 ? "02-28" : f.what;
+        int[] own = Party.set();                                       // what stands in the settings counts more
+        Fact f = own == null && NeuroCfg.on("Memory") ? one(BIRTHDAY) : null;
+        if (own == null && f == null) return false;
+        String day = own != null ? String.format("%02d-%02d", own[1], own[2]) : f.what;
+        if (day.equals("02-29") && c.getActualMaximum(Calendar.DAY_OF_YEAR) == 365) day = "02-28";
         return day.equals(String.format("%02d-%02d", c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH)));
     }
 

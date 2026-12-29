@@ -71,6 +71,8 @@ final class Bank {
     static synchronized void again() { of = null; last = stolen = 0; asking = false; }
     static synchronized int has(String who) { load(); Integer n = of.get(who); return n == null ? 0 : n; }
     static int owed() { return has(DEBT); }
+    /** The user has got some that belonged to nobody (after a round of focus). */
+    static synchronized void earned(int n) { if (!on()) return; load(); add(YOU, n); save(); }
     private static void add(String who, int n) { of.put(who, Math.max(-9999, Math.min(9999, has(who) + n))); }
 
     private static String key(Mascot m) { return m == null ? YOU : Brain.base(m.getImageSet()); }
@@ -130,7 +132,7 @@ final class Bank {
             if (first) { g.setColor(new Color(255, 214, 120, 38)); g.fillRoundRect(0, y + 1, W, row - 3, 10, 10); }
             java.awt.Image face = w.equals(YOU) ? null : UiArt.face(w);
             if (face != null) { java.awt.Shape c0 = g.getClip(); g.setColor(new Color(0xE6, 0xEE, 0xE2)); g.fillOval(8, y + 4, 25, 25); g.clip(new java.awt.geom.Ellipse2D.Double(8, y + 4, 25, 25)); g.drawImage(face, 8, y + 4, 25, 25, null); g.setClip(c0); }
-            else { g.setColor(new Color(0x6B, 0x5F, 0x86)); g.fillOval(8, y + 4, 25, 25); g.setColor(Color.WHITE); g.setFont(f.deriveFont(Font.BOLD, 13f)); String s = Lang.t("你"); if (s.length() > 2) s = s.substring(0, 1); g.drawString(s, 20.5f - g.getFontMetrics().stringWidth(s) / 2f, y + 21f); }
+            else { g.setColor(new Color(0x6B, 0x5F, 0x86)); g.fillOval(8, y + 4, 25, 25); g.setColor(Color.WHITE); g.setFont(f.deriveFont(Font.BOLD, 13f)); String s = Lang.t("你"); if (s.length() > 1) s = s.substring(0, 1); g.drawString(s, 20.5f - g.getFontMetrics().stringWidth(s) / 2f, y + 21f); }
             g.setColor(new Color(0xF2, 0xEE, 0xFA)); g.setFont(f.deriveFont(first ? Font.BOLD : Font.PLAIN, 13.5f)); g.drawString(w.equals(YOU) ? Lang.t("你") : NeuroUi.nice(w), 42, y + 21);
             g.drawImage(cookie, W - 74, y + 8, 18, 18, null);
             g.setFont(f.deriveFont(Font.BOLD, 14f)); g.setColor(n < 0 ? new Color(0xFF, 0x8A, 0x8A) : first ? new Color(0xFF, 0xD6, 0x78) : new Color(0xF2, 0xEE, 0xFA)); String s = "" + n; g.drawString(s, W - 12 - g.getFontMetrics().stringWidth(s), y + 21);
@@ -143,7 +145,7 @@ final class Bank {
     /** Once in a second. */
     static void tick(long now) {
         if (asking || !on() || owed() <= 0 || now - last < GAP_MS || now - stolen < AFTER_MS || Brain.rnd.nextDouble() >= chance) return;
-        if (Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen() || Desktop.locked() || Desktop.idleMillis() > 60000 || Cookie.count() > 0 || !Roles.possible()) return;
+        if (NewYear.close() || Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen() || Desktop.locked() || Desktop.idleMillis() > 60000 || Cookie.count() > 0 || !Roles.possible()) return;
         collect();
     }
     /** She comes and asks for them. False: she cannot just now. */

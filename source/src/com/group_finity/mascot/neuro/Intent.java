@@ -175,7 +175,11 @@ public final class Intent {
         if (Bed.wish(in.text)) { in.type = "bed"; in.sure = true; return in; }                                                  // 「不要催我」
         if (Diary.wish(in.text) != null) { in.type = "diary"; in.sure = true; return in; }                                      // 「今天的日記」, 「我們認識幾天了」
         if (Snap.wish(in.text)) { in.type = "snap"; in.sure = true; return in; }                                                // 「跟截圖合照」
+        if (NewYear.wish(in.text) != null) { in.type = "newyear"; in.sure = true; return in; }                                  // 「放煙火」
         if (Photo.wish(in.text)) { in.type = "photo"; in.sure = true; return in; }                                              // 「拍張合照」
+        if (Hide.wish(in.text)) { in.type = "hide"; in.sure = true; String h = When.half(in.text).toLowerCase(Locale.ROOT); in.who = ALL.matcher(h).find() ? "all" : setAt(h, 0, h.length()); return in; }
+        if (Party.wish(in.text)) { in.type = "party"; in.sure = true; return in; }
+        if (Props.wish(in.text) != null) { in.type = "prop"; in.sure = true; String h = When.half(in.text).toLowerCase(Locale.ROOT); in.who = ALL.matcher(h).find() ? "all" : setAt(h, 0, h.length()); return in; }          // 「給你蘭姆酒」, 「吃記憶體」
         if (Cookie.wish(in.text) != null) { in.type = "cookie"; in.sure = true; String h = When.half(in.text).toLowerCase(Locale.ROOT); in.who = ALL.matcher(h).find() ? "all" : setAt(h, 0, h.length()); return in; }
         boolean focus = Focus.wish(in.text) != null;
         if (Encore.wish(in.text) || Encore.same(in.text)) { in.type = "sing"; in.sure = true; return in; }                              // 「安可」

@@ -46,25 +46,38 @@ public final class Songs {
         /** One letter for every beat: a quiet, b loud, u and d the way from one to the other; and the beat its figure has begun at. */
         private char[] kind; private int[] since;
         private String mouth = "", neuro = "", evil = "", him = "";
-        private boolean read;
+        private boolean read; private long stamp; private volatile boolean tried;
+        private File sing() { String n = file.getPath(); return new File(n.substring(0, n.lastIndexOf('.')) + ".sing"); }
+        /** Reads it again when the menu has looked at it before it was listened to. */
+        synchronized void fresh() { if (read && sing().lastModified() != stamp) { read = false; beats = null; mouth = neuro = evil = him = ""; seconds = full = lead = 0; inst = false; } read(); }
         /** How long it is (Windows is wrong about some files); 0: not known. */
         private double seconds = 0;
+        /** The official instrumental (vedal.ai/instrumentals) lies there: how long the full song is, and how much later it begins here. Else 0. */
+        private double full = 0, lead = 0; private boolean inst;
+        boolean inst() { read(); return inst; }
+        double full() { read(); return full > 0 ? full : seconds; }
+        double lead() { read(); return lead; }
 
         /** For the menu: 「NEVER（Neuro & Evil）」. */
         String shown() { return title + (who.size() > 1 || with != null ? "（" + names() + "）" : ""); }
         String names() { List<String> n = new ArrayList<String>(); for (String w : who) n.add(NeuroUi.nice(w)); if (with != null) n.add(with); return String.join(" & ", n); }
         boolean by(String set) { return who.isEmpty() ? !"Tuteling".equals(set) : who.contains(set); }
 
-        boolean scored() { String n = file.getPath(); File f = new File(n.substring(0, n.lastIndexOf('.')) + ".sing"); return f.isFile() && !Score.old(f); }
+        boolean scored() { String n = file.getPath(); File f = new File(n.substring(0, n.lastIndexOf('.')) + ".sing"); return f.isFile() && !Score.old(f) && !strange(f); }
+        /** Made for the instrumental, but another file lies there under its name. */
+        private boolean strange(File f) { try { for (String l : Files.readAllLines(f.toPath(), StandardCharsets.UTF_8)) if (l.startsWith("inst=")) return !l.substring(5).trim().equals("" + file.length()); } catch (Exception e) { } return false; }
         synchronized void read() {
             if (read) return;
-            read = true;
+            read = true; stamp = sing().lastModified();
             String big = "";
             try {
                 String n = file.getPath();
                 File f = new File(n.substring(0, n.lastIndexOf('.')) + ".sing");
                 if (f.isFile()) for (String l : Files.readAllLines(f.toPath(), StandardCharsets.UTF_8)) {
                     if (l.startsWith("beats=")) { String[] p = l.substring(6).trim().split("\\s+"); double[] b = new double[p.length]; for (int i = 0; i < b.length; i++) b[i] = Double.parseDouble(p[i]); if (b.length > 3) beats = b; }
+                    else if (l.startsWith("inst=")) inst = l.substring(5).trim().equals("" + file.length());
+                    else if (l.startsWith("full=")) full = Double.parseDouble(l.substring(5).trim());
+                    else if (l.startsWith("lead=")) lead = Double.parseDouble(l.substring(5).trim());
                     else if (l.startsWith("seconds=")) seconds = Double.parseDouble(l.substring(8).trim());
                     else if (l.startsWith("big=")) big = l.substring(4).trim();
                     else if (l.startsWith("mouth=")) mouth = l.substring(6).trim();
@@ -162,15 +175,15 @@ public final class Songs {
     /** 「唱 Closer」, 「sing me LIFE please」, 「Closerを歌って」: which of the songs is wished for? Null: none by name. The word for singing must be close by: their titles are everyday words. */
     static Song wished(String text) {
         String s = " " + plain(text) + " ";
-        Song best = null;
+        Song best = null; int most = 0;
         for (Song x : all()) {
-            String t = plain(x.title);
+            String t = plain(x.title.replaceAll("\\s*\\((?:Vocals|\\d+)\\)$", ""));
             if (t.isEmpty()) continue;
             Matcher m = Pattern.compile("(?<![a-z0-9])" + Pattern.quote(t) + "(?![a-z0-9])").matcher(s);
             while (m.find()) {
                 String b = s.substring(0, m.start()), a = s.substring(m.end());
                 boolean ok = Pattern.compile("(?:" + BEFORE + ")[^。！？]{0,14}$").matcher(b).find() && a.trim().length() <= 12 || Pattern.compile("^.{0,4}(?:" + AFTER + ")").matcher(a).find();
-                if (ok && (best == null || t.length() > plain(best.title).length())) best = x;
+                if (ok && (best == null || t.length() > most || t.length() == most && best.inst() && !x.inst())) { best = x; most = t.length(); }
             }
         }
         return best;
@@ -437,6 +450,7 @@ public final class Songs {
         if (s == null) return false;
         List<Mascot> cast = cast(s, asked);
         if (cast.isEmpty()) return false;
+        if (Hush.muted()) Hush.mute(false);                                                        // who asks for a song wants to hear it
         final Show before = now, show = new Show(s, cast);
         if (s.turtle() && NeuroCfg.on("SongRide")) show.rider = asked != null && "Tuteling".equals(Brain.base(asked.getImageSet())) ? asked : Brain.first("Tuteling");
         newest = show;
@@ -445,9 +459,9 @@ public final class Songs {
         synchronized (lately) { lately.remove(s.title); lately.addLast(s.title); while (lately.size() > 6) lately.removeFirst(); }
         show.thread = new Thread(() -> {
             try {
-                if (!s.read && !s.scored() && s.file.length() > 100000) Score.write(s.file, 0, s.turtle());      // one the user has put there: it is listened through once, a second or two
-                s.read();
-                Karaoke.seek(s.file, s.seconds);
+                if (!s.tried && !s.scored() && s.file.length() > 100000) { s.tried = true; Score.write(s.file, 0, s.turtle()); }      // one the user has put there: it is listened through once, a second or two
+                s.fresh();
+                Karaoke.seek(s.file, s.full());
                 if (before != null) before.thread.join(3000);
                 if (show.stop || newest != show) return;                                                                // another one was asked for meanwhile
                 now = show; Diary.count("song");
@@ -635,7 +649,7 @@ public final class Songs {
         List<Mascot> cast = new ArrayList<Mascot>(s.cast);
         end(s);
         if (Encore.over(s.through, cast, s.song)) return;
-        if (!cast.isEmpty() && (!Playlist.more() || rnd.nextInt(3) == 0)) { Mascot m = cast.get(rnd.nextInt(cast.size())); Brain.later(1100, () -> Brain.inTurn(m, 6, () -> Brain.sayCategory(m, "song.done", true))); }
+        if (!cast.isEmpty() && (!Playlist.more() || rnd.nextInt(3) == 0)) { Mascot m = cast.get(rnd.nextInt(cast.size())); Brain.later(1100, () -> Brain.inTurn(m, 6, () -> Brain.sayCategory(m, s.song.inst() ? "song.inst.done" : "song.done", true))); }
     }
 
     /** Test hook: takes the lines of the song instead of the screen: {whose, words, translation}; null: they are gone. */
@@ -644,7 +658,7 @@ public final class Songs {
     /** The line that is sung now, in the colour of whoever sings it. */
     private static void words(Show s) {
         if (!NeuroCfg.on("SongCaption")) { unwords(s); return; }
-        if (!s.looked || s.lyrics == null && s.seen != Lyrics.version || s.lyrics != null && !s.lyrics.fits()) { s.looked = true; s.seen = Lyrics.version; s.lyrics = Lyrics.of(s.song.file); s.line = s.back = -1; if (s.lyrics != null) Verse.want(s.song.file); }
+        if (!s.looked || s.lyrics == null && s.seen != Lyrics.version || s.lyrics != null && !s.lyrics.fits()) { s.looked = true; s.seen = Lyrics.version; s.lyrics = Lyrics.of(s.song.file); if (s.lyrics != null) s.lyrics.later(s.song.lead()); s.line = s.back = -1; if (s.lyrics != null) Verse.want(s.song.file); }
         if (s.lyrics == null) return;
         double t = s.place() + 0.12;
         int i = s.lyrics.at(t);

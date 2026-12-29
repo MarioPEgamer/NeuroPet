@@ -150,7 +150,7 @@ final class NeuroSettings {
         art.setAlignmentX(Component.LEFT_ALIGNMENT);
         side.add(art);
         side.add(Box.createVerticalStrut(10));
-        JLabel privacy = new JLabel("<html><div style='width:118px;color:#8E84A3'>" + t("除了看有沒有新版本、你按「安裝」、從網站點歌、自己填的 API 和 NeoTTS／Ollama 位址，全部在本機執行。") + "</div></html>");
+        JLabel privacy = new JLabel("<html><div style='width:118px;color:#8E84A3'>" + t("除了看有沒有新版本、你按「安裝」、從網站點歌、打開天氣反應、自己填的 API 和 NeoTTS／Ollama 位址，全部在本機執行。") + "</div></html>");
         privacy.setFont(ui(Font.PLAIN, 11));
         privacy.setBorder(new EmptyBorder(0, 10, 0, 0));
         privacy.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -203,6 +203,7 @@ final class NeuroSettings {
         }
         if (!before.equals(spoken())) Lang.changed();
         Ollama.renew();
+        if (Brain.eco()) { try { NeoTts.stop(); LiveVoice.stop(); } catch (Throwable t) { } }
         Bubble.loadFonts();
         Ear.changed();
         Frames.changed();
@@ -827,7 +828,7 @@ final class NeuroSettings {
         slider(a, "VoiceVolume", "音量", null);
         toggle(a, "ClipVoice", "播放預錄語音", "voice 資料夾裡的 " + VoiceClips.count() + " 段");
         toggle(a, "ClipsWhenBusy", "忙碌或遊戲模式時照樣播預錄語音", null);
-        toggle(a, "TutelSqueak", "Tutel 的啾啾聲", "程式合成的聲音");
+        toggle(a, "TutelSqueak", "Tutel 的啾啾聲", "想換成自己的聲音，就把 wav 或 mp3 放進 voice 資料夾裡的 Tuteling 資料夾");
         Card so = new Card(p, "唱歌");
         slider(so, "SongVolume", "唱歌的音量", "牠們唱歌時歌有多大聲；歌放在 songs 資料夾裡，現在有 " + Songs.all().size() + " 首");
         combo(so, "SongPlace", "在哪裡唱", "站在網頁或視窗上時，先一起跳下來再唱", new String[]{"螢幕最底層", "畫面下半部就好", "留在原地"}, new String[]{"floor", "low", "any"}, false);
@@ -835,6 +836,7 @@ final class NeuroSettings {
         so.add("歌存在哪裡", Karaoke.where(46), Karaoke.opener());
         toggle(so, "KaraokeDelete", "從網站抓的歌唱完就刪掉", "平常會留著，下次不用再抓。打開後，唱完或停掉就連歌詞一起刪除，不能復原；你自己放的歌和歌單裡的不會動");
         toggle(so, "SongLights", "唱歌時有舞台燈光", "聚光燈從螢幕上方照下來，照拍子左右輪流閃：Neuro 粉色，Evil 紅色。不會擋到滑鼠");
+        toggle(so, "SongLamps", "看得到燈具", "關掉就只有光束，上面的燈不會擋到畫面");
         toggle(so, "SongLightsMove", "燈光跟著節奏搖晃", "輪到的那盞甩過來對準她、彈一下");
         toggle(so, "SongCaption", "唱歌時顯示歌詞", "歌的旁邊有同名的 .lrc 檔才有；顏色照唱的人");
         toggle(so, "SongTranslation", "歌詞下面附上翻譯", "翻成「語言」頁選的翻譯字幕");
@@ -845,6 +847,11 @@ final class NeuroSettings {
         toggle(so, "SongEncore", "唱完問要不要安可", "出現一張小卡片。關掉也可以打「安可」或「再來一首」");
         toggle(so, "SongCounts", "記住你最常點的歌", "點三次以上的會排成「你最常點的」，在 右鍵 → 唱歌 → 唱一份歌單。只存在這台電腦");
         toggle(so, "SongOffer", "偶爾問你要不要再聽常點的歌", null);
+        toggle(so, "SingAlone", "偶爾自己唱起歌來", "不用你點。全螢幕、專心、遊戲模式、電腦在放音樂或你不在的時候不會唱");
+        number(so, "SingAloneMinutes", "大約幾分鐘唱一次", null, 5, 600, 5);
+        List<String> an = new ArrayList<String>(java.util.Arrays.asList("全部的歌", "你最常點的")), ak = new ArrayList<String>(java.util.Arrays.asList("all", "fav"));
+        for (String n : Playlist.names()) { an.add(n); ak.add("list:" + n); }
+        combo(so, "SingAloneFrom", "自己唱的時候從哪裡挑", "只挑已經在電腦裡的歌；網站上的歌要先唱過一次", an.toArray(new String[0]), ak.toArray(new String[0]), false);
         Card ea = new Card(p, "用說的（可以不裝）");
         ea.add(Addon.EAR.title, Addon.EAR.about, new Addon.Row(Addon.EAR));
         toggle(ea, "Ear", "開啟語音輸入", "只有按著的時候才開麥克風。對話視窗裡的麥克風按鈕也可以按住說話");
@@ -912,6 +919,9 @@ final class NeuroSettings {
         a.note("想要牠們怎麼回，寫幾句給牠們學最有用。一行一句：<b>你說的話 => 牠的回答</b>。原本附的示範照樣會用；把個性整個改掉的話，就只學你寫的。");
         prompt(a, Persona.NEURO_LIKE, "Neuro", 4);
         prompt(a, Persona.EVIL_LIKE, "Evil", 4);
+        a = new Card(p, "自訂名句");
+        a.note("你貼進來的句子，牠們偶爾會照著說。一行一句，不用小模型也能用。只想給其中一個說，前面加 <b>Neuro:</b> 或 <b>Evil:</b>");
+        prompt(a, "OwnQuotes", null, 6);
         a = new Card(p, null);
         a.note("寫太長，小模型會變慢、也容易忘記前面。用網路上的 API 時，這些字會跟對話一起送到那家公司，不要寫密碼之類的東西。預錄的台詞不受影響。");
     }
@@ -937,6 +947,7 @@ final class NeuroSettings {
         s.note("目前狀態：<b>" + (Perf.isBusy() ? "忙碌中（" + Perf.reason() + "）" : "不忙") + (Brain.quiet() ? "；安靜模式中" : "") + "</b>");
         Card a = new Card(p, null);
         toggle(a, "GameMode", "遊戲模式", "手動關掉小模型和即時語音，直到你再關掉遊戲模式");
+        toggle(a, "PerfMode", "效能模式", "一鍵關掉小模型、即時語音、補幀、舞台燈光，給比較慢的電腦用。照樣會動、會唱歌、會說錄好的台詞；關掉就回到原本的設定");
         toggle(a, "PerfDetect", "自動偵測電腦很忙", "關掉的話，下面的條件全部不生效");
         toggle(a, "LlmNotice", "小模型暫停／恢復時跳出提示", "右下角的小卡片，5 秒後自己消失，點一下也會關掉");
 
@@ -1067,20 +1078,28 @@ final class NeuroSettings {
         toggle(i, "PokeReact", "點牠會有反應", "按頭＝摸頭（什麼姿勢都可以），點身體＝戳一下（連戳會生氣），點兩下＝打開說話視窗；抓著牠、一直盯著牠也會有反應");
         toggle(i, "ShellSlide", "烏龜縮殼時可以推", "往旁邊快速撥一下，牠會像冰壺一樣滑出去；慢慢拖就是拿起來");
         toggle(i, "HeadHop", "烏龜會跳到她們頭上", "偶爾自己跳上去坐一下再下來。想馬上看：打「烏龜跳到 Evil 頭上」");
-        toggle(i, "Cookies", "餅乾", "右鍵 → 餅乾 → 給餅乾，或打「給你餅乾」。可以拿起來餵，也可以從牠們手上偷回來");
-        toggle(i, "CookieBank", "餅乾存款", "猜拳贏的、偷來的都記帳，右鍵 → 餅乾 → 誰最有錢。偷了 Evil 的，她會來討債。只存在這台電腦");
+        toggle(i, "Cookies", "餅乾", "右鍵 → 點心 → 給餅乾，或打「給你餅乾」。可以拿起來餵，也可以從牠們手上偷回來");
+        toggle(i, "CookieBank", "餅乾存款", "猜拳贏的、偷來的都記帳，右鍵 → 點心 → 誰最有錢。偷了 Evil 的，她會來討債。只存在這台電腦");
         toggle(i, "Diary", "每日小日記", "記今天摸了幾次頭、吃了幾塊餅乾、誰猜贏，認識滿 7、30、100 天會慶祝。只記次數，不記你說了什麼，只存在這台電腦。右鍵 → 拍照 → 今天的日記，或打「今天的日記」");
         toggle(i, "FileDrop", "可以把檔案丟給牠們", "把檔案拖到牠們身上，會對檔名說點什麼。只看名字：不打開、不移動、不刪除、不上傳");
         toggle(i, "Replay", "可以錄下剛剛 10 秒", "右鍵 → 拍照 → 錄下剛剛 10 秒，或打「錄下剛剛」。只記得牠們自己的動作，不會拍到你的桌面");
-        toggle(i, "Rps", "偶爾自己猜拳", "Neuro 和 Evil 自己玩起來，烏龜當裁判。想馬上玩：右鍵 → 猜拳，或打「你們猜拳」「跟我猜拳」");
+        toggle(i, "Rps", "偶爾自己猜拳", "Neuro 和 Evil 自己玩起來，烏龜當裁判。想馬上玩：右鍵 → 遊戲，或打「你們猜拳」「跟我猜拳」");
         toggle(i, "Lonely", "偶爾跳孤單的舞", "一個人舉著雙手左右搖，另一個走過來陪她。想馬上看：右鍵 → 跳舞 → 孤單的舞，或打「跳孤單的舞」");
         toggle(i, "PetHearts", "摸頭時冒愛心", "摸得越勤，愛心越多");
         toggle(i, "Banter", "牠們會互相接話", "一隻講完，另一隻有時會回嘴或附和；Neuro 和 Evil 也會自己聊起天來");
         number(i, "BanterChance", "接話的機率", "0～1；越高也越常自己聊起來", 0, 1, 0.05);
         toggle(i, "SitOnUi", "坐在全螢幕的網頁和遊戲裡", "找畫面裡的圖片、按鈕、框框來坐。只找顏色的邊緣，看完就丟：不認內容、不存檔、不上傳");
+        toggle(i, "SitInWindows", "小視窗裡面也坐", "最前面的網頁、影片、聊天視窗沒有放到最大時也一樣。移動視窗牠們會跟著走；工作用的程式不坐");
         toggle(i, "MusicDance", "聽到音樂會跳舞", "電腦在放音樂時，有空的會跟著節拍跳。只看聲音多大，不錄音、不存檔、不上傳");
+        toggle(i, "NewYear", "跨年一起倒數", "十二月三十一日晚上一起數到零點，然後放煙火。全螢幕、專心、遊戲模式時不放，等你回來再補。想先看：右鍵 → 跳舞 → 跨年倒數彩排");
+        toggle(i, "LockRest", "鎖定畫面時安靜不動", "不出聲、不說話、停下動作，解鎖就回來。那段時間到的提醒會等你回來再說");
         toggle(i, "Greetings", "打招呼", "離開一陣子回來會說歡迎回來（鍵盤滑鼠都沒動才算離開）、早上說早安、半夜叫你去睡");
         number(i, "AwayMinutes", "離開幾分鐘算「回來」", null, 1, 120, 1);
+        Card w = new Card(p, "天氣");
+        toggle(w, "Weather", "看天氣撐傘、圍圍巾", "要連網，所以本來是關著的。打開後每半小時問一次 open-meteo.com，只送出下面填的城市，不用帳號");
+        text(w, "WeatherTown", "城市", "例如 台北、Tokyo、London", 14);
+        number(w, "WeatherCold", "幾度以下圍圍巾", "攝氏", -20, 30, 1);
+        w.note(t("現在：") + t(Weather.status()) + "<br>Weather data by Open-Meteo.com (CC BY 4.0) · GeoNames");
         Card z = new Card(p, "睡覺時間");
         toggle(z, "BedUrge", "半夜催我去睡", "你還開著電腦時，牠們會打哈欠、來催你，最後自己先睡。玩遊戲、看影片、專心的時候不吵。打「不要催我」，今晚就不再催");
         number(z, "BedHour", "幾點開始催", "到早上五點為止", 0, 23, 1);
@@ -1107,6 +1126,14 @@ final class NeuroSettings {
         toggle(b, "Memory", "記住我說的事", "名字、生日、喜歡和不喜歡的東西，還有叫牠們記住的事。打字說就好：「叫我小明」「我喜歡拉麵」「記住鑰匙在抽屜裡」");
         b.full(new Kept(false));
         b.note("只存在這台電腦的 conf\\memory.txt。別把密碼告訴牠們：會被念出來。");
+        Card h = new Card(p, "我的生日");
+        final JTextField f = Light.field(new JTextField(NeuroCfg.get("Birthday"), 11)); f.setFont(ui(Font.PLAIN, 13));
+        reg("Birthday", () -> Party.tidy(f.getText()), () -> f.setText("")); final Color ink = f.getForeground();
+        f.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            private void look() { f.setForeground(f.getText().trim().isEmpty() || Party.parse(f.getText()) != null ? ink : new Color(0xD0, 0x30, 0x40)); }
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { look(); } @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { look(); } @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { look(); }
+        });
+        h.add("月-日，例如 05-12", "那天牠們會端蛋糕出來、唱生日歌，點蠟燭把它吹熄。寫成 2001-05-12，蠟燭就是你的歲數。紅字表示看不懂。想先看：右鍵 → 點心 → 生日蛋糕", f);
     }
 
     /** What they are to say at some time, or what they know about the user; each with a button that takes it away at once. */
@@ -1197,7 +1224,9 @@ final class NeuroSettings {
         number(b, "TempCloneMax", "最多同時幾隻分身", "分身自己不會再分身", 1, 20, 1);
         toggle(b, "@Transformation", "變身", "例如變身成魔女");
         toggle(b, "@ThrowCollision", "被丟出去會撞到東西", null);
-        toggle(b, "@Multiscreen", "可以跑到別的螢幕", null);
+        String[][] sc = Screens.choices();
+        combo(b, "StayOn", "待在哪個螢幕", "選了一個就只待在那裡，拖去別的螢幕也會自己回來。那個螢幕沒接上的時候先到主螢幕", sc[0], sc[1], false);
+        toggle(b, "@Multiscreen", "可以跑到別的螢幕", "上面選「都可以」的時候才有用");
         toggle(b, "@Sounds", "音效", "動作音效，不影響說話語音");
         Card c = new Card(p, "其他");
         toggle(c, "@ClickThrough", "滑鼠穿透", "開了以後點不到牠們（右鍵選單也叫不出來，要從工作列圖示關掉）");

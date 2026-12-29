@@ -77,8 +77,8 @@ final class MenuPanel extends JPanel {
         final MenuPanel[] me = new MenuPanel[1];
         home.tiles.add(new Tile("說話", '\uE8BD', "打字給牠，例如「我在幹嘛？」「陪我聊天」；視窗裡也可以改成對大家說", () -> { close.run(); TalkBox.open(who, m); }));
         if (!Songs.all().isEmpty() || Karaoke.on()) home.tiles.add(tile(me, "唱歌", '\uE8D6', NeuroUi.songs(m, who)));
-        if (NeuroCfg.on("Cookies")) home.tiles.add(tile(me, "餅乾", COOKIE, NeuroUi.cookies(m)));
-        home.tiles.add(tile(me, "猜拳", '\uE7FC', NeuroUi.game(m, who)));
+        home.tiles.add(tile(me, "點心", COOKIE, NeuroUi.snacks(m)));
+        home.tiles.add(tile(me, "遊戲", '\uE7FC', NeuroUi.game(m, who)));
         home.tiles.add(tile(me, "跳舞", '\uE805', NeuroUi.dances(m)));
         home.tiles.add(tile(me, "拍照", '\uE722', NeuroUi.photo(m)));
         home.tiles.add(tile(me, "專心", '\uE916', NeuroUi.focus(m)));

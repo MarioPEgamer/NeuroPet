@@ -40,9 +40,11 @@ final class Wear {
     /** The name of the thing, "" for nothing. */
     static String now() {
         long t = System.currentTimeMillis();
-        if (t - asked > 1000 || t < asked) { asked = t; String w = NeuroCfg.get("Wear"), n = w == null || w.equals("auto") ? Bed.begun() ? "nightcap" : today(Days.now()) : w; n = java.util.Arrays.asList(ALL).contains(n) ? n : ""; if (!n.equals(now)) { now = n; Smooth.refresh(); } }
+        if (t - asked > 1000 || t < asked) { asked = t; String w = NeuroCfg.get("Wear"), n = w == null || w.equals("auto") ? Bed.begun() ? "nightcap" : holiday() : w; n = java.util.Arrays.asList(ALL).contains(n) ? n : ""; if (!n.equals(now)) { now = n; Smooth.refresh(); } }
         return now;
     }
+    /** A holiday, else a scarf when it is cold outside (Weather). */
+    private static String holiday() { String h = today(Days.now()); return h.isEmpty() && Weather.cold() ? "scarf" : h; }
     /** Once in a second: the day may have changed. */
     static void tick() { now(); }
     static void put(String what) { NeuroCfg.setAndStore("Wear", what); asked = 0; now(); }
@@ -118,6 +120,19 @@ final class Wear {
         return true;
     }
 
+    /** An umbrella over her, leaning on her shoulder: to be drawn before the picture itself. Not for the turtle, not when two are in the picture or she lies. */
+    static boolean umbrella(Graphics2D g, String picture, boolean right, double width, double scale, double ox, double oy) {
+        String who = picture.startsWith("Eviling") ? "Eviling" : picture.startsWith("Neuron") || picture.startsWith("Weuron") ? "Neuron" : null; float[] h = who == null ? null : head(picture);
+        if (h == null || Math.abs(h[2]) > 32 || head(picture + "#b") != null) return false;
+        BufferedImage a = art("umbrella_" + who); if (a == null) return false;
+        double per = ART, wide = a.getWidth(), high = a.getHeight(); while (per / scale > 1.9 && a.getWidth() > 32) { a = half(a); per /= 2; } double w = wide / ART, tall = high / ART;
+        AffineTransform t = new AffineTransform(); t.translate(ox + (right ? width - h[0] * scale : h[0] * scale), oy + h[1] * scale); if (right) t.scale(-1, 1);
+        t.scale(scale, scale); t.rotate(Math.toRadians(UMB_TURN + 0.5 * h[2])); t.translate(UMB_X - w / 2, UMB_Y - tall * 0.5); t.scale(1 / per, 1 / per);
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC); g.drawImage(a, t, null); return true;
+    }
+    /** degrees; its middle (just under the cloth) from the middle of the brim */
+    static double UMB_TURN = 9, UMB_X = 3, UMB_Y = -1;
+
     /** The hats are drawn for a head held a little to the side. On the turtle they are turned straight and put on by the ends of the brim:
         the middle between them in the picture (x, y), degrees, how far below the place of the brim they are. The same numbers as in tools_src/hats/put_on.py. */
     private static double[] turtle(String what) {
@@ -134,7 +149,15 @@ final class Wear {
 
     private static final Map<String, Integer> tall = new HashMap<String, Integer>();
     /** How far the hat stands out above her, in pixels of the screen; top: where she begins in the picture as it is drawn. */
-    static int above(Mascot m, int top) {
+    static int above(Mascot m, int top) { return Math.max(hat(m, top), roof(m, top)); }
+    /** The same for the umbrella. */
+    private static int roof(Mascot m, int top) {
+        if (m == null || !Weather.umbrella() || covered(m)) return 0;
+        String name = Petting.name(m.getImage()), who = name.startsWith("Eviling") ? "Eviling" : name.startsWith("Tuteling") ? null : "Neuron"; float[] h = who == null ? null : head(name);
+        if (h == null || Math.abs(h[2]) > 32 || head(name + "#b") != null) return 0;
+        BufferedImage a = art("umbrella_" + who); return a == null ? 0 : (int) Math.max(0, Math.round(top - (h[1] + UMB_Y - a.getHeight() / ART * 0.5) * Songs.scaling()));
+    }
+    private static int hat(Mascot m, int top) {
         String what = now; if (what.isEmpty() || what.equals("scarf") || what.equals("lunar") || m == null || covered(m)) return 0;
         String name = Petting.name(m.getImage()); float[] h = head(name); if (h == null) return 0;
         float[] b = head(name + "#b"); double y = b == null ? h[1] : Math.min(h[1], b[1]); BufferedImage a = art(what); if (a == null) return 0;
@@ -152,19 +175,21 @@ final class Wear {
     };
     /** px: the picture, w x h, premultiplied. Null: as it is. Called while drawing. */
     static Look dress(Mascot m, MascotImage img, boolean right, int[] px, int w, int h) {
-        String what = now; if (what.isEmpty() || covered(m)) return null;
-        Object key = java.util.Arrays.asList(System.identityHashCode(px), what, right);
+        String what = now; boolean wet = Weather.umbrella() && !Clones.isClone(m); if (what.isEmpty() && !wet || covered(m)) return null;
+        Object key = java.util.Arrays.asList(System.identityHashCode(px), what, right, wet);
         synchronized (looks) {
             Look l = looks.get(key);
             if (l == null || l.src != px) {
                 l = new Look(); l.src = px;
                 try {
-                    String name = Petting.name(img); double s = Songs.scaling(); int pad = (int) Math.ceil(46 * s);
+                    String name = Petting.name(img); double s = Songs.scaling(); int pad = (int) Math.ceil((wet ? 78 : 46) * s);
                     if (name.length() > 0 && head(name) != null) {
                         Look n = new Look(); n.ox = n.oy = pad; n.w = w + 2 * pad; n.h = h + pad;
                         BufferedImage o = new BufferedImage(n.w, n.h, BufferedImage.TYPE_INT_ARGB_PRE); int[] d = ((java.awt.image.DataBufferInt) o.getRaster().getDataBuffer()).getData();
-                        for (int y = 0; y < h; y++) System.arraycopy(px, y * w, d, (y + pad) * n.w + pad, w);
-                        Graphics2D g = o.createGraphics(); boolean any = draw(g, name, right, w, s, pad, pad, what); g.dispose();
+                        Graphics2D g = o.createGraphics(); boolean any = wet && umbrella(g, name, right, w, s, pad, pad);
+                        if (any) { BufferedImage self = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB_PRE); System.arraycopy(px, 0, ((java.awt.image.DataBufferInt) self.getRaster().getDataBuffer()).getData(), 0, w * h); g.drawImage(self, pad, pad, null); }
+                        else for (int y = 0; y < h; y++) System.arraycopy(px, y * w, d, (y + pad) * n.w + pad, w);
+                        any |= !what.isEmpty() && draw(g, name, right, w, s, pad, pad, what); g.dispose();
                         if (any) { n.src = px; n.px = d; l = n; }
                     }
                 } catch (Throwable t) { log.log(Level.WARNING, "dress", t); }

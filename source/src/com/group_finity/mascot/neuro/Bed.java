@@ -40,7 +40,7 @@ final class Bed {
     static boolean late(Calendar c) { int h = c.get(Calendar.HOUR_OF_DAY), from = NeuroCfg.i("BedHour"); return from >= 20 ? h >= from || h < 5 : h >= from && h < 5; }
 
     static void tick(long now) {
-        if (!on() || !late(Days.now())) { stage = 0; next = 0; begun = false; return; }
+        if (!on() || !late(Days.now()) || NewYear.eve()) { stage = 0; next = 0; begun = false; return; }
         if (now < off) return;
         if (next == 0) { next = now + (long) (FIRST_MS * (1 + Brain.rnd.nextDouble())); neuro = Brain.rnd.nextBoolean(); return; }
         if (now < next) return;

@@ -38,6 +38,12 @@ public class MascotEnvironment {
     public void step() {
         GenericEnvironment linux = this.linuxDesktop();
         if (linux != null) {
+            Point home = com.group_finity.mascot.neuro.Screens.middle();    // Neuro v3: they were told to stay on one screen
+            if (home != null) {
+                this.currentWorkArea = linux.workAreaAt(home, this.currentWorkArea, true);
+                com.group_finity.mascot.neuro.Ledges.gather(this.currentWorkArea);
+                return;
+            }
             Point p = linux.recover(this.mascot.getAnchor(), this.currentWorkArea, this.multiscreen());
             if (!p.equals(this.mascot.getAnchor())) this.mascot.setAnchor(p);
             this.currentWorkArea = linux.workAreaAt(p, this.currentWorkArea, this.multiscreen());
@@ -52,6 +58,10 @@ public class MascotEnvironment {
 
     public Area getWorkArea(Boolean ignoreSettings) {
         GenericEnvironment linux = this.linuxDesktop();
+        if (com.group_finity.mascot.neuro.Screens.fixed()) {    // Neuro v3: they were told to stay on one screen
+            this.currentWorkArea = linux != null ? linux.workAreaAt(com.group_finity.mascot.neuro.Screens.middle(), this.currentWorkArea, true) : this.ground();
+            return this.currentWorkArea;
+        }
         if (linux != null) {
             this.currentWorkArea = linux.workAreaAt(this.mascot.getAnchor(), this.currentWorkArea,
                     ignoreSettings.booleanValue() || this.multiscreen());
@@ -94,7 +104,10 @@ public class MascotEnvironment {
         if (com.group_finity.mascot.neuro.Ledges.active()) {
             return com.group_finity.mascot.neuro.Ledges.area(this.mascot, com.group_finity.mascot.NeuroExtras.NO_WINDOW);
         }
+        Area thing = com.group_finity.mascot.neuro.Ledges.thing(this.mascot);    // Neuro v3: on something inside a smaller window, or on its way there
+        if (thing != null) return thing;
         Area activeIE = this.impl.getActiveIE();
+        if (com.group_finity.mascot.neuro.Screens.elsewhere(activeIE)) return com.group_finity.mascot.NeuroExtras.NO_WINDOW;
         if (this.currentWorkArea != null && !Boolean.parseBoolean(Main.getInstance().getProperties().getProperty("Multiscreen", "true"))
                 && !this.currentWorkArea.toRectangle().intersects(activeIE.toRectangle())) {
             return new Area();
@@ -170,6 +183,7 @@ public class MascotEnvironment {
     public Area getScreen() {
         GenericEnvironment linux = this.linuxDesktop();
         if (linux != null) return linux.physicalAreaFor(this.getWorkArea());
+        if (com.group_finity.mascot.neuro.Screens.mockAll != null) return com.group_finity.mascot.neuro.Screens.mockAll;
         return this.impl.getScreen();
     }
 
@@ -197,7 +211,7 @@ public class MascotEnvironment {
     }
 
     public void moveActiveIE(Point point) {
-        if (com.group_finity.mascot.neuro.Ledges.active()) return;    // Neuro v3: never move the window that fills the screen
+        if (com.group_finity.mascot.neuro.Ledges.active() || com.group_finity.mascot.neuro.Ledges.thing(this.mascot) != null) return;    // Neuro v3: never move the window that fills the screen, or the one she sits in
         com.group_finity.mascot.neuro.Reach.move(this.impl, this.mascot, point);    // Neuro v3: it stays within reach
     }
 
@@ -210,6 +224,7 @@ public class MascotEnvironment {
     }
 
     private boolean allowScreenBorder(boolean ignoreSeparator, MonitorGeometry.Side side) {
+        if (com.group_finity.mascot.neuro.Screens.fixed()) return true;    // Neuro v3: the edges of the screen they stay on are always edges
         GenericEnvironment linux = this.linuxDesktop();
         if (linux != null) {
             return !this.multiscreen() || !linux.openEdge(this.getWorkArea(), this.mascot.getAnchor(), side);

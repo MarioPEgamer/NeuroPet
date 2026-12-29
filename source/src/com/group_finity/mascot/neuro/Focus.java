@@ -51,10 +51,12 @@ final class Focus {
     }
     private static void close() { Toast t = card; card = null; if (t != null) t.shut(); }
 
+    private static long counted = 0;                                   // the last minute that is in the diary; those of a round that was broken off count too
     /** Every second. */
     static void tick(long now) {
+        if (until > 0) { if (counted == 0) counted = now; while (now - counted >= minute - Math.min(1500, minute / 20) && now <= until + minute) { counted += minute; Diary.count("focus"); } } else counted = 0;
         if (until > 0 && now >= until) {
-            until = 0;
+            until = 0; counted = 0; Diary.count("rounds");
             tell("focus.done");
             ask("時間到，休息一下吧", "專心了 " + last + " 分鐘", new String[]{"休息 " + REST + " 分鐘", "再一輪", "不用了"}, k -> { if (k == 0) rest = System.currentTimeMillis() + REST * minute; else if (k == 1) start(last, null); });
         } else if (rest > 0 && now >= rest) {
@@ -71,6 +73,13 @@ final class Focus {
         if (!noCards) card = Toast.card(NeuroUi.face(Brain.first(who)), title, Lang.t(text), null, NeuroSettings.ACCENT, buttons, k -> { java.util.function.IntConsumer a = asked; if (a != null) a.accept(k); });
     }
 
+    /** A cookie for the user, for the work: it lies there until it is taken, or given to one of them. */
+    private static void prize(Mascot m) throws InterruptedException {
+        long end = System.currentTimeMillis() + 12000; Thread.sleep(700); while (Brain.midTalk(m) && System.currentTimeMillis() < end) Thread.sleep(100);
+        if (Rps.on()) return;
+        Cookie.Piece p = Cookie.drop(m.getAnchor().x + (m.isLookRight() ? 1 : -1) * 30 * Songs.scaling(), m.getAnchor().y - 62 * Songs.scaling(), null); if (p == null) return;
+        p.yours = true; Bank.earned(1); Brain.sayCategory(m, "focus.cookie", true);
+    }
     /** Comes to the mouse and says it. */
     private static void tell(final String what) {
         Mascot f = Brain.first(who);
@@ -84,6 +93,7 @@ final class Focus {
                 while (System.currentTimeMillis() < end && Brain.behaviorName(m).equals("ChaseMouse") && !Reminders.near(m)) Thread.sleep(100);
                 Thread.sleep(400);
                 Brain.sayCategory(m, what, true);
+                if (what.equals("focus.done") && NeuroCfg.on("Cookies")) prize(m);
             } catch (Throwable e) { log.log(Level.WARNING, "focus", e); }
         }, "NeuroFocus");
         t.setDaemon(true);

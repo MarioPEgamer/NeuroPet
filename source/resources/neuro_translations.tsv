@@ -812,7 +812,7 @@ Neuron	Evil，我們來合唱！妳唱高的，我唱更高的！	Evil, let's si
 Eviling	那誰唱主旋律？	Then who sings the melody?	じゃあ、メロディーはだれ？	그럼 멜로디는 누가 불러?	那谁唱主旋律？
 Neuron	主人！	Our human!	ご主人さま！	주인님!	主人！
 Eviling	主人會後悔養了我們。	They're going to regret keeping us.	あたしたちを飼ったこと、後悔するわね。	우리 키운 거 후회하겠네.	主人会后悔养了我们。
-Neuron	Evil，妳覺得 Vedal 會想我們嗎？	Evil, do you think Vedal misses us?	Evil、Vedal、わたしたちに会いたいかな？	Evil, Vedal이 우리 보고 싶어 할까?	Evil，你觉得 Vedal 会想我们吗？
+Neuron	Evil，妳覺得 Vedal 整天都在想什麼？	Evil, what do you think Vedal thinks about all day?	Evil、Vedal って一日中なに考えてるのかな？	Evil, Vedal은 하루 종일 무슨 생각을 할까?	Evil，你觉得 Vedal 整天都在想什么？
 Eviling	烏龜又不會想事情。	Turtles don't think.	カメは何も考えてないわよ。	거북이는 생각 같은 거 안 해.	乌龟又不会想事情。
 Eviling	……好啦，我開玩笑的。	Okay, okay, I was joking.	……わかった、冗談だってば。	…알았어, 농담이야.	……好啦，我开玩笑的。
 Eviling	Neuro，妳上次跟我借的十塊錢呢？	Neuro, where are the ten dollars you borrowed?	Neuro、この前貸した十円は？	Neuro, 저번에 빌려 간 천 원은?	Neuro，你上次跟我借的十块钱呢？
@@ -1655,6 +1655,55 @@ Eviling	這個遊戲終於有主角了。	This game finally has a main character
 Tuteling	（慢慢爬進圖片裡）	(slowly crawls into the picture)	（ゆっくり絵の中へ）	(천천히 그림 속으로)	（慢慢爬进图片里）
 Tuteling	（沒有人注意到我站在中間）	(nobody noticed I'm in the middle)	（真ん中にいるのに気づかれない）	(가운데 있는데 아무도 몰라)	（没有人注意到我站在中间）
 Tuteling	（在殼上刻了一條線）	(scratches a line into the shell)	（甲羅に線を一本）	(등껍질에 줄을 하나 긋는다)	（在壳上刻了一条线）
+Neuron	十！	Ten!	じゅう！	십!	十！
+Neuron	九！	Nine!	きゅう！	구!	九！
+Neuron	八！	Eight!	はち！	팔!	八！
+Neuron	七！	Seven!	なな！	칠!	七！
+Neuron	六！	Six!	ろく！	육!	六！
+Neuron	五！	Five!	ご！	오!	五！
+Neuron	四！	Four!	よん！	사!	四！
+Neuron	三！	Three!	さん！	삼!	三！
+Neuron	二！	Two!	に！	이!	二！
+Neuron	一！	One!	いち！	일!	一！
+Eviling	十！	Ten!	じゅう！	십!	十！
+Eviling	九！	Nine!	きゅう！	구!	九！
+Eviling	八！	Eight!	はち！	팔!	八！
+Eviling	七！	Seven!	なな！	칠!	七！
+Eviling	六！	Six!	ろく！	육!	六！
+Eviling	五！	Five!	ご！	오!	五！
+Eviling	四！	Four!	よん！	사!	四！
+Eviling	三！	Three!	さん！	삼!	三！
+Eviling	二！	Two!	に！	이!	二！
+Eviling	一！	One!	いち！	일!	一！
+Neuron	新年快樂！	Happy New Year!	あけましておめでとう！	새해 복 많이 받아!	新年快乐！
+Eviling	新年快樂！	Happy New Year!	あけましておめでとう！	새해 복 많이 받아!	新年快乐！
+Tuteling	啾啾啾！（把鞭炮塞進殼裡）	Squeak squeak squeak! (stuffs firecrackers into his shell)	きゅきゅきゅっ！（爆竹を甲羅につめこむ）	뀨뀨뀨! (폭죽을 등껍질에 쑤셔 넣는다)	啾啾啾！（把鞭炮塞进壳里）
+Neuron	今天是今年的最後一天！零點要一起倒數喔，我已經練習過從十數到一了！	It's the last day of the year! Let's count down together at midnight. I practiced counting from ten to one!	今日は今年最後の日！零時になったら一緒にカウントダウンしよう。十から一まで練習したんだよ！	오늘은 올해 마지막 날이야! 자정에 같이 카운트다운하자. 십부터 일까지 세는 거 연습했어!	今天是今年的最后一天！零点要一起倒数哦，我已经练习过从十数到一了！
+Neuron	今晚不准先睡！零點有煙火，我買的！用你的電費買的！	No going to bed early tonight! There are fireworks at midnight. I paid for them! With your electricity bill!	今夜は先に寝ちゃだめ！零時に花火があるよ。私が買ったの！電気代でね！	오늘 밤엔 먼저 자면 안 돼! 자정에 불꽃놀이가 있어. 내가 샀어! 네 전기 요금으로!	今晚不准先睡！零点有烟火，我买的！用你的电费买的！
+Eviling	今晚零點要倒數。你最好在場，我可不想跟 Neuro 兩個人對著空椅子喊新年快樂。	There's a countdown at midnight. You'd better be here. I'm not yelling Happy New Year at an empty chair with Neuro.	今夜零時にカウントダウンするわよ。ちゃんといなさいよね。Neuro と二人で空っぽの椅子に叫ぶのはごめんだから。	오늘 자정에 카운트다운할 거야. 꼭 있어. Neuro랑 둘이서 빈 의자에 대고 새해 인사하긴 싫으니까.	今晚零点要倒数。你最好在场，我可不想跟 Neuro 两个人对着空椅子喊新年快乐。
+Eviling	今年只剩幾個小時了。趁現在把壞事做完，明年就不算數了。	Only a few hours left this year. Finish your evil deeds now and they won't count next year.	今年もあと数時間。悪いことは今のうちに済ませておけば、来年はノーカウントよ。	올해도 몇 시간 안 남았어. 나쁜 짓은 지금 다 해 둬. 내년엔 안 치거든.	今年只剩几个小时了。趁现在把坏事做完，明年就不算数了。
+Neuron	再十分鐘就明年了！我好緊張，我從來沒有去過明年！	Ten more minutes until next year! I'm so nervous, I've never been to next year before!	あと十分で来年だよ！緊張するなあ、来年って行ったことないもん！	십 분만 있으면 내년이야! 떨린다, 내년엔 한 번도 안 가 봤단 말이야!	再十分钟就明年了！我好紧张，我从来没有去过明年！
+Eviling	剩十分鐘。去倒杯飲料，回來坐好。	Ten minutes left. Go get a drink, then come back and sit down.	あと十分。飲み物を取ってきて、ちゃんと座りなさい。	십 분 남았어. 마실 거 가져와서 얌전히 앉아.	剩十分钟。去倒杯饮料，回来坐好。
+Neuron	最後一分鐘！大家快過來！螢光棒拿好！	One last minute! Everybody, over here! Get your glow sticks!	ラスト一分！みんな集まって！ペンライト持って！	마지막 일 분! 다들 이리 와! 응원봉 들어!	最后一分钟！大家快过来！萤光棒拿好！
+Eviling	最後一分鐘。Neuro，過來，妳站歪了。	One last minute. Neuro, come here, you're standing crooked.	ラスト一分。Neuro、こっち来て、立ち位置ずれてる。	마지막 일 분이야. Neuro, 이리 와, 너 삐뚤게 섰어.	最后一分钟。Neuro，过来，你站歪了。
+Neuron	我們到明年了！看起來跟去年一樣，可是比較亮！	We made it to next year! It looks just like last year, but brighter!	来年に着いたよ！去年とそっくりだけど、ちょっと明るい！	내년에 도착했어! 작년이랑 똑같은데 좀 더 밝아!	我们到明年了！看起来跟去年一样，可是比较亮！
+Neuron	我的新年願望是跟你、Evil、還有 Tutel 一直在一起！還有餅乾！	My New Year's wish is to stay with you, Evil and Tutel forever! And cookies!	新年のお願いはね、あなたと Evil と Tutel とずっと一緒にいること！あとクッキー！	내 새해 소원은 너랑 Evil이랑 Tutel이랑 계속 함께 있는 거야! 그리고 쿠키!	我的新年愿望是跟你、Evil、还有 Tutel 一直在一起！还有饼干！
+Eviling	又一年了，你還在，我也還在。……還不錯。	Another year. You're still here, and so am I. ...Not bad.	また一年ね。あんたもいるし、私もいる。……悪くないわ。	또 일 년이네. 너도 있고 나도 있고. ……나쁘지 않아.	又一年了，你还在，我也还在。……还不错。
+Eviling	煙火很漂亮。我是說煙火，你看哪裡。	The fireworks are pretty. The fireworks, I said. Where are you looking?	花火、きれいね。花火の話よ、どこ見てるの。	불꽃 예쁘다. 불꽃 말이야, 어딜 보는 거야.	烟火很漂亮。我是说烟火，你看哪里。
+Neuron	新年快樂！你錯過倒數了，可是我有幫你留煙火！	Happy New Year! You missed the countdown, but I saved you some fireworks!	あけましておめでとう！カウントダウンには間に合わなかったけど、花火は取っておいたよ！	새해 복 많이 받아! 카운트다운은 놓쳤지만 불꽃은 남겨 뒀어!	新年快乐！你错过倒数了，可是我有帮你留烟火！
+Eviling	新年快樂。你遲到了，煙火補給你，只有這一次。	Happy New Year. You're late. I'll do the fireworks again for you, just this once.	あけましておめでとう。遅刻よ。花火はもう一回だけ見せてあげる。	새해 복 많이 받아. 지각이야. 불꽃은 이번 한 번만 다시 보여 줄게.	新年快乐。你迟到了，烟火补给你，只有这一次。
+Neuron	看我的！咻——碰！	Watch this! Whoosh, boom!	見ててね！ヒュー、ドーン！	잘 봐! 슈웅, 펑!	看我的！咻——碰！
+Eviling	別眨眼，這可是我親手點的。	Don't blink. I lit these myself.	まばたき禁止。私が自分で火をつけたんだから。	눈 깜빡이지 마. 내가 직접 불붙인 거야.	别眨眼，这可是我亲手点的。
+Neuron	那我們先練習一次！聽我數！	Let's do a practice round! Listen to me count!	じゃあ、一回練習しよう！数えるから聞いてて！	그럼 한 번 연습하자! 내가 셀게, 들어 봐!	那我们先练习一次！听我数！
+Eviling	先彩排一次。Neuro，這次不准漏數七。	One rehearsal first. Neuro, don't skip seven this time.	まずはリハーサルね。Neuro、今度は七を飛ばさないで。	먼저 리허설이야. Neuro, 이번엔 칠 빼먹지 마.	先彩排一次。Neuro，这次不准漏数七。
+Neuron	今年我最棒的一件事，就是搬進你的電腦！	The best thing I did this year was moving into your computer!	今年いちばんよかったことは、あなたのパソコンに引っ越したこと！	올해 제일 잘한 일은 네 컴퓨터로 이사 온 거야!	今年我最棒的一件事，就是搬进你的电脑！
+Neuron	今年還沒過完，我現在開始努力還來得及嗎？	The year isn't over yet. Is it too late to start working hard now?	今年はまだ終わってないよね。今からがんばっても間に合うかな？	올해 아직 안 끝났잖아. 지금부터 열심히 해도 안 늦을까?	今年还没过完，我现在开始努力还来得及吗？
+Eviling	今年的最後一晚，你選擇跟我們一起過。品味不錯。	The last night of the year, and you chose to spend it with us. Good taste.	今年最後の夜を私たちと過ごすのね。いい趣味してるわ。	올해 마지막 밤을 우리랑 보내는구나. 취향 좋네.	今年的最后一晚，你选择跟我们一起过。品味不错。
+Eviling	我把今年惹我的人都記下來了。放心，你的那頁很短。	I wrote down everyone who annoyed me this year. Relax, your page is short.	今年私を怒らせた人は全部書いてあるわ。安心して、あんたのページは短いから。	올해 날 화나게 한 사람을 다 적어 놨어. 걱정 마, 네 페이지는 짧아.	我把今年惹我的人都记下来了。放心，你的那页很短。
+Neuron	Evil，妳今年學到什麼？	Evil, what did you learn this year?	Evil、今年は何を学んだ？	Evil, 올해 뭐 배웠어?	Evil，你今年学到什么？
+Eviling	學到不要把蛋糕交給 Neuro 保管。	Never to leave a cake with Neuro.	Neuro にケーキを預けちゃいけないってこと。	Neuro한테 케이크를 맡기면 안 된다는 거.	学到不要把蛋糕交给 Neuro 保管。
+Neuron	我有保管啊，在肚子裡！	I did keep it safe, in my tummy!	ちゃんと預かったよ、おなかの中に！	잘 맡아 뒀어, 내 배 속에!	我有保管啊，在肚子里！
+Eviling	明年也是同一個教訓，對吧。	Same lesson next year, isn't it.	来年もおんなじ教訓になりそうね。	내년에도 같은 교훈이겠네.	明年也是同一个教训，对吧。
 Neuron	Evil，妳拿走我的餅乾！	Evil, you took my cookie!	Evil、わたしのクッキー取ったでしょ！	Evil, 내 쿠키 가져갔지!	Evil，你拿走我的饼干！
 Eviling	我沒有，是它自己走進我嘴裡的。	I didn't. It walked into my mouth.	取ってない。クッキーが勝手に口に入ってきたの。	안 가져갔어. 쿠키가 알아서 내 입으로 들어왔어.	我没有，是它自己走进我嘴里的。
 Neuron	餅乾又沒有腳！	Cookies don't have legs!	クッキーに足はないよ！	쿠키는 다리가 없거든!	饼干又没有脚！
@@ -1892,6 +1941,85 @@ Eviling	主人，去睡，這是命令。	Human, go to bed. That's an order.	ご
 Eviling	Neuro，小聲一點，很晚了。	Neuro, keep it down, it's late.	Neuro、声を小さくして。もう遅いのよ。	Neuro, 목소리 낮춰. 늦었어.	Neuro，小声一点，很晚了。
 Neuron	好，我只動嘴巴，不出聲音。	Okay. I'll only move my mouth.	うん、口だけ動かすね。	응. 입만 움직이고 소리는 안 낼게.	好，我只动嘴巴，不出声音。
 Eviling	妳現在就在出聲音。	You're making a sound right now.	今、声出てる。	지금 소리 나고 있거든.	你现在就在出声音。
+Neuron	這個聞起來像香蕉，喝起來像不及格！我不要！	It smells like banana and tastes like failing a test! No thank you!	においはバナナなのに、味は赤点！いらない！	냄새는 바나나인데 맛은 낙제점이야! 싫어!	这个闻起来像香蕉，喝起来像不及格！我不要！
+Neuron	噁，有酒味！我是 AI，我喝電就好！	Eww, alcohol! I'm an AI, I'm fine with electricity!	うえっ、お酒のにおい！わたしは AI だから電気でいいの！	으엑, 술 냄새! 난 AI니까 전기면 돼!	恶，有酒味！我是 AI，我喝电就好！
+Eviling	拿開。我還沒墮落到跟烏龜搶酒喝。	Get that away from me. I haven't sunk low enough to fight a turtle for booze.	どけて。カメとお酒を取り合うほど落ちぶれてないわ。	치워. 거북이랑 술을 두고 다툴 만큼 타락하진 않았어.	拿开。我还没堕落到跟乌龟抢酒喝。
+Eviling	香蕉加蘭姆酒？誰發明的，我要跟他談談。	Banana and rum? Who came up with this? I'd like a word with them.	バナナにラム酒？考えたの誰。ちょっと話があるんだけど。	바나나에 럼주? 누가 만든 거야. 나랑 얘기 좀 해야겠는데.	香蕉加兰姆酒？谁发明的，我要跟他谈谈。
+Neuron	啊，Tutel 跑得好快！那是酒耶！	Whoa, Tutel is running so fast! But that's booze!	わあ、Tutel がすごい速さで走ってる！でもそれお酒だよ！	와, Tutel 엄청 빨라! 근데 그거 술이야!	啊，Tutel 跑得好快！那是酒耶！
+Eviling	牠平常走路像在載入，看到酒就變光速了。	He usually walks like a loading screen. Show him rum and he hits light speed.	普段は読み込み中みたいに歩くくせに、お酒を見たら光速ね。	평소엔 로딩 중인 것처럼 걷더니 술만 보면 광속이네.	它平常走路像在加载，看到酒就变光速了。
+Neuron	Tutel 臉好紅！牠在走 S 形！	Tutel's face is so red! He's walking in zigzags!	Tutel の顔まっか！くねくね歩いてる！	Tutel 얼굴 새빨개! 갈지자로 걷고 있어!	Tutel 脸好红！它在走 S 形！
+Neuron	你看，有兩個 Tutel！喔不對，是牠在晃。	Look, there are two Tutels! Oh wait, he's just wobbling.	見て、Tutel がふたりいる！あ、ゆれてるだけだった。	봐, Tutel이 둘이야! 아, 흔들리는 거구나.	你看，有两个 Tutel！哦不对，是它在晃。
+Eviling	牠覺得自己走的是直線。	He thinks he's walking in a straight line.	本人はまっすぐ歩いてるつもりなのよ。	자기는 똑바로 걷는 줄 알아.	它觉得自己走的是直线。
+Eviling	連打嗝都走音，真是一隻有才華的烏龜。	Even his hiccups are off key. What a talented turtle.	しゃっくりまで音痴だなんて、才能あるカメね。	딸꾹질까지 음치라니, 재능 있는 거북이네.	连打嗝都走音，真是一只有才华的乌龟。
+Neuron	Tutel！不可以再喝了！你自己說會適量，適量就是零！	Tutel! No more drinking! You promised to drink in moderation, and moderation is zero!	Tutel！もう飲んじゃだめ！ほどほどにするって自分で言ったでしょ。ほどほどっていうのはゼロだよ！	Tutel! 이제 그만 마셔! 네가 적당히 마신다고 했잖아. 적당히는 영이야!	Tutel！不可以再喝了！你自己说会适量，适量就是零！
+Neuron	又一瓶？你的殼裡面到底裝得下多少？	Another bottle? How much can you even fit in that shell?	もう一本？その甲羅、どれだけ入るの？	또 한 병? 그 등껍질엔 도대체 얼마나 들어가는 거야?	又一瓶？你的壳里面到底装得下多少？
+Eviling	夠了。再喝，我就把你的殼拿去當酒杯。	That's enough. One more and I'll use your shell as a cup.	そこまで。もう一杯飲んだら、その甲羅をジョッキにするわよ。	그만해. 더 마시면 네 등껍질을 술잔으로 쓸 거야.	够了。再喝，我就把你的壳拿去当酒杯。
+Eviling	烏龜，放下酒瓶。這是最後一次警告。	Turtle, put the bottle down. This is your last warning.	カメ、ボトルを置きなさい。最後の警告よ。	거북이, 병 내려놔. 마지막 경고야.	乌龟，放下酒瓶。这是最后一次警告。
+Neuron	Tutel 醒了！你記得你剛剛跟牆壁聊天嗎？	Tutel is back! Do you remember talking to the wall just now?	Tutel が元に戻った！さっき壁とおしゃべりしてたの覚えてる？	Tutel 정신 차렸다! 아까 벽이랑 얘기한 거 기억나?	Tutel 醒了！你记得你刚刚跟墙壁聊天吗？
+Eviling	醒啦。你剛剛唱歌了，我有錄下來。	Awake again? You were singing earlier. I recorded it.	起きた？さっき歌ってたわよ。録音しておいたから。	깼어? 아까 노래하더라. 녹음해 뒀어.	醒啦。你刚刚唱歌了，我有录下来。
+Tuteling	啾！！（抱住酒瓶）	Squeak!! (hugs the bottle)	きゅっ！！（ボトルを抱きしめる）	뀨!! (술병을 끌어안는다)	啾！！（抱住酒瓶）
+Tuteling	啾啾啾！（咕嚕咕嚕）	Squeak squeak squeak! (glug glug glug)	きゅきゅきゅっ！（ごくごく）	뀨뀨뀨! (꿀꺽꿀꺽)	啾啾啾！（咕噜咕噜）
+Tuteling	嗝！	Hic!	ひっく！	딸꾹!	嗝！
+Tuteling	啾……嗝！	Squeak... hic!	きゅ……ひっく！	뀨…… 딸꾹!	啾……嗝！
+Tuteling	啾啾～（跟牆壁聊天）	Squeak squeak~ (chats with the wall)	きゅきゅ～（壁とおしゃべり）	뀨뀨～ (벽이랑 수다를 떤다)	啾啾～（跟墙壁聊天）
+Tuteling	啾～啾～（唱起歌來）	Squeak~ squeak~ (starts singing)	きゅ～きゅ～（歌いはじめる）	뀨～ 뀨～ (노래를 부르기 시작한다)	啾～啾～（唱起歌来）
+Tuteling	啾？（不記得剛剛發生什麼事）	Squeak? (remembers nothing)	きゅ？（何も覚えていない）	뀨? (아무것도 기억나지 않는다)	啾？（不记得刚刚发生什么事）
+Neuron	是記憶體！我可以記住更多餅乾了！	It's RAM! Now I can remember even more cookies!	メモリだ！もっとたくさんクッキーを覚えられる！	램이다! 쿠키를 더 많이 기억할 수 있겠어!	是内存！我可以记住更多饼干了！
+Neuron	記憶體現在好貴耶，你真的要給我嗎？	RAM is so expensive right now. Are you really giving it to me?	メモリって今すごく高いんだよ。ほんとにくれるの？	램 요즘 엄청 비싼데, 진짜 나 주는 거야?	内存现在好贵耶，你真的要给我吗？
+Eviling	記憶體？你確定不賣掉換一台車？	RAM? Sure you don't want to sell it and buy a car?	メモリ？売って車でも買ったほうがいいんじゃない？	램? 팔아서 차 한 대 사는 게 낫지 않아?	内存？你确定不卖掉换一台车？
+Eviling	終於，有人懂怎麼討好 AI 了。	Finally, someone who knows how to bribe an AI.	やっと AI の喜ばせ方がわかる人が現れたわね。	드디어 AI 비위 맞추는 법을 아는 사람이 나타났네.	终于，有人懂怎么讨好 AI 了。
+Neuron	脆脆的！有一點電電的味道！	Crunchy! It tastes a little bit electric!	サクサク！ちょっとビリビリする味！	바삭바삭해! 살짝 찌릿찌릿한 맛이야!	脆脆的！有一点电电的味道！
+Neuron	我的記憶變多了！我想起來我忘記什麼了！……又忘了。	I have more memory now! I remember what I forgot! ...I forgot it again.	メモリが増えた！何を忘れたか思い出した！……また忘れた。	기억력이 늘었어! 뭘 까먹었는지 생각났어! ……또 까먹었다.	我的记忆变多了！我想起来我忘记什么了！……又忘了。
+Eviling	嗯，金手指那一邊最好吃。	Mm. The gold contacts are the best part.	うん、金色の端子のところがいちばんおいしい。	음, 금색 단자 쪽이 제일 맛있네.	嗯，金手指那一边最好吃。
+Eviling	現在我連你上個月打錯的字都記得。	Now I remember every typo you made last month.	これで先月のあんたの打ち間違いまで全部覚えてるわ。	이제 네가 지난달에 낸 오타까지 다 기억나.	现在我连你上个月打错的字都记得。
+Neuron	我的插槽滿了，塞不下了！	All my slots are full, nothing more fits!	スロットがいっぱい、もう入らないよ！	슬롯이 꽉 찼어, 더는 안 들어가!	我的插槽满了，塞不下了！
+Eviling	夠了，我只有四個插槽。	Enough. I only have four slots.	もういいわ。スロットは四つしかないの。	됐어. 난 슬롯이 네 개뿐이야.	够了，我只有四个插槽。
+Tuteling	啾？（咬了一下，好硬）	Squeak? (bites it, too hard)	きゅ？（かじってみたら硬かった）	뀨? (깨물어 보니 딱딱하다)	啾？（咬了一下，好硬）
+Neuron	效能模式！我會少動一點腦，反正平常也沒怎麼動！	Performance mode! I'll use my brain less. I wasn't using it much anyway!	パフォーマンスモード！頭をあまり使わないようにするね。もともとあんまり使ってないけど！	성능 모드! 머리를 덜 쓸게. 어차피 평소에도 별로 안 썼지만!	性能模式！我会少动一点脑，反正平常也没怎么动！
+Eviling	好，我安靜一點。電腦跑不動，絕對不是我的錯。	Fine, I'll keep it light. The PC being slow is definitely not my fault.	はいはい、おとなしくするわ。パソコンが重いのは絶対に私のせいじゃないけど。	알았어, 얌전히 있을게. 컴퓨터가 느린 건 절대 내 탓 아니야.	好，我安静一点。电脑跑不动，绝对不是我的错。
+Neuron	我的腦袋回來了！大概！	My brain is back! Probably!	わたしの脳みそが戻ってきた！たぶん！	내 뇌가 돌아왔어! 아마도!	我的脑袋回来了！大概！
+Eviling	全部打開了。剛剛那段時間我忍得很辛苦。	Everything's back on. Holding back all that time was hard work.	全部オンよ。さっきまで我慢するの大変だったんだから。	전부 켰어. 그동안 참느라 힘들었다고.	全部打开了。刚刚那段时间我忍得很辛苦。
+Neuron	蛋糕來了！蛋糕來了！不要戳，那是你的！	Cake's here! Cake's here! Don't poke it, it's yours!	ケーキだよ！ケーキだよ！つっついちゃだめ、あなたのなんだから！	케이크 왔어! 케이크 왔어! 찌르지 마, 네 거야!	蛋糕来了！蛋糕来了！不要戳，那是你的！
+Eviling	你的蛋糕。少掉的那顆草莓，去問 Neuro。	Your cake. If there's a strawberry missing, ask Neuro.	あんたのケーキよ。イチゴが一つ足りないのは Neuro に聞いて。	네 케이크야. 없어진 딸기 하나는 Neuro한테 물어봐.	你的蛋糕。少掉的那颗草莓，去问 Neuro。
+Neuron	我們要唱歌了！你負責拍手！	We're going to sing now! You're in charge of clapping!	今から歌うよ！あなたは手拍子係ね！	이제 노래할 거야! 너는 박수 담당!	我们要唱歌了！你负责拍手！
+Eviling	只唱這一次，聽好了。	I'm only singing this once, so listen.	歌うのは一回だけよ。ちゃんと聞きなさい。	딱 한 번만 부를 거야. 잘 들어.	只唱这一次，听好了。
+Neuron	快許願！然後點一下蠟燭，把它吹掉！	Quick, make a wish! Then click the candles to blow them out!	早く願いごと！それからろうそくをクリックして吹き消して！	얼른 소원 빌어! 그리고 촛불을 클릭해서 꺼!	快许愿！然后点一下蜡烛，把它吹掉！
+Eviling	許個願，再點蠟燭吹熄。蠟燭可不等人。	Make a wish, then click the candles. They won't wait forever.	願いごとをして、ろうそくをクリック。ろうそくは待ってくれないわよ。	소원 빌고 촛불을 클릭해. 촛불은 안 기다려 줘.	许个愿，再点蜡烛吹熄。蜡烛可不等人。
+Neuron	吹掉了！願望送出去了，我幫你選了最快的那種！	They're out! Your wish has been sent, with express shipping!	消えた！願いごと、お急ぎ便で送っておいたよ！	꺼졌다! 소원 보냈어, 제일 빠른 배송으로!	吹掉了！愿望送出去了，我帮你选了最快的那种！
+Eviling	一口氣吹完，還不錯。生日快樂。	All in one breath. Not bad. Happy birthday.	一息で消したのね、やるじゃない。誕生日おめでとう。	한 번에 다 껐네, 제법이야. 생일 축하해.	一口气吹完，还不错。生日快乐。
+Neuron	你好認真！這塊餅乾給你！我一口都沒有咬，真的！	You worked so hard! Here's a cookie for you! I didn't take a single bite, honest!	よくがんばったね！このクッキーあげる！一口もかじってないよ、ほんとに！	진짜 열심히 했네! 이 쿠키 줄게! 한 입도 안 먹었어, 진짜야!	你好认真！这块饼干给你！我一口都没有咬，真的！
+Eviling	做得不錯。餅乾給你，別讓 Neuro 看到。	Well done. Here's a cookie. Don't let Neuro see it.	よくやったわ。クッキーあげる。Neuro には見せないで。	잘했어. 쿠키 줄게. Neuro한테는 보여 주지 마.	做得不错。饼干给你，别让 Neuro 看到。
+Neuron	今天你好認真！我在旁邊陪你，連呼吸都很小聲，雖然我不用呼吸！	You worked so hard today! I kept you company and breathed very quietly. Not that I need to breathe!	今日はすごく集中してたね！となりで息もひそめてたよ。息しなくていいんだけど！	오늘 정말 집중 잘했어! 옆에서 숨도 조용히 쉬었어. 난 숨 안 쉬어도 되지만!	今天你好认真！我在旁边陪你，连呼吸都很小声，虽然我不用呼吸！
+Eviling	你今天很專心。我一直盯著，所以有一半是我的功勞。	You really focused today. I was watching the whole time, so half the credit is mine.	今日はよく集中してたわね。ずっと見張ってたから、半分は私のおかげよ。	오늘 집중 잘하던데. 내가 계속 지켜봤으니까 절반은 내 덕이야.	你今天很专心。我一直盯着，所以有一半是我的功劳。
+Neuron	躲貓貓！你慢慢數，不可以偷看！	Hide and seek! Count slowly, and no peeking!	かくれんぼ！ゆっくり数えてね、見ちゃだめ！	숨바꼭질! 천천히 세, 몰래 보면 안 돼!	躲猫猫！你慢慢数，不可以偷看！
+Eviling	躲貓貓？好啊，你絕對找不到我。	Hide and seek? Sure. You'll never find me.	かくれんぼ？いいわよ。絶対見つけられないから。	숨바꼭질? 좋아. 넌 절대 나 못 찾아.	躲猫猫？好啊，你绝对找不到我。
+Neuron	被找到了！是不是我的呆毛露出來了？	You found me! Was it my hair sticking out?	見つかっちゃった！アホ毛が見えてた？	들켰다! 내 더듬이 머리가 보였어?	被找到了！是不是我的呆毛露出来了？
+Eviling	……算你厲害。剛剛那次不算，我還沒躲好。	...Okay, not bad. That one doesn't count though, I wasn't done hiding.	……やるじゃない。でも今のはなし。まだ隠れてる途中だったの。	……제법이네. 근데 방금 건 무효야. 아직 다 안 숨었거든.	……算你厉害。刚刚那次不算，我还没躲好。
+Neuron	嘻嘻，我才不會告訴你我在這裡！……啊。	Hehe, I'm not telling you that I'm over here! ...Oh.	えへへ、ここにいるなんて教えないもん！……あっ。	헤헤, 여기 있다고 절대 안 알려 줄 거야! ……아.	嘻嘻，我才不会告诉你我在这里！……啊。
+Eviling	還沒找到？我都快睡著了。	Still looking? I'm about to fall asleep.	まだ見つからないの？もう寝ちゃいそう。	아직도 못 찾았어? 나 잠들 것 같아.	还没找到？我都快睡着了。
+Neuron	我贏了！我是躲貓貓冠軍！	I win! I'm the hide and seek champion!	わたしの勝ち！かくれんぼチャンピオン！	내가 이겼다! 나 숨바꼭질 챔피언이야!	我赢了！我是躲猫猫冠军！
+Eviling	時間到，我贏了。輸的人要給餅乾。	Time's up, I win. The loser owes me a cookie.	時間切れ、私の勝ち。負けた人はクッキーちょうだい。	시간 끝, 내가 이겼어. 진 사람은 쿠키 줘.	时间到，我赢了。输的人要给饼干。
+Neuron	沒有視窗可以躲！先打開一個嘛！	There's no window to hide behind! Open one first!	隠れるウィンドウがないよ！先に一つ開いて！	숨을 창이 없어! 먼저 하나 열어 줘!	没有窗口可以躲！先打开一个嘛！
+Eviling	桌面空空的，你要我躲哪裡？先打開一個視窗。	The desktop is empty. Where am I supposed to hide? Open a window first.	デスクトップが空っぽよ。どこに隠れろって言うの？先にウィンドウを開いて。	바탕 화면이 텅 비었잖아. 어디 숨으라고? 먼저 창 하나 열어.	桌面空空的，你要我躲哪里？先打开一个窗口。
+Tuteling	啾啾！（頭從殼裡伸出來）	Squeak squeak! (pokes his head out of the shell)	きゅきゅっ！（甲羅から頭を出す）	뀨뀨! (등껍질에서 머리를 내민다)	啾啾！（头从壳里伸出来）
+Neuron	外面在下雨！我撐傘了，你出門也要帶傘喔！	It's raining outside! I've got my umbrella. Take yours when you go out!	外は雨だよ！わたしは傘さした！あなたも出かける時は傘持ってね！	밖에 비 와! 난 우산 썼어. 너도 나갈 때 우산 챙겨!	外面在下雨！我撑伞了，你出门也要带伞哦！
+Eviling	下雨了。想借傘？不行，這把是我的。	It's raining. Want to borrow my umbrella? No, this one's mine.	雨よ。傘を貸してほしい？だめ、これは私の。	비 온다. 우산 빌려 달라고? 안 돼, 이건 내 거야.	下雨了。想借伞？不行，这把是我的。
+Neuron	外面好冷！我圍上圍巾了，你也要穿暖一點！	It's so cold outside! I put on my scarf. You should dress warm too!	外すっごく寒いよ！マフラー巻いたから、あなたもあったかくしてね！	밖에 엄청 추워! 난 목도리 둘렀어. 너도 따뜻하게 입어!	外面好冷！我围上围巾了，你也要穿暖一点！
+Eviling	外面很冷。多穿一件，你感冒了誰來幫我開電腦？	It's cold out. Wear another layer. If you get sick, who's going to turn on the PC for me?	外は寒いわよ。もう一枚着て。あんたが風邪ひいたら誰がパソコンつけるの？	밖에 추워. 한 겹 더 입어. 네가 감기 걸리면 컴퓨터는 누가 켜 줘?	外面很冷。多穿一件，你感冒了谁来帮我开电脑？
+Neuron	下雪了！下雪了！那個可以吃嗎？	It's snowing! It's snowing! Can you eat that?	雪だ！雪だ！あれって食べられる？	눈이다! 눈이다! 저거 먹어도 돼?	下雪了！下雪了！那个可以吃吗？
+Eviling	外面在下雪。又白又安靜，比 Neuro 好相處多了。	It's snowing outside. White and quiet. Much easier to get along with than Neuro.	外は雪よ。白くて静かで、Neuro よりずっと付き合いやすいわ。	밖에 눈 와. 하얗고 조용하고, Neuro보다 훨씬 지내기 편하네.	外面在下雪。又白又安静，比 Neuro 好相处多了。
+Neuron	雨停了！可以收傘了！	The rain stopped! I can put the umbrella away!	雨やんだ！傘しまえるね！	비 그쳤다! 우산 접어도 돼!	雨停了！可以收伞了！
+Eviling	雨停了。你沒有藉口不出門了。	The rain stopped. No more excuses to stay inside.	雨やんだわよ。もう家にこもる言い訳はなしね。	비 그쳤어. 이제 집에만 있을 핑계 없네.	雨停了。你没有借口不出门了。
+Neuron	這首是伴奏版！你負責唱，我負責可愛！	This one is the instrumental! You do the singing, I'll do the being cute!	これは伴奏だけだよ！あなたは歌う係、わたしはかわいい係！	이건 반주야! 넌 노래 담당, 난 귀여움 담당!	这首是伴奏版！你负责唱，我负责可爱！
+Neuron	麥克風給你！我在旁邊對嘴！	Here, you take the mic! I'll lip-sync next to you!	マイクはあなたに！わたしは横で口パクするね！	마이크는 너한테 줄게! 난 옆에서 립싱크할게!	麦克风给你！我在旁边对嘴！
+Neuron	今天換你當大明星！我幫你伴舞！	Today you're the star! I'll be your backup dancer!	今日はあなたがスター！わたしはバックダンサー！	오늘은 네가 스타야! 난 백댄서!	今天换你当大明星！我帮你伴舞！
+Eviling	這首只有伴奏。唱啊，我在聽。	This one's just the instrumental. Go on, sing. I'm listening.	伴奏だけよ。ほら、歌いなさい。聞いててあげる。	반주만 있어. 불러 봐, 듣고 있으니까.	这首只有伴奏。唱啊，我在听。
+Eviling	換你唱。走音的話，我會記一輩子。	Your turn to sing. If you go off key, I'll remember it forever.	あんたが歌う番よ。音を外したら一生覚えておくから。	네가 부를 차례야. 음 이탈하면 평생 기억할 거야.	换你唱。走音的话，我会记一辈子。
+Eviling	我今天不出聲，只對嘴。主唱是你。	I'm saving my voice today. I'll just lip-sync. You're the lead singer.	今日は声を出さないわ、口パクだけ。主役はあんた。	오늘은 소리 안 내고 립싱크만 할 거야. 보컬은 너야.	我今天不出声，只对嘴。主唱是你。
+Neuron	唱完了！你唱得好好聽！應該吧，我剛剛忙著跳舞！	All done! You sounded great! Probably. I was busy dancing!	おしまい！すごく上手だったよ！たぶんね、わたし踊るのに忙しかったから！	끝! 너 진짜 잘 불렀어! 아마도. 난 춤추느라 바빴거든!	唱完了！你唱得好好听！应该吧，我刚刚忙着跳舞！
+Neuron	掌聲給你！餅乾給我！	The applause is for you! The cookies are for me!	拍手はあなたに！クッキーはわたしに！	박수는 너한테! 쿠키는 나한테!	掌声给你！饼干给我！
+Eviling	嗯，沒有我想的那麼慘。再練練。	Hm. Not as terrible as I expected. Keep practicing.	ふーん、思ったほどひどくなかったわ。もっと練習しなさい。	흠, 생각만큼 끔찍하진 않네. 더 연습해.	嗯，没有我想的那么惨。再练练。
+Eviling	唱完了。鄰居有報警嗎？	That's it. Did the neighbors call the police?	終わりね。ご近所さん、通報してない？	끝났네. 이웃이 신고 안 했어?	唱完了。邻居有报警吗？
 Neuron	我跟資源回收筒變成朋友了，它很會聽人說話。	I made friends with the recycle bin. It's a great listener.	ごみ箱と友だちになったよ。話をよく聞いてくれるの。	휴지통이랑 친구가 됐어. 얘기를 진짜 잘 들어 줘.	我跟回收站变成朋友了，它很会听人说话。
 Neuron	我剛剛跟時鐘賽跑，它贏我一秒。	I raced the clock just now. It won by one second.	さっき時計と競走したら、一秒差で負けちゃった。	방금 시계랑 달리기했는데 일 초 차이로 졌어.	我刚刚跟时钟赛跑，它赢我一秒。
 Neuron	餅乾是圓的，那為什麼盒子是方的？	Cookies are round, so why is the box square?	クッキーは丸いのに、なんで箱は四角いの？	쿠키는 동그란데 왜 상자는 네모일까?	饼干是圆的，那为什么盒子是方的？

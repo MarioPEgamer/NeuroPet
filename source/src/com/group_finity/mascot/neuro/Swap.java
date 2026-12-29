@@ -27,7 +27,7 @@ public final class Swap {
     public static void main(String[] a) throws Exception {
         Path here = new File(".").getAbsoluteFile().toPath().normalize();
         out = new PrintWriter(new java.io.OutputStreamWriter(new java.io.FileOutputStream("update/swap.log"), StandardCharsets.UTF_8));
-        javax.swing.JWindow w = a.length > 1 ? sign(a[1]) : null;
+        javax.swing.JWindow w = a.length > 1 ? sign(words(here)) : null;
         String how;
         try { closed(here); run(here); how = "ok"; } catch (Throwable t) { how = "" + t; if (out != null) t.printStackTrace(out); }
         say(how);
@@ -37,6 +37,10 @@ public final class Swap {
         if (w != null) Thread.sleep(1500);
         System.exit(0);
     }
+
+    static final String WORDS = "sign.txt";
+    /** What the sign says, in the language of the user. */
+    static String words(Path here) { try { return new String(Files.readAllBytes(here.resolve("update").resolve(WORDS)), StandardCharsets.UTF_8).trim(); } catch (IOException e) { return "NeuroPet"; } }
 
     /** A small sign meanwhile. */
     private static javax.swing.JWindow sign(String text) {
@@ -73,6 +77,8 @@ public final class Swap {
         try {
             for (Path r : all) {
                 Path to = here.resolve(r), was = old.resolve(r);
+                String song = r.toString().replace('\\', '/');
+                if (song.matches("songs/[^/]+\\.(?:mp3|wma|wav|m4a|lrc)") && Files.exists(to)) { say("kept " + song); continue; }      // the songs are the user's
                 if (Files.exists(to)) { Files.createDirectories(was.getParent()); again(() -> Files.copy(to, was, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES)); } else fresh.add(r);
                 String n = r.toString().replace('\\', '/');
                 if (n.startsWith("voice/") && n.endsWith("/manifest.tsv") && Files.exists(to)) own(from.resolve(r), to);

@@ -58,7 +58,7 @@ public final class Ollama {
     /** Starts it if it is there and not running; it takes a second or two until it answers. Not on the event thread. */
     static synchronized void startOwn() {
         long now = System.currentTimeMillis();
-        if (mock != null || !NeuroCfg.on("Llm") || own != null && own.isAlive() || ownAt != 0 && now - ownAt < 60000 || !bundled()) return;
+        if (mock != null || !NeuroCfg.on("Llm") || Brain.eco() || own != null && own.isAlive() || ownAt != 0 && now - ownAt < 60000 || !bundled()) return;
         ownAt = now;
         try {
             java.io.File dir = Own.file("ai"), home = new java.io.File(dir, "home");
@@ -118,6 +118,7 @@ public final class Ollama {
     /** For the settings page: what was found out last (asks nothing). */
     static String status() {
         if (!NeuroCfg.on("Llm")) return "關著";
+        if (Brain.eco() && !Online.on()) return "效能模式開著，先休息";
         if (Online.on()) return Online.status();
         if (mock != null || available) return "準備好了";
         if (checkedAt == 0 || own != null && own.isAlive() && System.currentTimeMillis() - ownAt < OWN_START) return "正在準備";
@@ -135,10 +136,10 @@ public final class Ollama {
         if (mock != null) return;
         Thread t = new Thread(() -> {
             listen();
-            boolean mine = NeuroCfg.on("Llm") && bundled();
+            boolean mine = NeuroCfg.on("Llm") && !Brain.eco() && bundled();
             if (mine) startOwn(); else stopOwn();
             long end = System.currentTimeMillis() + OWN_START;
-            while (NeuroCfg.on("Llm") && !available() && !shortOfMemory && mine && own != null && System.currentTimeMillis() < end) {
+            while (NeuroCfg.on("Llm") && !Brain.eco() && !available() && !shortOfMemory && mine && own != null && System.currentTimeMillis() < end) {
                 try { Thread.sleep(500); } catch (InterruptedException e) { return; }
             }
             if (mine) log.info("own small model: " + (available ? "ready" : shortOfMemory ? "not enough memory" : "does not answer"));

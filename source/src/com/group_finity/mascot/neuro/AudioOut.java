@@ -32,6 +32,7 @@ public final class AudioOut {
 
     public static boolean playFile(Object owner, File f) {
         try (InputStream in = new BufferedInputStream(new FileInputStream(f))) {
+            if (Hush.silent()) { stop(owner); return true; }
             lastPlayed = "clip:" + f.getName();
             if (heard != null) heard.accept(owner, lastPlayed);
             return play(owner, f.getName().endsWith(".m4a") ? Score.clip(f) : AudioSystem.getAudioInputStream(in));
@@ -43,6 +44,7 @@ public final class AudioOut {
 
     public static boolean playWavBytes(Object owner, byte[] wav) {
         try {
+            if (Hush.silent()) { stop(owner); return true; }
             lastPlayed = "wav:" + wav.length;
             if (heard != null) heard.accept(owner, lastPlayed);
             return play(owner, AudioSystem.getAudioInputStream(new BufferedInputStream(new ByteArrayInputStream(wav))));
@@ -54,6 +56,7 @@ public final class AudioOut {
 
     private static boolean play(Object owner, AudioInputStream ais) throws Exception {
         stop(owner);
+        if (Hush.silent()) return true;
         if (disabledForTest) return true;
         final Clip clip = AudioSystem.getClip();
         clip.open(ais);
@@ -83,6 +86,33 @@ public final class AudioOut {
         Object[] keys;
         synchronized (playing) { keys = playing.keySet().toArray(); }
         for (Object k : keys) stop(k);
+    }
+
+    /** Where the user can put sounds for Tutel (wav, mp3, m4a): one of them each time it says something, instead of the chirps. */
+    static File turtleFolder = new File("voice/Tuteling");
+    private static File lastTurtle;
+    /** What Tutel sounds like: one of the user's own files, never the same twice in a row; a file that cannot be played is left out; the chirps when there is none. */
+    public static void turtle(final Object owner) {
+        if (Hush.silent()) return;
+        String[] any = turtleFolder.list();
+        if (any == null || any.length == 0) { turtleNow(owner); return; }
+        Thread t = new Thread("Neuro-Turtle") { @Override public void run() { turtleNow(owner); } };       // the first mp3 takes Windows two seconds
+        t.setDaemon(true); t.start();
+    }
+    static synchronized void turtleNow(Object owner) {
+        File[] all = turtleFolder.listFiles((d, n) -> n.toLowerCase(java.util.Locale.ROOT).matches(".*\\.(wav|mp3|m4a)"));
+        java.util.List<File> l = new java.util.ArrayList<File>(all == null ? java.util.Collections.<File>emptyList() : java.util.Arrays.asList(all));
+        java.util.Collections.shuffle(l, rnd);
+        if (l.remove(lastTurtle)) l.add(lastTurtle);
+        for (File f : l) if (own(owner, f)) { lastTurtle = f; return; }
+        playWavBytes(owner, squeakWav(1 + rnd.nextInt(3)));
+    }
+    private static boolean own(Object owner, File f) {
+        if (f.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".wav") && playFile(owner, f)) return true;
+        try { if (!play(owner, Score.clip(f))) return false; }                                  // Windows reads it: mp3, m4a, and the kinds of wav Java does not know
+        catch (Throwable t) { log.log(Level.WARNING, "cannot play " + f.getName() + " for Tutel: " + t); return false; }
+        lastPlayed = "clip:" + f.getName(); if (heard != null) heard.accept(owner, lastPlayed);
+        return true;
     }
 
     /** Tutel noises: 1-4 synthesized chirps, generated in code (no files). */

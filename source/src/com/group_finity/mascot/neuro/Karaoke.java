@@ -117,15 +117,17 @@ final class Karaoke {
     private static final Pattern OTHER = Pattern.compile("(?i)remix|acoustic|instrumental|piano|cover|slowed|nightcore|unplugged|medley");
     /** From a concert ("Temporary Stream Audio" is what the site calls these): another recording, not the same song once more. */
     private static final Pattern CONCERT = Pattern.compile("(?i)stream audio|[(\\[][^)\\]]*\\b(?:live|concert)\\b[^)\\]]*[)\\]]");
+    /** Another version of a song, by its title. */
+    static boolean otherwise(String title) { return OTHER.matcher(title).find() || CONCERT.matcher(title).find(); }
     /**
-     * The same song when it is here without the site: one that came along with the pet (with better words and a better mouth) or that the user has put there. Null: there is none.
+     * The same song when it is here without the site: one that came along with the pet (with better words and a better mouth) or that the user has put there. Null: there is none, or only the instrumental of it.
      * The same name and the same singers; many songs share a name, so it must be as long, or be one of their own.
      */
     static Songs.Song own(Hit h) {
         if (OTHER.matcher(h.title).find()) return null;
         java.util.Collection<String> fetched = known().values();
         for (Songs.Song s : Songs.all()) {
-            if (fetched.contains(s.file.getName()) || s.who.isEmpty() || !same(s.title, h.title) || OTHER.matcher(s.title).find() || CONCERT.matcher(s.title).find() != CONCERT.matcher(h.title).find()) continue;
+            if (fetched.contains(s.file.getName()) || s.inst() || s.who.isEmpty() || !same(s.title, h.title) || OTHER.matcher(s.title).find() || CONCERT.matcher(s.title).find() != CONCERT.matcher(h.title).find()) continue;
             boolean theirs = CONCERT.matcher(h.title).find();
             for (String b : h.by) theirs |= b.toLowerCase(Locale.ROOT).matches(".*\\b(?:neuro|evil|vedal)\\b.*");
             boolean sure = h.seconds > 0 && s.length() > 0 && Math.abs(s.length() - h.seconds) <= 2;
@@ -196,12 +198,15 @@ final class Karaoke {
         try {
             if (!Songs.dir.isDirectory() && !Songs.dir.mkdirs()) throw new IOException("no folder");
             if (Songs.dir.getUsableSpace() < 200000000L) throw new IOException("硬碟空間不夠");
-            String base = name(h);
+            String name = name(h), base = name;
             String end = h.path.toLowerCase(Locale.ROOT).matches(".*\\.(wma|wav|m4a)") ? h.path.substring(h.path.lastIndexOf('.')).toLowerCase(Locale.ROOT) : ".mp3";
-            for (int k = 2; new File(Songs.dir, base + end).exists(); k++) base = name(h) + " (" + k + ")";
+            if (new File(Songs.dir, base + end).exists() && Songs.named(new File(Songs.dir, base + end)).inst()) base = name = name + " (Vocals)";      // the instrumental stays
+            for (int k = 2; new File(Songs.dir, base + end).exists(); k++) base = name + " (" + k + ")";
             File song = new File(Songs.dir, base + end), words = new File(Songs.dir, base + ".lrc"), wait = new File(Songs.dir, base + end + ".new");
             step.at(0, null);
-            if (h.words) try { String l = lrc(Net.text(API + "/api/songs/" + h.id + "/lyrics")); if (l != null) Files.write(words.toPath(), l.getBytes(StandardCharsets.UTF_8)); } catch (Exception e) { log.log(Level.INFO, "words of a song", e); }
+            Ours.One ours = Ours.of(song, h.seconds);
+            if (ours != null && !Ours.words(song, ours)) words(song, ours.whole());                                  // the same words as ours, with better times than the site's
+            if (h.words && !words.exists()) try { String l = lrc(Net.text(API + "/api/songs/" + h.id + "/lyrics")); if (l != null) Files.write(words.toPath(), l.getBytes(StandardCharsets.UTF_8)); } catch (Exception e) { log.log(Level.INFO, "words of a song", e); }
             Net.file(h.url(), wait, null, 80000000L, (got, all) -> { step.at(all <= 0 ? 50 : (int) (got * 100 / all), null); return !enough; });
             try (java.io.InputStream in = Files.newInputStream(wait.toPath())) { int a = in.read(), b = in.read(); if (a == '<' || a == '{' || a < 0 || b < 0) { in.close(); wait.delete(); throw new IOException("that is no song"); } }
             step.at(100, "聽一遍，找拍子和嘴型…");

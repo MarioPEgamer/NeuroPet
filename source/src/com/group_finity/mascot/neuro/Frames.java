@@ -47,7 +47,7 @@ public final class Frames {
         return mode;
     }
 
-    public static boolean on() { return NeuroCfg.on("Tween"); }
+    public static boolean on() { return NeuroCfg.on("Tween") && !Brain.eco(); }
 
     public static void set(boolean on) {
         NeuroCfg.setAndStore("Tween", Boolean.toString(on));

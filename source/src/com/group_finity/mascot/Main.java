@@ -345,6 +345,8 @@ public class Main {
         }
         catch (Exception e) {
             log.log(Level.SEVERE, "Failed to load configuration files", e);
+            String lost = NeuroExtras.filesLost(imageSet);                                      // Neuro v3: said once, and what to do about it
+            if (lost != null) { if (!lost.isEmpty()) Main.showError(lost); return false; }
             Main.showError(this.languageBundle.getString("FailedLoadConfigErrorMessage") + "\n" + e.getMessage() + "\n" + this.languageBundle.getString("SeeLogForDetails"));
             return false;
         }

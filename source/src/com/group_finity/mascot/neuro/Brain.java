@@ -92,6 +92,7 @@ public final class Brain {
             t.setPriority(Thread.MIN_PRIORITY);
             t.start();
             Ledges.start();
+            Ours.settle();
             Updater.start();
             Music.start();
             Ear.changed();
@@ -213,9 +214,9 @@ public final class Brain {
             if (b.equals("ChaseMouse")) return "mouse";
             if (b.equals("Dance")) return "dance";
             if (b.equals("Sing") || b.equals("Ride") && Songs.on()) return "sing";
-            if (b.equals("Ride") || b.equals("Carry") || b.equals("Want") || b.equals("Rps") || b.equals("Lonely") || b.equals("Photo")) return "stand";
+            if (b.equals("Ride") || b.equals("Carry") || b.equals("Want") || b.equals("Rps") || b.equals("Lonely") || b.equals("Photo") || b.equals("Eve") || b.equals("Drunk") || b.equals("Hide")) return "stand";
             if (b.equals("Listen")) return "sit";
-            if (b.equals("Snack")) return "cookie";
+            if (b.equals("Snack") || b.equals("Ram") || b.equals("Rum")) return "cookie";
             Point p = m.getAnchor();
             boolean floor = onFloor(m);
             if (!floor && m.getEnvironment().getCeiling().isOn(p)) return "ceiling";
@@ -259,7 +260,7 @@ public final class Brain {
         try {
             if (m == null || m.isDragging() || NeuroExtras.isBusy(m) || Petting.isOn(m) || Songs.sings(m) || Ledges.travels(m) || Errand.pending(m) || Errand.awaited(m)) return false;
             String b = behaviorName(m);
-            return !protectedBehavior(b) && !b.equals("ChaseMouse") && !b.equals("Dance") && !b.equals("ShellSlide") && !b.equals("Snack") && !b.equals("Sing") && !b.equals("Ride") && !b.equals("Carry") && !b.equals("Want") && !b.equals("Rps") && !b.equals("Lonely") && !b.equals("Photo") && !b.equals("Listen") && !b.equals("Doze") && !b.equals("Yawn");           // on its way to the mouse, dancing or singing: no other idea of its own in between
+            return !protectedBehavior(b) && !b.equals("ChaseMouse") && !b.equals("Dance") && !b.equals("ShellSlide") && !b.equals("Snack") && !b.equals("Sing") && !b.equals("Ride") && !b.equals("Carry") && !b.equals("Want") && !b.equals("Rps") && !b.equals("Lonely") && !b.equals("Photo") && !b.equals("Eve") && !b.equals("Rum") && !b.equals("Ram") && !b.equals("Hide") && !b.equals("Listen") && !b.equals("Doze") && !b.equals("Yawn");           // on its way to the mouse, dancing or singing: no other idea of its own in between
         } catch (Throwable t) { return false; }
     }
 
@@ -324,7 +325,10 @@ public final class Brain {
     // ------------------------------------------------------------ state queries
 
     public static boolean gameMode() { return NeuroCfg.on("GameMode"); }
-    public static boolean busy() { return gameMode() || Perf.isBusy(); }
+    /** 「效能模式」: everything that costs much is off, whatever its own switch says. They go on playing, singing and talking with what is recorded. */
+    public static boolean eco() { return NeuroCfg.on("PerfMode"); }
+    static boolean spare() { return gameMode() || eco(); }
+    public static boolean busy() { return spare() || Perf.isBusy(); }
     public static boolean quiet() { return System.currentTimeMillis() < quietUntil || Focus.on(); }
     public static long quietUntil() { return quietUntil; }
     public static void setQuiet(int minutes) { quietUntil = minutes <= 0 ? 0 : System.currentTimeMillis() + minutes * 60000L; }
@@ -341,6 +345,7 @@ public final class Brain {
         try { Desktop.noteForeground(); } catch (Throwable t) { }
         try { NeoTts.idleCheck(busy()); } catch (Throwable t) { }
         try { LiveVoice.check(busy()); } catch (Throwable t) { }
+        if (Hush.look()) return;                                                   // the screen is locked: they rest
         boolean lifeOn = NeuroCfg.on("Life");
         double boredomPerSec = 100.0 / Math.max(1, NeuroCfg.d("LonelyMinutes") * 60);
         Point cursor = null;
@@ -374,7 +379,7 @@ public final class Brain {
                 if (Focus.on()) l.boredom = Math.min(l.boredom, 30);
                 if (l.boredom >= 100 && !l.sulking() && !m.isDragging() && !NeuroExtras.isBusy(m) && takeFloor(m)) lonely(m, l, all);
                 if (now >= l.nextChat) {
-                    if (floorTaken()) l.nextChat = now + 1500 + rnd.nextInt(3000);         // somebody is talking: wait for its turn
+                    if (floorTaken() || NewYear.busy()) l.nextChat = now + 1500 + rnd.nextInt(3000);         // somebody is talking: wait for its turn
                     else {
                         l.nextChat = now + (long) (NeuroCfg.d("ChatIntervalSeconds") * 1000 * (0.6 + rnd.nextDouble() * 0.8));
                         spontaneous(m, l);
@@ -382,7 +387,7 @@ public final class Brain {
                 }
             } catch (Throwable t) { log.log(Level.FINE, "life", t); }
         }
-        if (lifeOn && now > squabbleBusyUntil && rnd.nextDouble() < NeuroCfg.d("SquabblePerHour") / 3600.0) {
+        if (lifeOn && now > squabbleBusyUntil && !NewYear.close() && rnd.nextDouble() < NeuroCfg.d("SquabblePerHour") / 3600.0) {
             try { squabble(false); } catch (Throwable t) { }
         }
         if (tickNo % 60 == 0) saveAffinity(all);
@@ -393,6 +398,10 @@ public final class Brain {
         try { HeadSeat.tick(now); } catch (Throwable t) { log.log(Level.FINE, "head", t); }
         try { Rps.tick(now); } catch (Throwable t) { log.log(Level.FINE, "rps", t); }
         try { Lonely.tick(now); } catch (Throwable t) { log.log(Level.FINE, "lonely", t); }
+        try { Weather.tick(now); } catch (Throwable t) { log.log(Level.FINE, "weather", t); }
+        try { Hide.tick(); } catch (Throwable t) { log.log(Level.FINE, "hide", t); }
+        try { Whim.tick(now); } catch (Throwable t) { log.log(Level.FINE, "whim", t); }
+        try { NewYear.tick(now); } catch (Throwable t) { log.log(Level.FINE, "new year", t); }
         try { Bank.tick(now); } catch (Throwable t) { log.log(Level.FINE, "bank", t); }
         try { Bed.tick(now); } catch (Throwable t) { log.log(Level.FINE, "bed", t); }
         try { Diary.tick(now); } catch (Throwable t) { log.log(Level.FINE, "diary", t); }
@@ -408,7 +417,7 @@ public final class Brain {
 
     /** A web page or a game fills the screen: now and then they go and sit on something in it (see Ledges), and say so. */
     private static void perch(long now, List<Mascot> all) {
-        boolean any = Ledges.active() && !Ledges.all().isEmpty();
+        boolean any = Ledges.any();
         int n = 0;
         for (Mascot m : all) {
             Life l = life(m);
@@ -450,13 +459,13 @@ public final class Brain {
         if (llmShown == null) { llmShown = on; return; }          // no notice at start-up
         if (on == llmShown) { llmPendingSince = 0; return; }
         // a switch the user flipped shows at once; a change caused by load must hold for 6 s (no flicker on short spikes)
-        boolean manual = on ? llmOffManual : (!NeuroCfg.on("Llm") || gameMode());
+        boolean manual = on ? llmOffManual : (!NeuroCfg.on("Llm") || spare());
         if (llmPendingSince == 0) llmPendingSince = now;
         if (!manual && now - llmPendingSince < 6000) return;
         llmShown = on;
         llmOffManual = !on && manual;
         llmPendingSince = 0;
-        if (!NeuroCfg.on("LlmNotice") || !Ollama.available()) return;
+        if (!NeuroCfg.on("LlmNotice") || eco() || !Ollama.available()) return;
         if (on) Toast.show("avatar_neuro_chick", "小模型回來了", "電腦不忙了，牠們又會自己想新台詞。", NeuroSettings.ACCENT);
         else Toast.show("avatar_evil_pout", "小模型先休息一下", llmOffReason() + "。牠們改講台詞庫，預錄語音照常播放。", new java.awt.Color(0xE0, 0x5A, 0x6A));
     }
@@ -464,6 +473,7 @@ public final class Brain {
     static String llmOffReason() {
         if (!NeuroCfg.on("Llm")) return "你在設定裡關掉了小模型";
         if (gameMode()) return "遊戲模式開著";
+        if (eco()) return "效能模式開著";
         String r = Perf.reason();
         if (r == null || r.isEmpty()) return "電腦有點忙";
         if (r.startsWith("CPU")) return "CPU 使用率 " + r.substring(3).trim();
@@ -968,9 +978,9 @@ public final class Brain {
             if (!greet(g, "birthday", line)) return;
             lastPresence = "birthday";
             actSoon(g, 5, "ChaseMouse");
-            final Mascot o = other(g);
+            final Mascot sis = first("Eviling".equals(base(g.getImageSet())) ? "Neuron" : "Eviling"), o = sis != null && sis != g && !sis.isDragging() ? sis : other(g);
             if (o != null) { actSoon(o, 8, "ChaseMouse"); afterSpeaking(g, 900, () -> inTurn(o, 12, () -> sayCategory(o, "when.birthday", false))); }
-            later(9000, () -> { for (Mascot m : mascots()) dance(m); });
+            later(9000, () -> { if (!Party.begin(g)) for (Mascot m : mascots()) dance(m); });
         }));
         return true;
     }
@@ -1068,7 +1078,7 @@ public final class Brain {
             if (m != null && name != null && Frames.high(m)) {                   // on top of something: she cannot crawl there, or pull anything out of the floor (the pictures end at the floor)
                 if (name.startsWith("Crawl") || name.equals("PullUpShimeji") || name.equals("Gymbag") || name.equals("Potion")) return 0;
             }
-            if (m != null && name != null && Ledges.active()) {                  // inside a full-screen window
+            if (m != null && name != null && (Ledges.active() || Ledges.under(m) != null)) {                  // inside a full-screen window
                 if (name.contains("ThrowIE")) return 0;                             // nothing there can be carried away
                 if (name.equals("JumpFromBottomOfIE") && m.getEnvironment().getActiveIE().getHeight() < 60) return 0;       // nothing to hang from
                 if (Ledges.under(m) != null) {                                      // she has just climbed up there: mostly sit, not run off to somebody at once
@@ -1095,7 +1105,7 @@ public final class Brain {
 
     static void spontaneous(final Mascot m, Life l) {
         long now = System.currentTimeMillis();
-        if (!NeuroCfg.on("Speech") || quiet() || now < l.cooldownUntil || m.isDragging()) return;
+        if (!NeuroCfg.on("Speech") || quiet() || now < l.cooldownUntil || m.isDragging() || Hide.in(m)) return;
         final String set = base(m.getImageSet());
         String cat = l.sulking() ? "sulk" : l.mood < 35 ? "sad" : (l.mood > 75 && rnd.nextDouble() < 0.4) ? "happy" : "idle";
         if (!cat.equals("sulk") && !LineLibrary.hasFresh(set, cat)) cat = "idle";      // there are only a few happy and sad ones
@@ -1106,6 +1116,7 @@ public final class Brain {
                 if (talk(w == null ? null : LineLibrary.topic(w[0], w[1]), false, false)) return;
             }
             if (!tutel && rnd.nextDouble() < 0.12 && Favourites.offer(m)) return;
+            if (!tutel && worker != null && rnd.nextDouble() < Quotes.chance && !Quotes.of(set).isEmpty()) { worker.submit(() -> { if (!answering()) Quotes.say(m); }); return; }
             String today = occasion(set, l);
             if (today != null) { chatCategory(m, today); return; }
             if (!tutel && worker != null && rnd.nextDouble() < 0.05 && Memory.likes()) {
@@ -1181,7 +1192,7 @@ public final class Brain {
     static void say(final Mascot m, final String text, String recorded, boolean force) {
         try {
             if (m == null || text == null || text.trim().isEmpty()) return;
-            if (!NeuroCfg.on("Speech") || left(m)) return;
+            if (!NeuroCfg.on("Speech") || left(m) || Hush.asleep()) return;
             final Life l = life(m);
             if (!force && (System.currentTimeMillis() < l.cooldownUntil || Bed.asleep(m))) return;
             ++l.gen;
@@ -1194,7 +1205,7 @@ public final class Brain {
             long speakMs = 0;
             File clip = null;
             byte[] made = null;
-            if (NeuroCfg.on("Voice") && !"Tuteling".equals(set)) {
+            if (NeuroCfg.on("Voice") && !Hush.muted() && !"Tuteling".equals(set)) {
                 if (NeuroCfg.on("ClipVoice") && (!busy() || NeuroCfg.on("ClipsWhenBusy"))) clip = VoiceClips.find(set, Lang.spoken(set, text));
                 if (clip == null && LiveVoice.wanted()) made = LiveVoice.of(set, text);
                 if (clip == null && made == null && NeuroCfg.on("ClipVoice") && (!busy() || NeuroCfg.on("ClipsWhenBusy"))) clip = VoiceClips.find(set, Lang.spoken(set, recorded));
@@ -1207,9 +1218,9 @@ public final class Brain {
                 if (l.bubble == null) l.bubble = new Bubble(() -> shutUp(m));
                 l.bubble.show(shown, under, m, m.getBounds(), speakMs);
             }
-            if (!NeuroCfg.on("Voice")) return;
+            if (!NeuroCfg.on("Voice") || Hush.muted()) return;
             if ("Tuteling".equals(set)) {
-                if (NeuroCfg.on("TutelSqueak")) AudioOut.playWavBytes(m, AudioOut.squeakWav(1 + rnd.nextInt(3)));
+                if (NeuroCfg.on("TutelSqueak")) AudioOut.turtle(m);
                 return;
             }
             if (made != null) AudioOut.playWavBytes(m, made);
@@ -1268,7 +1279,7 @@ public final class Brain {
         } catch (Throwable t) { }
     }
 
-    public static void shutUpAll() { Songs.stop(); for (Mascot m : mascots()) shutUp(m); }
+    public static void shutUpAll() { NewYear.stop(); Songs.stop(); for (Mascot m : mascots()) shutUp(m); }
 
     // ------------------------------------------------------------ singing (see Songs)
 
@@ -1308,7 +1319,7 @@ public final class Brain {
         if (first == null && !s.who.isEmpty() || !Songs.any(s)) { life(near).cooldownUntil = 0; sayCategory(near, "song.away", true); return; }
         if (first == null) first = near;
         Songs.cut();
-        if (line != null) { life(first).cooldownUntil = 0; if (!sayCategory(first, line, true)) sayCategory(first, "reply.sing", true); }
+        if (line != null) { life(first).cooldownUntil = 0; if (!sayCategory(first, line.equals("reply.sing") && s.inst() && !"Tuteling".equals(base(first.getImageSet())) ? "song.inst" : line, true)) sayCategory(first, "reply.sing", true); }
         Songs.sing(s, asked != null ? asked : first);
     }
     /** Windows can not play the file. */
@@ -1701,12 +1712,16 @@ public final class Brain {
         if (t.equals("rps")) { Rps.command(in, speaker); return; }
         if (t.equals("lonely")) { Lonely.command(in, speaker); return; }
         if (t.equals("photo")) { Photo.take(speaker); return; }
+        if (t.equals("newyear")) { NewYear.command(in.text, speaker); return; }
         if (t.equals("snap")) { Snap.open(speaker); return; }
         if (t.equals("diary")) { Diary.command(in, speaker); return; }
         if (t.equals("replay")) { Replay.command(speaker); return; }
         if (t.equals("bank")) { Bank.command(in, speaker); return; }
         if (t.equals("wear")) { Wear.command(in, speaker); return; }
         if (t.equals("bed")) { Bed.command(speaker); return; }
+        if (t.equals("hide")) { Hide.start(speaker, in.who == null || "all".equals(in.who)); return; }
+        if (t.equals("party")) { Party.begin(speaker); return; }
+        if (t.equals("prop")) { Props.command(in, speaker, in.who == null ? java.util.Collections.singletonList(speaker) : ts); return; }
         if (t.equals("cookie")) { Cookie.command(in, speaker, in.who == null ? java.util.Collections.singletonList(speaker) : ts); return; }
         if (t.equals("memo")) { Memory.command(in, speaker); return; }
         if (t.equals("sing")) { singCommand(in, speaker); return; }

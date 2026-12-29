@@ -116,7 +116,7 @@ final class Lonely {
 
     /** Once in a second. */
     static void tick(long now) {
-        if (now - last < GAP_MS || !on() || Brain.rnd.nextDouble() >= chance || !Roles.possible() || Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen()) return;
+        if (now - last < GAP_MS || NewYear.close() || !on() || Brain.rnd.nextDouble() >= chance || !Roles.possible() || Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen()) return;
         Mascot n = Brain.first("Neuron"), e = Brain.first("Eviling"), m = n == null || e != null && Brain.rnd.nextDouble() < 0.35 ? e : n;
         if (m != null && free(m)) dance(m);
     }

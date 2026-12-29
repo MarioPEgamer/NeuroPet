@@ -285,7 +285,7 @@ final class Rps {
 
     /** Once in a second. */
     static void tick(long now) {
-        if (now - last < GAP_MS || !on() || Brain.rnd.nextDouble() >= chance || !Roles.possible() || Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen()) return;
+        if (now - last < GAP_MS || NewYear.close() || !on() || Brain.rnd.nextDouble() >= chance || !Roles.possible() || Brain.quiet() || Brain.gameMode() || Brain.floorTaken() || Desktop.foregroundFullscreen()) return;
         Mascot n = Brain.first("Neuron"), e = Brain.first("Eviling");
         if (n == null || e == null || !free(n) || !free(e) || Math.abs(n.getAnchor().y - e.getAnchor().y) > 8 || Math.abs(n.getAnchor().x - e.getAnchor().x) > 900 * Songs.scaling()) return;
         pair(null);

@@ -115,6 +115,7 @@ implements Serializable {
     }
 
     private void mousePressed(MouseEvent event) {
+        if (javax.swing.SwingUtilities.isLeftMouseButton(event) && com.group_finity.mascot.neuro.Hide.click(this)) return;      // found
         if (javax.swing.SwingUtilities.isLeftMouseButton(event)) com.group_finity.mascot.neuro.Brain.beforeMousePressed(this);
         if (!this.isPaused() && this.getBehavior() != null) {
             try {
@@ -133,7 +134,7 @@ implements Serializable {
 
     private void mouseReleased(MouseEvent event) {
         boolean neuroClick = javax.swing.SwingUtilities.isLeftMouseButton(event) && !event.isPopupTrigger() && com.group_finity.mascot.neuro.Brain.onMouseReleased(this);
-        if (event.isPopupTrigger() && !com.group_finity.mascot.neuro.Cookie.inHand()) {
+        if (event.isPopupTrigger() && !com.group_finity.mascot.neuro.Cookie.inHand() && !com.group_finity.mascot.neuro.Props.inHand()) {
             SwingUtilities.invokeLater(() -> this.showPopup(event.getX(), event.getY()));
         } else if (!this.isPaused() && this.getBehavior() != null) {
             try {
@@ -448,7 +449,7 @@ implements Serializable {
     }
 
     private boolean isAnimating() {
-        return this.animating && !this.paused;
+        return this.animating && !this.paused && !com.group_finity.mascot.neuro.Hush.asleep();
     }
 
     /** False while its menu is open or it is paused (Neuro v3). */

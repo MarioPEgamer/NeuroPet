@@ -31,7 +31,7 @@ final class Encore {
         final Mascot m = cast.get(0);
         if (!through) { next = false; return false; }
         if (next) { next = false; Brain.later(1200, () -> more(m)); return true; }
-        if (!NeuroCfg.on("SongEncore") || Playlist.more() || Desktop.foregroundFullscreen()) return false;
+        if (!NeuroCfg.on("SongEncore") || Whim.mine(song) || Playlist.more() || Desktop.foregroundFullscreen()) return false;
         tell("card");
         final Toast t = Toast.card(NeuroUi.face(m), "唱完了", Lang.t("還想再聽一首嗎？"), null, NeuroSettings.ACCENT, new String[]{"安可！", "不用了"}, k -> { close(); if (k == 0) more(m); });
         card = t;

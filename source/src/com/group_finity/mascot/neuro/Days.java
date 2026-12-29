@@ -27,6 +27,7 @@ final class Days {
         int day = (c.get(Calendar.MONTH) + 1) * 100 + c.get(Calendar.DAY_OF_MONTH);
         if (day == 1224 || day == 1225) l.add("xmas");
         if (day == 1231 && c.get(Calendar.HOUR_OF_DAY) >= 18 || day == 101) l.add("newyear");
+        if (day == 1231 && c.get(Calendar.HOUR_OF_DAY) >= 18) l.add("eve");
         if (day == 1031) l.add("halloween");
         if (day == 214) l.add("valentine");
         for (int[] d : LUNAR) {

@@ -45,20 +45,26 @@ public final class Ledges {
         int missed = 0;
         volatile boolean gone = false;
         private boolean placed = false;
+        private int left;                                      // of the window, when this was moved last
         /** The same thing had been found twice: whoever began to sit on the other one keeps that for a floor, so it goes wherever this one goes. */
         final List<Area> also = new ArrayList<Area>(2);
         Ledge(Edges.Box b) { box = b; }
-        Rectangle place() { Edges.Box b = box; return new Rectangle(b.x1, b.y, b.x2 - b.x1, b.closed ? b.bottom - b.y : -1); }      // not closed: no sides to climb, no lower edge
+        Rectangle place() { Edges.Box b = box; Rectangle s = screen; return new Rectangle(s.x + b.x1, s.y + b.y, b.x2 - b.x1, b.closed ? b.bottom - b.y : -1); }      // not closed: no sides to climb, no lower edge
     }
 
     /** Test hooks: {title, window class, "full" (covers the taskbar too) or "max"} of the window in front; {} = none. The picture of the screen. */
     static volatile String[] mockFront = null;
     static volatile java.util.function.Supplier<int[]> mockPicture = null;
+    /** With "part" as the third of mockFront: where that smaller window is. */
+    static volatile Rectangle mockWindow = null;
     /** How often the screen was looked at. */
     static final java.util.concurrent.atomic.AtomicInteger looks = new java.util.concurrent.atomic.AtomicInteger();
 
     private static volatile List<Ledge> list = Collections.emptyList();
     private static volatile boolean inside = false, full = false;
+    /** A smaller window is in front: the things in it count, and also the floor and its upper edge as always. {@code screen} is where the window is. */
+    private static volatile boolean part = false;
+    private static volatile long slid = 0;                    // when it was moved last
     private static volatile String kind = "app";
     private static volatile Rectangle screen = new Rectangle(0, 0, 1, 1);
     private static Thread eyes;
@@ -88,6 +94,8 @@ public final class Ledges {
 
     /** A window that fills the screen is in front: only the things in it count. */
     public static boolean active() { return inside; }
+    /** Are there things to sit on, in a big window or in a smaller one? */
+    static boolean any() { return (inside || part) && !list.isEmpty(); }
     static String kind() { return kind; }
     static List<Ledge> all() { return list; }
 
@@ -99,6 +107,8 @@ public final class Ledges {
         if (!applied) return;
         applied = false;
         ground(work, screens);
+        Screens.gather(ground);
+        if (part) follow();
         List<Ledge> all = list;
         if (all.isEmpty() && over.isEmpty() && joined.isEmpty()) return;
         List<Mascot> pets = Brain.mascots();
@@ -117,6 +127,8 @@ public final class Ledges {
             if (l.gone) { over.add(l); continue; }
             if (!l.also.isEmpty() && !java.util.Arrays.asList(on).contains(l)) { for (Area a : l.also) a.setVisible(false); l.also.clear(); }        // nobody there any more
             Rectangle to = l.place();
+            int along = l.placed ? screen.x - l.left : 0;                              // with the window: whoever is on it goes the whole way, not only as far as needed
+            l.left = screen.x;
             if (!l.placed) { l.area.set(to); l.area.set(to); l.area.setVisible(true); l.placed = true; continue; }
             int dx = to.x - l.area.getLeft(), dy = Math.max(-140, Math.min(140, to.y - l.area.getTop()));
             if (dx == 0 && dy == 0 && to.width == l.area.getWidth() && to.height == l.area.getHeight()) { l.area.set(to); continue; }
@@ -125,12 +137,34 @@ public final class Ledges {
                 Mascot m = pets.get(i);
                 Point p = m.getAnchor();
                 boolean side = l.area.getLeftBorder().isOn(p) || l.area.getRightBorder().isOn(p);
-                m.setAnchor(new Point(side ? p.x + (l.area.getLeftBorder().isOn(p) ? dx : at.x + at.width - l.area.getRight()) : Math.max(at.x + 1, Math.min(at.x + at.width - 1, p.x)), p.y + dy));
+                m.setAnchor(new Point(side ? p.x + (l.area.getLeftBorder().isOn(p) ? dx : at.x + at.width - l.area.getRight()) : Math.max(at.x + 1, Math.min(at.x + at.width - 1, p.x + along)), p.y + dy));
             }
             l.area.set(at); l.area.set(at);
             for (Area a : l.also) { a.set(at); a.set(at); }
         }
         makeWay();
+    }
+
+    /** For the engine on Linux. */
+    public static void gather(Area floor) { if (!applied) return; applied = false; Screens.gather(floor); }
+
+    /** The smaller window is being moved: what is in it moves with it, in the same step as its upper edge. */
+    private static void follow() {
+        Rectangle now = mockFront != null ? mockWindow : Win.place(), s = screen;
+        if (now == null || now.equals(s)) return;
+        slid = System.currentTimeMillis();
+        hurry = slid + 1200;
+        screen = now;
+    }
+
+    /** What this mascot takes for "the window" while a smaller one is in front: the thing it is on or on its way to. Null: the window itself, as always. */
+    public static Area thing(Mascot m) {
+        if (!part) return null;
+        List<Ledge> all = list;
+        if (all.isEmpty()) return null;
+        for (Ledge l : all) if (l.placed && !l.gone && touches(m, l.area)) return l.area;
+        Ledge t = aim.get(m);
+        return t != null && !t.gone && t.placed && all.contains(t) && travels(m) ? t.area : null;
     }
 
     private static boolean touches(Mascot m, Area a) {
@@ -144,7 +178,7 @@ public final class Ledges {
 
     /** In a game nobody stays where the player wants to click: when the pointer comes near they go somewhere else. */
     private static void makeWay() {
-        if (!inside || !"game".equals(kind) || list.isEmpty()) return;
+        if (!any() || !"game".equals(kind)) return;
         for (Mascot m : Brain.mascots()) {
             Point p = m.getAnchor();
             if (under(m) == null || m.isDragging()) { near.remove(m); continue; }
@@ -236,10 +270,10 @@ public final class Ledges {
 
     /** Once in every step: the floor goes down to the edge of the screen while a window covers the taskbar, and up again afterwards. */
     private static void ground(Area real, java.util.Collection<Area> screens) {
-        Rectangle r = real.toRectangle();
-        Area whole = null;
-        if (full) for (Area a : screens) if (a.toRectangle().equals(screen) && a.toRectangle().contains(r)) whole = a;
-        int to = whole != null ? whole.getBottom() : r.y + r.height, now = groundSet ? ground.getBottom() : to;
+        Rectangle r = Screens.work(real.toRectangle()), whole = null;
+        if (full && Screens.whole() != null) whole = Screens.whole().equals(screen) ? screen : null;
+        else if (full) for (Area a : screens) if (a.toRectangle().equals(screen) && a.toRectangle().contains(r)) whole = a.toRectangle();
+        int to = whole != null ? whole.y + whole.height : r.y + r.height, now = groundSet ? ground.getBottom() : to;
         boolean moves = whole != null || wasFull;
         int y = moves ? now + Math.max(-70, Math.min(18, to - now)) : to;
         ground.setVisible(true);
@@ -267,7 +301,7 @@ public final class Ledges {
     static boolean visit(Mascot m) {
         try {
             boolean climbs = !Brain.onFloor(m) && m.getAnchor() != null && m.getEnvironment().getWall().isOn(m.getAnchor());        // from the wall she can leap over at once
-            if (!inside || !Brain.interruptible(m) || !climbs && !Brain.onFloor(m)) return false;
+            if (!inside && !part || !Brain.interruptible(m) || !climbs && !Brain.onFloor(m)) return false;
             Ledge here = under(m);
             Point p = m.getAnchor();
             com.group_finity.mascot.environment.Location mouse = m.getEnvironment().getCursor();
@@ -277,7 +311,7 @@ public final class Ledges {
             double top = 0;
             List<Mascot> others = Brain.mascots();
             for (Ledge l : list) {
-                if (l == here || l.gone || !l.placed || System.currentTimeMillis() - l.since < 400) continue;
+                if (l == here || l.gone || !l.placed || part && !fits(l.place()) || System.currentTimeMillis() - l.since < 400) continue;
                 Area a = l.area;
                 int room = Math.max(1, a.getWidth() - 84);
                 for (int k = 0; k < 3; k++) {
@@ -338,6 +372,7 @@ public final class Ledges {
                 Thread.sleep(System.currentTimeMillis() < hurry ? 70 : 230);
                 long now = System.currentTimeMillis();
                 if (!front()) { next = 0; continue; }
+                if (part && now - slid < 450) { next = 0; continue; }                 // still being moved: the picture would be old already
                 boolean busy = Brain.busy();
                 List<Ledge> used = used();
                 boolean all = now >= next;
@@ -369,24 +404,33 @@ public final class Ledges {
         String[] f = null;
         Rectangle s = null;
         if (NeuroCfg.on("SitOnUi") && !Desktop.locked()) {
-            if (mockFront != null) { f = mockFront.length < 3 ? null : mockFront; s = new Rectangle(0, 0, 1536, 864); }
+            if (mockFront != null) { f = mockFront.length < 3 ? null : mockFront; s = f != null && f[2].equals("part") ? mockWindow : new Rectangle(0, 0, 1536, 864); }
             else {
                 Object[] o = Win.front();
                 if (o == OURS) { if (inside && Win.still()) return true; }
                 else if (o != null) { f = (String[]) o[0]; s = (Rectangle) o[1]; }
             }
         }
-        if (f == null || s == null) { inside = false; full = false; clear(); return false; }
-        screen = s;
-        full = "full".equals(f[2]);
-        String k = kind(f[0], f[1], full);
-        if (k == null) { inside = false; clear(); return false; }
-        kind = k;
-        inside = true;
+        if (f == null || s == null) { none(); return false; }
+        boolean small = "part".equals(f[2]), big = "full".equals(f[2]);
+        String k = small && !NeuroCfg.on("SitInWindows") ? null : kind(f[0], f[1], big);
+        if (k == null) { none(); return false; }
+        if (small ? !part : !inside) none();                                       // from one kind to the other: the old places are over first
+        kind = k; full = big;
+        if (!small || !part || mockFront == null) { if (small && part && !s.equals(screen)) { slid = System.currentTimeMillis(); hurry = slid + 1200; } screen = s; }
+        inside = !small; part = small;
         if (Desktop.blacklisted(f[0])) { clear(); return false; }
-        String key = f[1] + "|" + f[2] + "|" + s;
+        String key = small ? f[3] : f[1] + "|" + f[2] + "|" + s;                     // a smaller one may be moved
         if (!key.equals(frontKey)) { clear(); frontKey = key; }
         return true;
+    }
+    private static void none() { inside = false; full = false; clear(); part = false; }
+    /** Only on the picture, not behind the taskbar and not above the screen; and on the screen they stay on. */
+    private static boolean fits(Rectangle at) {
+        Rectangle g = ground.toRectangle(), s = Screens.whole();
+        if (s != null || g.contains(at.x + at.width / 2, g.y + 1)) return at.y >= g.y + 125 && at.y <= g.y + g.height - 45 && at.x >= g.x && at.x + at.width <= g.x + g.width;
+        for (Screens.One o : Screens.all()) if (o.work.contains(at.x + at.width / 2, o.work.y + 1)) return at.y >= o.work.y + 125 && at.y <= o.work.y + o.work.height - 45 && at.x >= o.work.x && at.x + at.width <= o.work.x + o.work.width;
+        return false;
     }
     private static final Object[] OURS = new Object[0];
 
@@ -447,23 +491,27 @@ public final class Ledges {
 
     /** Looks at the whole picture; returns after how long to do that again. */
     private static int search(List<Ledge> used, long now) {
-        int w = screen.width, h = screen.height;
+        Rectangle before = screen;
+        int w = before.width, h = before.height;
         int[] p = picture(0, 0, w, h);
         if (p == null) return 3000;
+        if (part && !screen.equals(before)) return 200;
         List<Rectangle> wide = covered(true), tight = covered(false);
-        int low = h - (full ? 0 : 40) - 34;
-        List<Edges.Box> found = new Edges(p, w, h).find(full ? 100 : 135, low, wide);       // below the tabs and bookmarks
+        int low = h - (full || part ? 0 : 40) - 34, top = full ? 100 : part && !"web".equals(kind) ? 80 : 135;
+        List<Edges.Box> found = new Edges(p, w, h).find(top, low, wide);       // below the tabs and bookmarks
         for (Edges.Box b : found) { b.x1 = Math.max(b.x1, 10); b.x2 = Math.min(b.x2, w - 10); }
         if ("game".equals(kind)) for (java.util.Iterator<Edges.Box> i = found.iterator(); i.hasNext(); ) {       // not where one aims
             Edges.Box b = i.next();
             if (b.x1 > w * 0.3 && b.x2 < w * 0.7 && b.y > h * 0.42 && b.y < h * 0.68) i.remove();
         }
+        if (part) for (java.util.Iterator<Edges.Box> i = found.iterator(); i.hasNext(); ) { Edges.Box b = i.next(); if (!fits(new Rectangle(screen.x + b.x1, screen.y + b.y, b.x2 - b.x1, 1))) i.remove(); }
         List<Ledge> stay = new ArrayList<Ledge>(), order = new ArrayList<Ledge>(used);
         for (Ledge l : list) if (!order.contains(l)) order.add(l);
         boolean moved = false;
         int page = 0;                                                               // how far the page has moved, if somebody could tell
         for (Ledge l : order) {
             Edges.Box b = l.box, same = null, shifted = null;
+            if (part && (b.x2 > w - 4 || b.y > low || !fits(l.place()))) { lost(l); moved = true; continue; }      // the window has become smaller, or this part of it is off the screen
             for (Edges.Box f : found) {
                 if (f.alike(b)) { same = f; break; }
                 if (Math.abs(f.x1 - b.x1) <= 4 && Math.abs(f.x2 - b.x2) <= 4 && Math.abs(f.y - b.y) <= 200 && (shifted == null || Math.abs(f.y - b.y) < Math.abs(shifted.y - b.y))) shifted = f;
@@ -480,7 +528,7 @@ public final class Ledges {
             }
             int by = sat && l.look != null ? Edges.moved(p, w, h, b, l.look, tight, 700) : page != 0 && Edges.still(p, w, h, b.at(page), l.look, tight) >= 0.8 ? page : Integer.MIN_VALUE;
             if (by != Integer.MIN_VALUE) {
-                if (b.y + by < (full ? 100 : 135) || b.y + by > low) { lost(l); moved = true; continue; }      // off the page
+                if (b.y + by < top || b.y + by > low) { lost(l); moved = true; continue; }      // off the page
                 if (sat) page = by;
                 l.box = b.at(by); l.missed = 0; stay.add(l); moved = true;
                 if (!sat) l.look = Edges.look(p, w, h, l.box, tight);
@@ -574,35 +622,88 @@ public final class Ledges {
         }
 
         private static com.sun.jna.platform.win32.WinDef.HWND last = null;
-        /** Is the big window still open behind our own one (talk box, menu)? */
-        static boolean still() {
+        private static String[] was = null;                // the smaller window: title, class, "part", its number
+        private static final com.sun.jna.platform.win32.User32 U = com.sun.jna.platform.win32.User32.INSTANCE;
+        interface More extends StdCallLibrary {
+            More I = (More) Native.loadLibrary("user32", More.class);
+            boolean IsIconic(Pointer w);
+            Pointer GetWindow(Pointer w, int which);
+            int GetWindowLongW(Pointer w, int what);
+        }
+        interface Dwm extends StdCallLibrary {
+            Dwm I = (Dwm) Native.loadLibrary("dwmapi", Dwm.class);
+            int DwmGetWindowAttribute(Pointer w, int what, com.sun.jna.ptr.IntByReference to, int size);
+        }
+        private static Rectangle rect(com.sun.jna.platform.win32.WinDef.HWND w) {
             com.sun.jna.platform.win32.WinDef.RECT r = new com.sun.jna.platform.win32.WinDef.RECT();
-            return last != null && com.sun.jna.platform.win32.User32.INSTANCE.IsWindowVisible(last) && com.sun.jna.platform.win32.User32.INSTANCE.GetWindowRect(last, r) && r.left > -30000;
+            return w != null && U.GetWindowRect(w, r) && r.left > -30000 ? new Rectangle(r.left, r.top, r.right - r.left, r.bottom - r.top) : null;
+        }
+        /** Is the big window still open behind our own one (talk box, menu)? */
+        static boolean still() { return last != null && U.IsWindowVisible(last) && rect(last) != null; }
+        /** Where the smaller window is now; null: nowhere. */
+        static Rectangle place() { return was == null || !still() ? null : rect(last); }
+
+        /** Does another window lie over it? Goes through everything above it; ours and those one can click through do not count. */
+        private static boolean hidden(com.sun.jna.platform.win32.WinDef.HWND w, Rectangle at) {
+            Pointer p = w.getPointer();
+            for (int i = 0; i < 400; i++) {
+                p = More.I.GetWindow(p, 3);
+                if (p == null) return false;
+                com.sun.jna.platform.win32.WinDef.HWND o = new com.sun.jna.platform.win32.WinDef.HWND(p);
+                if (!U.IsWindowVisible(o) || More.I.IsIconic(p) || (More.I.GetWindowLongW(p, -20) & 0x20) != 0) continue;
+                Rectangle r = rect(o);
+                if (r == null) continue;
+                r = r.intersection(at);
+                if (r.isEmpty() || (double) r.width * r.height < 0.03 * at.width * at.height) continue;
+                char[] c = new char[64];
+                int n = U.GetClassName(o, c, c.length);
+                if (new String(c, 0, Math.max(0, n)).startsWith("SunAwt")) continue;
+                com.sun.jna.ptr.IntByReference cloaked = new com.sun.jna.ptr.IntByReference();
+                try { if (Dwm.I.DwmGetWindowAttribute(p, 14, cloaked, 4) == 0 && cloaked.getValue() != 0) continue; } catch (Throwable t) { }
+                return true;
+            }
+            return false;
+        }
+        /** The user does something else, but the smaller window is still there to be seen: they may stay in it. */
+        private static Object[] stay() {
+            if (was == null || !still() || More.I.IsIconic(last.getPointer())) { was = null; return null; }
+            Rectangle at = rect(last);
+            if (at == null || hidden(last, at)) { was = null; return null; }
+            char[] ttl = new char[512]; int t = U.GetWindowText(last, ttl, ttl.length);                               // it may show something else by now
+            was = new String[]{t > 0 ? new String(ttl, 0, t) : "", was[1], was[2], was[3]};
+            return new Object[]{was, at};
         }
 
-        /** {{title, class, "full"/"max"}, its screen} when the window in front fills the screen; OURS for our own windows; else null. */
+        /** {{title, class, "full"/"max"/"part"}, its screen or place} of the window in front; OURS for our own windows; null: nothing for them. */
         static Object[] front() {
-            com.sun.jna.platform.win32.User32 u = com.sun.jna.platform.win32.User32.INSTANCE;
-            com.sun.jna.platform.win32.WinDef.HWND hw = u.GetForegroundWindow();
+            com.sun.jna.platform.win32.WinDef.HWND hw = U.GetForegroundWindow();
             if (hw == null) return null;
             char[] cls = new char[128], ttl = new char[512];
-            int n = u.GetClassName(hw, cls, cls.length), t = u.GetWindowText(hw, ttl, ttl.length);
+            int n = U.GetClassName(hw, cls, cls.length), t = U.GetWindowText(hw, ttl, ttl.length);
             String c = n > 0 ? new String(cls, 0, n) : "", title = t > 0 ? new String(ttl, 0, t) : "";
-            if (c.startsWith("SunAwt")) return OURS;
-            if (c.equals("Shell_TrayWnd") || c.equals("Windows.UI.Core.CoreWindow")) return OURS;        // taskbar, start menu: the big window is still behind it
-            if (c.equals("Progman") || c.equals("WorkerW") || c.equals("MultitaskingViewFrame")) return null;
-            com.sun.jna.platform.win32.WinDef.RECT r = new com.sun.jna.platform.win32.WinDef.RECT();
-            if (!u.GetWindowRect(hw, r)) return null;
-            last = null;
-            Rectangle win = new Rectangle(r.left, r.top, r.right - r.left, r.bottom - r.top);
+            if (c.startsWith("SunAwt") || c.equals("Shell_TrayWnd") || c.equals("Windows.UI.Core.CoreWindow")) {       // taskbar, start menu: the big window is still behind it
+                if (was == null) return OURS;
+                return stay();
+            }
+            if (c.equals("MultitaskingViewFrame")) { was = null; return null; }
+            if (c.equals("Progman") || c.equals("WorkerW")) return stay();
+            Rectangle win = rect(hw);
+            if (win == null) return null;
             for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) {
                 Rectangle s = d.getDefaultConfiguration().getBounds();
                 Rectangle both = win.intersection(s);
                 if (both.isEmpty() || both.width < s.width * 0.94 || both.height < s.height * 0.88 || win.y > s.y + 60) continue;
-                last = hw;
+                last = hw; was = null;
                 return new Object[]{new String[]{title, c, win.contains(s) ? "full" : "max"}, s};
             }
-            return null;
+            boolean good = win.width >= 420 && win.height >= 300 && NeuroCfg.on("SitInWindows") && kind(title, c, false) != null;
+            if (!good || last != null && was != null && !last.equals(hw) && !used().isEmpty()) {                       // somebody sits in the other one and it can still be seen: not for a window next to it
+                Object[] o = stay();
+                if (o != null || !good) { if (o == null) last = null; return o; }
+            }
+            last = hw;
+            was = new String[]{title, c, "part", "w" + Pointer.nativeValue(hw.getPointer())};
+            return new Object[]{was, win};
         }
     }
 }

@@ -517,7 +517,7 @@ final class Reminders {
         Item next = null;
         synchronized (items) { for (Item i : items) if (i.voice == null && !i.what.isEmpty() && i.due - now < 600000 && real - i.tried > 45000) { next = i; break; } }
         if (next == null || "Tuteling".equals(next.who)) return;
-        if (!LiveVoice.ready()) { if (next.due - now < 180000 && !Brain.gameMode()) LiveVoice.warmUp(); return; }
+        if (!LiveVoice.ready()) { if (next.due - now < 180000 && !Brain.spare()) LiveVoice.warmUp(); return; }
         final Item i = next;
         i.tried = real;
         teller.submit(() -> {

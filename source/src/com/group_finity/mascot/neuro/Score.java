@@ -547,7 +547,8 @@ final class Score {
             Heard h = listen(sound);
             double[] b = beats(h.hits, h.seconds, bpm);
             if (b == null) return false;
-            Karaoke.words(song, h.seconds);
+            Ours.One ours = bpm > 0 ? null : Ours.of(song, h.seconds);
+            if (ours == null || !Ours.words(song, ours)) Karaoke.words(song, h.seconds);
             Lyrics words = Lyrics.of(song);
             Songs.Song s = Songs.named(song);
             int girls = (s.who.contains("Neuron") ? 1 : 0) | (s.who.contains("Eviling") ? 2 : 0), can = (girls == 0 ? 1 : girls) | (him ? 4 : 0);
@@ -566,6 +567,8 @@ final class Score {
             o.append("\nbig=").append(big(h.loud, b)).append("\nmouth=").append(m).append('\n');
             if (apart != null) o.append(apart);
             if (him) o.append("him=").append(his).append('\n');
+            double by = ours == null ? Double.NaN : Ours.later(ours, m, b);
+            if (!Double.isNaN(by)) { o.setLength(0); o.append(Ours.sing(ours, by, h.seconds)); }
             File f = new File(n + ".sing"), part = new File(n + ".sing.part");
             Files.write(part.toPath(), o.toString().getBytes(StandardCharsets.UTF_8));
             Files.move(part.toPath(), f.toPath(), StandardCopyOption.REPLACE_EXISTING);

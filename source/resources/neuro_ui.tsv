@@ -77,7 +77,7 @@ Neuro 桌寵	Neuro pet	Neuro ペット	Neuro 펫	Neuro 桌宠
 voice 資料夾裡的 {0} 段	{0} in the folder "voice"	voice フォルダーの {0} 個	voice 폴더에 {0}개	voice 文件夹里的 {0} 段
 忙碌或遊戲模式時照樣播預錄語音	Recordings also when busy or in game mode	忙しいときやゲームモードでも録音済みの声を流す	바쁠 때나 게임 모드에서도 녹음된 목소리 재생	忙碌或游戏模式时照样播预录语音
 Tutel 的啾啾聲	Tutel's squeaks	Tutel の鳴き声	Tutel의 뀨 소리	Tutel 的啾啾声
-程式合成的聲音	Made by the program	プログラムで合成した音	프로그램이 합성한 소리	程序合成的声音
+想換成自己的聲音，就把 wav 或 mp3 放進 voice 資料夾裡的 Tuteling 資料夾	To use your own sounds, put wav or mp3 files into the folder Tuteling inside the folder voice	自分の音に変えたいときは、voice フォルダの中の Tuteling フォルダに wav か mp3 を入れてください	원하는 소리로 바꾸려면 voice 폴더 안의 Tuteling 폴더에 wav나 mp3를 넣으세요	想换成自己的声音，就把 wav 或 mp3 放进 voice 文件夹里的 Tuteling 文件夹
 臨時想的話	What they make up	その場で考えた言葉	즉석에서 지어낸 말	临时想的话
 怎麼念	Read aloud by	読み上げ方	읽는 방법	怎么念
 用處理器念時會多用約 1.4 GB 記憶體；電腦忙、記憶體不夠或一陣子沒用到就自動關掉	The processor voice needs about 1.4 GB of memory. It stops by itself when the PC is busy, memory is short or nobody used it for a while	CPUで読むときはメモリを約1.4 GB使います。PCが忙しいとき、メモリが足りないとき、しばらく使わないときは自動で終了します	CPU로 읽을 때는 메모리를 약 1.4 GB 더 써요. PC가 바쁘거나 메모리가 모자라거나 한동안 안 쓰면 저절로 꺼져요	用处理器念时会多用约 1.4 GB 内存；电脑忙、内存不够或一阵子没用到就自动关掉
@@ -543,7 +543,7 @@ Vedal（烏龜）的顏色	Vedal's (the turtle's) colour	Vedal（カメ）の色
 烏龜縮殼時可以推	Push the turtle in its shell	甲羅にこもったカメを押せる	껍데기에 숨은 거북이 밀기	乌龟缩壳时可以推
 往旁邊快速撥一下，牠會像冰壺一樣滑出去；慢慢拖就是拿起來	Flick it sideways and it slides away like a curling stone; drag slowly to pick it up	横にさっと弾くとカーリングのように滑ります。ゆっくり引くと持ち上がります	옆으로 빠르게 튕기면 컬링 스톤처럼 미끄러지고, 천천히 끌면 들어 올려요	往旁边快速拨一下，它会像冰壶一样滑出去；慢慢拖就是拿起来
 餅乾	Cookies	クッキー	쿠키	饼干
-右鍵 → 餅乾 → 給餅乾，或打「給你餅乾」。可以拿起來餵，也可以從牠們手上偷回來	Right-click → Cookies → Give a cookie, or type "have a cookie". You can pick it up and feed them, or steal it back from their hands	右クリック → クッキー → クッキーをあげる、または「クッキーどうぞ」と入力。つまんで食べさせたり、手から取り返したりできます	우클릭 → 쿠키 → 쿠키 주기, 또는 "쿠키 줄게"라고 입력. 집어서 먹이거나 손에서 다시 뺏을 수 있어요	右键 → 饼干 → 给饼干，或打「给你饼干」。可以拿起来喂，也可以从它们手上偷回来
+右鍵 → 點心 → 給餅乾，或打「給你餅乾」。可以拿起來餵，也可以從牠們手上偷回來	Right-click → Snacks → Give a cookie, or type "have a cookie". You can pick it up and feed them, or steal it back from their hands	右クリック → おやつ → クッキーをあげる、または「クッキーどうぞ」と入力。つまんで食べさせたり、手から取り返したりできます	우클릭 → 간식 → 쿠키 주기, 또는 "쿠키 줄게"라고 입력. 집어서 먹이거나 손에서 다시 뺏을 수 있어요	右键 → 点心 → 给饼干，或打「给你饼干」。可以拿起来喂，也可以从它们手上偷回来
 給餅乾	Give a cookie	クッキーをあげる	쿠키 주기	给饼干
 掉下來一塊餅乾：可以用滑鼠拿起來餵，也可以從牠們手上偷回來。拿著的時候按右鍵，會在那裡再變出一塊	A cookie falls down: pick it up with the mouse to feed them, or steal it back from their hands. While you hold it, right-click makes one more fall from there	クッキーが落ちてきます。マウスでつまんで食べさせたり、手から取り返したりできます。持ったまま右クリックすると、そこからもう一枚落ちます	쿠키가 하나 떨어져요. 마우스로 집어서 먹이거나 손에서 다시 뺏을 수 있어요. 들고 있을 때 우클릭하면 그 자리에서 하나 더 떨어져요	掉下来一块饼干：可以用鼠标拿起来喂，也可以从它们手上偷回来。拿着的时候按右键，会在那里再变出一块
 平常會留著，下次不用再抓。打開後，唱完或停掉就連歌詞一起刪除，不能復原；你自己放的歌和歌單裡的不會動	Normally they stay, so they need not be fetched again. When on, a song and its lyrics are deleted for good once it is over or stopped; songs you added yourself and those in a playlist are never touched	ふだんは残るので、次は取り直さずに済みます。オンにすると、歌い終わるか止めたときに歌詞ごと完全に削除されます。自分で入れた曲とプレイリストの曲には触りません	평소에는 남겨 두어 다시 받을 필요가 없어요. 켜면 다 부르거나 멈췄을 때 가사까지 완전히 삭제돼요. 직접 넣은 노래와 플레이리스트의 곡은 건드리지 않아요	平常会留着，下次不用再抓。打开后，唱完或停掉就连歌词一起删除，不能复原；你自己放的歌和歌单里的不会动
@@ -697,7 +697,7 @@ Neuro 對 Evil	Neuro against Evil	Neuro 対 Evil	Neuro 대 Evil	Neuro 对 Evil
 跟 Neuro 比	Play against Neuro	Neuro と勝負	Neuro랑 하기	跟 Neuro 比
 跟 Evil 比	Play against Evil	Evil と勝負	Evil이랑 하기	跟 Evil 比
 偶爾自己猜拳	Rock paper scissors now and then	たまにじゃんけんする	가끔 가위바위보 하기	偶尔自己猜拳
-Neuro 和 Evil 自己玩起來，烏龜當裁判。想馬上玩：右鍵 → 猜拳，或打「你們猜拳」「跟我猜拳」	Neuro and Evil play by themselves, the turtle is the referee. To play now: right-click → Rock paper scissors, or type "play rock paper scissors with me"	Neuro と Evil が勝手に始めて、カメが審判をします。すぐ遊ぶなら：右クリック → じゃんけん、または「じゃんけんしよう」と入力	Neuro와 Evil이 스스로 하고 거북이가 심판을 봐요. 바로 하려면: 우클릭 → 가위바위보, 또는 "가위바위보 하자"라고 입력	Neuro 和 Evil 自己玩起来，乌龟当裁判。想马上玩：右键 → 猜拳，或打「你们猜拳」「跟我猜拳」
+Neuro 和 Evil 自己玩起來，烏龜當裁判。想馬上玩：右鍵 → 遊戲，或打「你們猜拳」「跟我猜拳」	Neuro and Evil play by themselves, the turtle is the referee. To play now: right-click → Games, or type "play rock paper scissors with me"	Neuro と Evil が勝手に始めて、カメが審判をします。すぐ遊ぶなら：右クリック → 遊ぶ、または「じゃんけんしよう」と入力	Neuro와 Evil이 스스로 하고 거북이가 심판을 봐요. 바로 하려면: 우클릭 → 놀이, 또는 "가위바위보 하자"라고 입력	Neuro 和 Evil 自己玩起来，乌龟当裁判。想马上玩：右键 → 游戏，或打「你们猜拳」「跟我猜拳」
 拍照	Take a photo	写真を撮る	사진 찍기	拍照
 牠們站在一起擺姿勢，存成一張背景透明的圖；你的桌面不會拍進去	They pose together and it is saved as a picture with a transparent background; your desktop is not in it	みんなでポーズして、背景が透明な画像として保存します。デスクトップは写りません	함께 포즈를 취하고 배경이 투명한 그림으로 저장해요. 바탕화면은 찍히지 않아요	它们站在一起摆姿势，存成一张背景透明的图；你的桌面不会拍进去
 拍好了	Photo taken	撮れました	찍었어요	拍好了
@@ -752,7 +752,7 @@ Evil 的個性	Evil's personality	Evil の性格	Evil의 성격	Evil 的个性
 馬上重開…	Restarting…	すぐ再起動…	곧 다시 켜져요…	马上重开…
 這一版太舊，要重新下載整個桌寵	Too old: download the whole pet again	古すぎるので全部ダウンロードし直してね	너무 오래됐어요. 전체를 다시 받아 주세요	这一版太旧，要重新下载整个桌宠
 更新	Updates	更新	업데이트	更新
-除了看有沒有新版本、你按「安裝」、從網站點歌、自己填的 API 和 NeoTTS／Ollama 位址，全部在本機執行。	Everything runs on this PC, except looking for a new version, what you press "Install" for, songs from the site, and an API or NeoTTS/Ollama address you enter yourself.	新しいバージョンの確認、「インストール」を押したとき、サイトの曲、自分で入れた API や NeoTTS／Ollama のアドレス以外は、すべてこの PC で動きます。	새 버전 확인, "설치"를 누를 때, 사이트의 노래, 직접 입력한 API와 NeoTTS/Ollama 주소를 빼면 모두 이 PC에서 돌아가요.	除了看有没有新版本、你按「安装」、从网站点歌、自己填的 API 和 NeoTTS／Ollama 地址，全部在本机运行。
+除了看有沒有新版本、你按「安裝」、從網站點歌、打開天氣反應、自己填的 API 和 NeoTTS／Ollama 位址，全部在本機執行。	Everything runs on this PC, except looking for a new version, what you press "Install" for, songs from the site, the weather if you switch it on, and an API or NeoTTS/Ollama address you enter yourself.	新しいバージョンの確認、「インストール」を押したとき、サイトの曲、オンにした天気、自分で入れた API や NeoTTS／Ollama のアドレス以外は、すべてこの PC で動きます。	새 버전 확인, "설치"를 누를 때, 사이트의 노래, 켜 둔 날씨, 직접 입력한 API와 NeoTTS/Ollama 주소를 빼면 모두 이 PC에서 돌아가요.	除了看有没有新版本、你按「安装」、从网站点歌、打开天气反应、自己填的 API 和 NeoTTS／Ollama 地址，全部在本机运行。
 拍合照	Take a photo	記念写真を撮る	기념사진 찍기	拍合照
 錄下剛剛 10 秒	Save the last 10 seconds	さっきの10秒を保存	방금 10초 저장	录下刚刚 10 秒
 錄下剛剛	save the last seconds	さっきの録画	방금 장면 저장	录下刚刚
@@ -783,7 +783,7 @@ Evil 來討債	Evil wants her cookies	Evil の取り立て	Evil이 빚 받으러
 還她	Pay	返す	갚기	还她
 不還	Refuse	返さない	안 갚아	不还
 餅乾存款	Cookie bank	クッキー貯金	쿠키 저금	饼干存款
-猜拳贏的、偷來的都記帳，右鍵 → 餅乾 → 誰最有錢。偷了 Evil 的，她會來討債。只存在這台電腦	Won and stolen cookies are booked: right-click → Cookies → Who is the richest? Steal from Evil and she comes to collect. Kept only on this PC	勝った分も盗んだ分も記録します。右クリック → クッキー → 誰が一番お金持ち？ Evil から盗むと取り立てに来ます。この PC だけに保存	딴 것도 훔친 것도 기록해요. 우클릭 → 쿠키 → 누가 제일 부자? Evil 것을 훔치면 받으러 와요. 이 PC에만 저장돼요	猜拳赢的、偷来的都记帐，右键 → 饼干 → 谁最有钱。偷了 Evil 的，她会来讨债。只存在这台电脑
+猜拳贏的、偷來的都記帳，右鍵 → 點心 → 誰最有錢。偷了 Evil 的，她會來討債。只存在這台電腦	Won and stolen cookies are booked: right-click → Snacks → Who is the richest? Steal from Evil and she comes to collect. Kept only on this PC	勝った分も盗んだ分も記録します。右クリック → おやつ → 誰が一番お金持ち？ Evil から盗むと取り立てに来ます。この PC だけに保存	딴 것도 훔친 것도 기록해요. 우클릭 → 간식 → 누가 제일 부자? Evil 것을 훔치면 받으러 와요. 이 PC에만 저장돼요	猜拳赢的、偷来的都记帐，右键 → 点心 → 谁最有钱。偷了 Evil 的，她会来讨债。只存在这台电脑
 可以把檔案丟給牠們	Files can be dropped on them	ファイルを渡せる	파일을 건넬 수 있어요	可以把文件丢给它们
 把檔案拖到牠們身上，會對檔名說點什麼。只看名字：不打開、不移動、不刪除、不上傳	Drag a file onto them and they comment on its name. Only the name is read: nothing is opened, moved, deleted or uploaded	ファイルを重ねると名前に反応します。見るのは名前だけ：開かず、動かさず、消さず、送りません	파일을 끌어다 놓으면 이름을 보고 한마디 해요. 이름만 봐요: 열거나 옮기거나 지우거나 올리지 않아요	把文件拖到它们身上，会对文件名说点什么。只看名字：不打开、不移动、不删除、不上传
 可以錄下剛剛 10 秒	The last 10 seconds can be saved	さっきの10秒を保存できる	방금 10초를 저장할 수 있어요	可以录下刚刚 10 秒
@@ -848,3 +848,86 @@ Evil 來討債	Evil wants her cookies	Evil の取り立て	Evil이 빚 받으러
 隨機播放：關	Shuffle: off	シャッフル：オフ	셔플: 꺼짐	随机播放：关
 這首唱完再唱一次，一直唱到你說別唱了	Sings this song again and again until you tell them to stop	「もういいよ」と言うまでこの曲を何度も歌います	그만하라고 할 때까지 이 노래를 계속 불러요	这首唱完再唱一次，一直唱到你说别唱了
 裝好的 {0} 不見了，可能是防毒軟體拿走的。把桌寵的資料夾設成例外，再按一次安裝	{0} was installed but has disappeared. Your antivirus may have removed it. Add the pet's folder as an exception and press Install again	インストールした {0} がなくなりました。ウイルス対策ソフトが削除したのかもしれません。ペットのフォルダーを除外に追加して、もう一度インストールを押してください	설치한 {0} 파일이 사라졌어요. 백신이 지웠을 수 있어요. 펫 폴더를 예외로 추가하고 설치를 다시 눌러 주세요	装好的 {0} 不见了，可能是杀毒软件拿走的。把桌宠的文件夹设成例外，再按一次安装
+你	You	あなた	당신	你
+桌寵少了 {n} 個檔案，有的角色出不來。	{n} files of the pet are missing, so some of the characters cannot show up.	ペットのファイルが {n} 個足りないため、出てこられないキャラがいます。	펫 파일 {n}개가 없어서 나오지 못하는 캐릭터가 있어요.	桌宠少了 {n} 个文件，有的角色出不来。
+可能是把更新檔蓋在太舊的版本上，或是沒有全部解壓縮。	Maybe the update file was put over a version that is too old for it, or not everything was unzipped.	古すぎるバージョンに更新ファイルを上書きしたか、全部解凍されていないのかもしれません。	너무 오래된 버전에 업데이트 파일을 덮어썼거나, 압축이 전부 풀리지 않았을 수 있어요.	可能是把更新档盖在太旧的版本上，或是没有全部解压缩。
+請下載完整的 NeuroPet_lite.zip，解壓縮後把裡面的檔案貼到這個資料夾，選「取代」。	Please download the whole NeuroPet_lite.zip, unzip it, copy the files inside into this folder and choose "Replace".	NeuroPet_lite.zip をダウンロードして解凍し、中のファイルをこのフォルダに貼り付けて「置き換える」を選んでください。	전체 파일인 NeuroPet_lite.zip을 받아 압축을 풀고, 안의 파일을 이 폴더에 붙여넣은 뒤 "바꾸기"를 선택하세요.	请下载完整的 NeuroPet_lite.zip，解压缩后把里面的文件贴到这个文件夹，选「取代」。
+記憶、歌單和歌會留著，設定會變回原本的樣子。	Memories, song lists and songs stay. The settings go back to how they were at first.	記憶、プレイリスト、曲はそのまま残ります。設定は初期状態に戻ります。	기억, 재생 목록, 노래는 그대로 남고 설정은 처음 상태로 돌아가요.	记忆、歌单和歌会留着，设置会变回原本的样子。
+靜音	Mute	ミュート	음소거	静音
+先不出聲，字幕照樣有。再按一次、點歌或重開桌寵就恢復	No sound for now, captions stay. Click again, ask for a song or restart the pets to bring it back	今は音を出しません。字幕はそのまま。もう一度押すか、曲をリクエストするか、再起動すると戻ります	잠시 소리를 내지 않아요. 자막은 그대로예요. 다시 누르거나 노래를 신청하거나 재시작하면 돌아와요	先不出声，字幕照样有。再按一次、点歌或重开桌宠就恢复
+看得到燈具	Show the lamps	ライト本体を表示	조명 기구 보이기	看得到灯具
+關掉就只有光束，上面的燈不會擋到畫面	Off: only the beams of light, no lamps in the way at the top	オフにすると光だけになり、上のライト本体は表示されません	끄면 빛줄기만 남고 위쪽 조명이 화면을 가리지 않아요	关掉就只有光束，上面的灯不会挡到画面
+偶爾自己唱起歌來	Sometimes sing on their own	ときどき自分から歌い出す	가끔 스스로 노래하기	偶尔自己唱起歌来
+不用你點。全螢幕、專心、遊戲模式、電腦在放音樂或你不在的時候不會唱	No request needed. Not during fullscreen, focus or game mode, while music is playing, or when you are away	リクエストしなくても歌います。全画面・集中・ゲームモード中、音楽の再生中、席を外している時は歌いません	신청하지 않아도 불러요. 전체 화면, 집중, 게임 모드, 음악 재생 중이거나 자리를 비웠을 때는 부르지 않아요	不用你点。全屏、专心、游戏模式、电脑在放音乐或你不在的时候不会唱
+大約幾分鐘唱一次	About every how many minutes	およそ何分ごとに歌うか	대략 몇 분마다 부를지	大约几分钟唱一次
+全部的歌	All songs	すべての曲	모든 노래	全部的歌
+自己唱的時候從哪裡挑	Pick songs from	自分から歌う時の選曲元	스스로 부를 때 고를 곳	自己唱的时候从哪里挑
+只挑已經在電腦裡的歌；網站上的歌要先唱過一次	Only songs already on this PC; songs from the website have to be sung once first	このPCにある曲だけ。サイトの曲は一度歌ってからになります	이 컴퓨터에 있는 노래만 골라요. 사이트 노래는 먼저 한 번 불러야 해요	只挑已经在电脑里的歌；网站上的歌要先唱过一次
+鎖定畫面時安靜不動	Rest while the screen is locked	画面ロック中は静かに休む	화면 잠금 중에는 조용히 쉬기	锁定画面时安静不动
+不出聲、不說話、停下動作，解鎖就回來。那段時間到的提醒會等你回來再說	No sound, no talking, no moving until you unlock. Reminders that come up wait until you are back	音も会話も動きも止まり、ロック解除で戻ります。その間のリマインダーは戻ってから伝えます	소리도 말도 움직임도 멈추고, 잠금을 풀면 돌아와요. 그동안의 알림은 돌아온 뒤에 알려 줘요	不出声、不说话、停下动作，解锁就回来。那段时间到的提醒会等你回来再说
+小視窗裡面也坐	Also inside smaller windows	小さなウィンドウの中にも座る	작은 창 안에도 앉기	小窗口里面也坐
+最前面的網頁、影片、聊天視窗沒有放到最大時也一樣。移動視窗牠們會跟著走；工作用的程式不坐	Also when the browser, video or chat window in front is not maximised. They move along with the window; not in programs for work	一番手前のブラウザ・動画・チャットが最大化されていなくても座ります。ウィンドウを動かすと一緒に動きます。仕事用のソフトには座りません	맨 앞의 브라우저, 영상, 채팅 창이 최대화되지 않아도 앉아요. 창을 옮기면 함께 움직여요. 작업용 프로그램에는 앉지 않아요	最前面的网页、视频、聊天窗口没有放到最大时也一样。移动窗口它们会跟着走；工作用的程序不坐
+待在哪個螢幕	Which screen they stay on	どの画面にいるか	어느 화면에 있을지	待在哪个屏幕
+選了一個就只待在那裡，拖去別的螢幕也會自己回來。那個螢幕沒接上的時候先到主螢幕	Pick one and they stay there, even if you drag them to another screen. If it is not connected they use the main screen	選んだ画面だけにいて、別の画面に運んでも戻ってきます。接続されていない時はメイン画面にいます	고른 화면에만 있고, 다른 화면으로 옮겨도 돌아와요. 연결되어 있지 않으면 주 화면에 있어요	选了一个就只待在那里，拖去别的屏幕也会自己回来。那个屏幕没接上的时候先到主屏幕
+上面選「都可以」的時候才有用	Only when "Any screen" is chosen above	上で「どこでも」を選んだ時だけ有効です	위에서 '어디든'을 골랐을 때만 적용돼요	上面选「都可以」的时候才有用
+都可以	Any screen	どこでも	어디든	都可以
+主螢幕	Main screen	メイン画面	주 화면	主屏幕
+螢幕	Screen	画面	화면	屏幕
+右邊	right	右	오른쪽	右边
+左邊	left	左	왼쪽	左边
+上面	above	上	위	上面
+下面	below	下	아래	下面
+另一個螢幕（現在沒接上）	Another screen (not connected now)	別の画面（今は未接続）	다른 화면 (지금은 연결 안 됨)	另一个屏幕（现在没接上）
+放煙火	Fireworks	花火を上げる	불꽃놀이	放烟火
+在桌面上放十幾秒的煙火，不擋滑鼠	A few seconds of fireworks over the desktop. They never block the mouse	デスクトップに十数秒の花火。マウスの邪魔はしません	바탕 화면에 십여 초 동안 불꽃을 터뜨려요. 마우스를 막지 않아요	在桌面上放十几秒的烟火，不挡鼠标
+跨年倒數彩排	Rehearse the countdown	カウントダウンのリハーサル	카운트다운 연습	跨年倒数彩排
+牠們站在一起從十數到一，然後放煙火	They stand together, count from ten to one and set off fireworks	みんなで集まって十から一まで数え、花火を上げます	함께 모여 십부터 일까지 세고 불꽃을 터뜨려요	它们站在一起从十数到一，然后放烟火
+跨年一起倒數	Count down to the New Year	年越しカウントダウン	새해 카운트다운	跨年一起倒数
+十二月三十一日晚上一起數到零點，然後放煙火。全螢幕、專心、遊戲模式時不放，等你回來再補。想先看：右鍵 → 跳舞 → 跨年倒數彩排	On the night of December 31 they count down to midnight together, then there are fireworks. Not during fullscreen, focus or game mode; you get them later instead. To see it now: right-click → Dance → Rehearse the countdown	12月31日の夜、みんなで零時までカウントダウンして花火を上げます。全画面・集中・ゲームモード中は上げず、戻ってきた時に見せます。今すぐ見るには：右クリック → ダンス → カウントダウンのリハーサル	12월 31일 밤, 함께 자정까지 세고 불꽃을 터뜨려요. 전체 화면, 집중, 게임 모드에서는 하지 않고 돌아오면 보여 줘요. 지금 보려면: 우클릭 → 춤추기 → 카운트다운 연습	十二月三十一日晚上一起数到零点，然后放烟火。全屏、专心、游戏模式时不放，等你回来再补。想先看：右键 → 跳舞 → 跨年倒数彩排
+新年快樂！	Happy New Year!	あけましておめでとう！	새해 복 많이 받아요!	新年快乐！
+點心	Snacks	おやつ	간식	点心
+香蕉蘭姆酒	Banana rum	バナナラム酒	바나나 럼주	香蕉兰姆酒
+可以放地上，也可以拿在手上。烏龜看到會跑過去喝，喝完走路歪歪的。Neuro 和 Evil 不喝	Put it on the floor or hold it. The turtle runs over and drinks it, and then he cannot walk straight. Neuro and Evil want none of it	床に置いても、手に持っていても大丈夫。カメが走ってきて飲み、ふらふら歩きます。Neuro と Evil は飲みません	바닥에 놓아도 되고 들고 있어도 돼요. 거북이가 달려와 마시고 비틀비틀 걸어요. Neuro와 Evil은 안 마셔요	可以放地上，也可以拿在手上。乌龟看到会跑过去喝，喝完走路歪歪的。Neuro 和 Evil 不喝
+記憶體條	Stick of RAM	メモリ	램	内存条
+給 Neuro 和 Evil 吃的。只是道具，不會動到電腦真的記憶體	A snack for Neuro and Evil. Just a prop, it does not touch the real memory of the PC	Neuro と Evil のおやつ。ただの小道具で、パソコンの本物のメモリには触りません	Neuro와 Evil의 간식이에요. 소품일 뿐, 컴퓨터의 진짜 메모리는 건드리지 않아요	给 Neuro 和 Evil 吃的。只是道具，不会动到电脑真的内存
+遊戲	Games	遊ぶ	놀이	游戏
+跟我猜拳	Rock paper scissors with me	わたしとじゃんけん	나랑 가위바위보	跟我猜拳
+跟 {0} 猜拳	Rock paper scissors with {0}	{0} とじゃんけん	{0}와 가위바위보	跟 {0} 猜拳
+猜拳，烏龜當裁判，舉起贏的那一邊的旗子	Rock paper scissors. The turtle is the referee and lifts the flag of the winner	じゃんけん。カメが審判で、勝ったほうの旗を上げます	가위바위보. 거북이가 심판을 보고 이긴 쪽 깃발을 들어요	猜拳，乌龟当裁判，举起赢的那一边的旗子
+躲貓貓	Hide and seek	かくれんぼ	숨바꼭질	躲猫猫
+牠躲到某個視窗後面，只露出一點。點到牠就算找到	Hides behind one of your windows with only a bit showing. Click to find	どれかのウィンドウの後ろに隠れて、少しだけ見えています。クリックしたら見つけたことになります	창 뒤에 숨어서 조금만 보여요. 클릭하면 찾은 거예요	它躲到某个窗口后面，只露出一点。点到它就算找到
+大家一起躲	Everybody hides	みんなで隠れる	모두 같이 숨기	大家一起躲
+牠們各躲各的，把每一個都找出來	Each hides somewhere else. Find them all	それぞれ別の場所に隠れます。全員見つけてください	각자 다른 곳에 숨어요. 모두 찾아 보세요	它们各躲各的，把每一个都找出来
+生日蛋糕	Birthday cake	誕生日ケーキ	생일 케이크	生日蛋糕
+慶生：牠們唱生日歌，點蠟燭把它吹熄。你的生日在設定的「提醒與記憶」裡填，當天會自己來	A birthday party: they play the song, you click the candles to blow them out. Enter your birthday in Settings → Reminders & memory and it comes by itself on the day	お誕生日会：歌が流れて、ろうそくをクリックすると吹き消せます。設定の「リマインダーと記憶」に誕生日を入れておくと、当日は自動で始まります	생일 파티: 노래가 나오고, 촛불을 클릭하면 꺼져요. 설정의 "알림과 기억"에 생일을 적어 두면 당일에 저절로 시작해요	庆生：它们唱生日歌，点蜡烛把它吹熄。你的生日在设置的「提醒与记忆」里填，当天会自己来
+我的生日	My birthday	自分の誕生日	내 생일	我的生日
+月-日，例如 05-12	Month-day, like 05-12	月-日（例：05-12）	월-일, 예: 05-12	月-日，例如 05-12
+那天牠們會端蛋糕出來、唱生日歌，點蠟燭把它吹熄。寫成 2001-05-12，蠟燭就是你的歲數。紅字表示看不懂。想先看：右鍵 → 點心 → 生日蛋糕	On that day they bring a cake and play the birthday song, and you click the candles to blow them out. Write 2001-05-12 and the candles show your age. Red means it was not understood. To see it now: right-click → Snacks → Birthday cake	当日はケーキが出て、誕生日の歌が流れます。ろうそくはクリックで吹き消せます。2001-05-12 のように書くと、ろうそくが年齢になります。赤字は読み取れなかった印です。今すぐ見るなら：右クリック → おやつ → 誕生日ケーキ	그날 케이크를 가져오고 생일 노래가 나와요. 촛불을 클릭하면 꺼져요. 2001-05-12처럼 쓰면 초가 나이로 바뀌어요. 빨간 글씨는 알아보지 못했다는 뜻이에요. 지금 보려면: 우클릭 → 간식 → 생일 케이크	那天它们会端蛋糕出来、唱生日歌，点蜡烛把它吹熄。写成 2001-05-12，蜡烛就是你的岁数。红字表示看不懂。想先看：右键 → 点心 → 生日蛋糕
+效能模式	Performance mode	パフォーマンスモード	성능 모드	性能模式
+效能模式（全部開到最省）	Performance mode (use as little as possible)	パフォーマンスモード（できるだけ軽く）	성능 모드 (최대한 가볍게)	性能模式（全部开到最省）
+一鍵關掉小模型、即時語音、補幀、舞台燈光。再按一次就回到原本的設定	One click turns off the small model, live voice, in-between frames and stage lights. Click again and everything is as you had it	小型モデル、リアルタイム音声、補間フレーム、ステージライトをまとめてオフにします。もう一度押すと元の設定に戻ります	작은 모델, 실시간 음성, 중간 프레임, 무대 조명을 한 번에 꺼요. 다시 누르면 원래 설정으로 돌아가요	一键关掉小模型、实时语音、补帧、舞台灯光。再按一次就回到原本的设置
+一鍵關掉小模型、即時語音、補幀、舞台燈光，給比較慢的電腦用。照樣會動、會唱歌、會說錄好的台詞；關掉就回到原本的設定	Turns off the small model, live voice, in-between frames and stage lights at once, for slower PCs. They still move, sing and say their recorded lines; switch it off and everything is as you had it	小型モデル、リアルタイム音声、補間フレーム、ステージライトをまとめてオフにします。遅めのパソコン向け。動きも歌も録音済みのセリフもそのまま。オフにすると元の設定に戻ります	작은 모델, 실시간 음성, 중간 프레임, 무대 조명을 한꺼번에 꺼요. 느린 컴퓨터용이에요. 움직이고 노래하고 녹음된 대사를 말하는 건 그대로예요. 끄면 원래 설정으로 돌아가요	一键关掉小模型、实时语音、补帧、舞台灯光，给比较慢的电脑用。照样会动、会唱歌、会说录好的台词；关掉就回到原本的设置
+效能模式開著	Performance mode is on	パフォーマンスモード中	성능 모드가 켜져 있어요	性能模式开着
+效能模式開著，先休息	Performance mode is on, taking a break	パフォーマンスモード中なのでお休み	성능 모드라서 쉬는 중	性能模式开着，先休息
+效能模式開著，這句只有文字	Performance mode is on: this one is text only	パフォーマンスモード中なので、これは文字だけです	성능 모드라서 이 말은 글자만 나와요	性能模式开着，这句只有文字
+自訂名句	Your own quotes	自分で決めたセリフ	직접 넣는 명언	自订名句
+你貼進來的句子，牠們偶爾會照著說。一行一句，不用小模型也能用。只想給其中一個說，前面加 <b>Neuro:</b> 或 <b>Evil:</b>	Sentences you paste here are said now and then, word for word. One per line, works without the small model. For only one of them, start the line with <b>Neuro:</b> or <b>Evil:</b>	ここに貼った文を、ときどきそのまま言います。1行に1つ。小型モデルがなくても使えます。どちらか一人だけに言わせるなら、行の頭に <b>Neuro:</b> か <b>Evil:</b> を付けてください	여기에 붙여 넣은 문장을 가끔 그대로 말해요. 한 줄에 하나씩, 작은 모델이 없어도 돼요. 한 명에게만 시키려면 앞에 <b>Neuro:</b> 또는 <b>Evil:</b>을 붙이세요	你贴进来的句子，它们偶尔会照着说。一行一句，不用小模型也能用。只想给其中一个说，前面加 <b>Neuro:</b> 或 <b>Evil:</b>
+撐傘	Umbrella	傘をさす	우산 쓰기	撑伞
+設定裡打開天氣反應的話，下雨會自己撐、雨停就收	With the weather switched on in Settings, it goes up when it rains and away when it stops	設定で天気をオンにすると、雨で自動的にさして、やんだら閉じます	설정에서 날씨를 켜면 비 올 때 저절로 쓰고 그치면 접어요	设置里打开天气反应的话，下雨会自己撑、雨停就收
+天氣	Weather	天気	날씨	天气
+看天氣撐傘、圍圍巾	Umbrellas and scarves by the weather	天気に合わせて傘やマフラー	날씨에 맞춰 우산과 목도리	看天气撑伞、围围巾
+要連網，所以本來是關著的。打開後每半小時問一次 open-meteo.com，只送出下面填的城市，不用帳號	Needs the internet, so it is off at first. When on, it asks open-meteo.com every half hour and sends only the town below. No account needed	ネットにつなぐため、最初はオフです。オンにすると30分ごとに open-meteo.com に問い合わせます。送るのは下の街の名前だけ。アカウントは不要です	인터넷이 필요해서 처음엔 꺼져 있어요. 켜면 30분마다 open-meteo.com에 물어보고, 아래 도시만 보내요. 계정은 필요 없어요	要连网，所以本来是关着的。打开后每半小时问一次 open-meteo.com，只送出下面填的城市，不用帐号
+城市	Town	街	도시	城市
+例如 台北、Tokyo、London	For example Taipei, Tokyo, London	例：東京、Taipei、London	예: Seoul, Tokyo, London	例如 台北、Tokyo、London
+幾度以下圍圍巾	Scarf at or below	何度以下でマフラー	몇 도 이하에서 목도리	几度以下围围巾
+攝氏	Degrees Celsius	摂氏	섭씨	摄氏
+現在：	Now:	現在：	지금:	现在：
+還沒填城市	no town entered yet	街がまだ入力されていません	아직 도시를 적지 않았어요	还没填城市
+還在查	still looking	確認中	확인 중	还在查
+下雨	rain	雨	비	下雨
+下雪	snow	雪	눈	下雪
+沒有下雨	no rain	雨は降っていません	비 안 옴	没有下雨
+天氣網站沒有回應	the weather site does not answer	天気サイトから応答がありません	날씨 사이트가 응답하지 않아요	天气网站没有回应
+找不到這個地方，換個寫法試試，例如 Taipei	place not found, try another spelling, like Taipei	その場所が見つかりません。Taipei のように別の書き方を試してください	그곳을 찾지 못했어요. Taipei처럼 다르게 써 보세요	找不到这个地方，换个写法试试，例如 Taipei
+連不上天氣網站	cannot reach the weather site	天気サイトにつながりません	날씨 사이트에 연결할 수 없어요	连不上天气网站
+伴奏	instrumental	伴奏	반주	伴奏
