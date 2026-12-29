@@ -32,7 +32,10 @@ or an X11 session. This does not add a native Wayland surface protocol.
    ```
 3. Run `sh /path/to/NeuroPet/Start.sh`. The Linux NeuroPet taskbar window
    opens Settings, chooses pets, summons, pauses and exits. It starts
-   minimized; a standard tray menu is available where supported.
+   minimized. KDE Plasma and other StatusNotifierItem-compatible desktops
+   get a native right-click tray menu when Python 3, dbus-python and PyGObject
+   (including GdkPixbuf) are available. Otherwise the AWT tray and normal
+   taskbar controls remain available where supported.
 
 On immutable Fedora/Bazzite systems, a user-local Linux Java 8 JDK avoids
 changing the base OS. Desktop drawing, screen-edge movement and the normal

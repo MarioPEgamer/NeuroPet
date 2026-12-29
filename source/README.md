@@ -26,6 +26,10 @@ for uneven stacked displays, side-by-side displays, gaps and reserved areas.
 Use `sh tests/linux-smoke.sh --headless` for the launcher and Windows-only
 safety guards when no display is available. This does not test GUI rendering.
 The tests do not require the release assets, optional downloads or network.
+For the optional native Linux status-notifier tray, run
+`dbus-run-session -- python3 tests/linux-tray-smoke.py` with dbus-python,
+PyGObject and GdkPixbuf installed. This uses an isolated session bus and a
+synthetic watcher to validate menu layout, click events and helper shutdown.
 The Linux launcher is `package/Start.sh`; see the main README for deployment
 and feature limitations.
 

@@ -703,6 +703,20 @@ public class Main {
         linuxControls.setLocationRelativeTo(null);
         linuxControls.setVisible(true);
         linuxControls.setExtendedState(JFrame.ICONIFIED);
+        com.group_finity.mascot.neuro.LinuxTray.start(command -> {
+            switch (command) {
+                case "OPEN": showLinuxControls(); break;
+                case "SETTINGS": settings.doClick(); break;
+                case "SUMMON": summon.doClick(); break;
+                case "PAUSE": pause.doClick(); break;
+                case "EXIT": exit.doClick(); break;
+                default: break;
+            }
+        }, this::createLinuxAwtTray, settings.getText(), summon.getText(),
+                "Pause / resume", exit.getText());
+    }
+
+    private void createLinuxAwtTray() {
         if (!SystemTray.isSupported()) {
             log.log(Level.INFO, "System tray unavailable; use the NeuroPet taskbar window");
             return;
