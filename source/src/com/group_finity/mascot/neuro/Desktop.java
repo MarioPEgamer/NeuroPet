@@ -104,6 +104,9 @@ public final class Desktop {
 
     /** Screenshot of the screen under the mouse, scaled to at most maxW wide, as base64 JPEG (or null). Our talk box is hidden meanwhile. */
     public static String screenshotBase64(int maxW, final java.awt.Window hide) {
+        // The window-title blacklist cannot be checked outside Windows.
+        // Fail closed rather than expose an unfiltered desktop screenshot.
+        if (!WIN && mockShot == null) return null;
         try {
             java.awt.image.BufferedImage shot = mockShot;
             if (shot == null) {

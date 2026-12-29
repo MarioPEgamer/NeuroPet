@@ -161,8 +161,19 @@ final class Photo {
             java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new Toast.Carried(f), null);
         } catch (Throwable t) { log.log(Level.WARNING, "copy", t); }
     }
-    static void folder() { folder.mkdirs(); try { new ProcessBuilder("explorer.exe", folder.getAbsolutePath()).start(); } catch (Exception e) { log.log(Level.WARNING, "open", e); } }
-    private static void open(File f) { try { new ProcessBuilder("explorer.exe", "/select," + f.getAbsolutePath()).start(); } catch (Exception e) { log.log(Level.WARNING, "open", e); } }
+    static void folder() {
+        folder.mkdirs();
+        try {
+            if (Desktop.WIN) new ProcessBuilder("explorer.exe", folder.getAbsolutePath()).start();
+            else java.awt.Desktop.getDesktop().open(folder);
+        } catch (Exception e) { log.log(Level.WARNING, "open", e); }
+    }
+    private static void open(File f) {
+        try {
+            if (Desktop.WIN) new ProcessBuilder("explorer.exe", "/select," + f.getAbsolutePath()).start();
+            else java.awt.Desktop.getDesktop().open(f.getParentFile());
+        } catch (Exception e) { log.log(Level.WARNING, "open", e); }
+    }
 
     // ------------------------------------------------------------ what one sees of the camera: four corners round them, and the flash
 

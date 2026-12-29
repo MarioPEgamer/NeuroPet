@@ -121,6 +121,9 @@ final class Updater {
     // ------------------------------------------------------------ now and then
 
     static void start() {
+        // Release archives currently include Windows-only launchers and the
+        // swapper restarts javaw.exe. Update Linux builds manually for now.
+        if (!Desktop.WIN) return;
         Thread t = new Thread(() -> {
             try { hold(); after(); } catch (Throwable e) { log.log(Level.WARNING, "after an update", e); }
             if (from().isEmpty() || version().isEmpty()) return;
@@ -181,6 +184,11 @@ final class Updater {
 
     /** Fetches it, checks it, and hands over to Swap. {@code changed}: whenever there is something new to show. */
     static void install(final Info i, final Runnable changed) {
+        if (!Desktop.WIN) {
+            wrong = "Update Linux builds manually from source.";
+            if (changed != null) changed.run();
+            return;
+        }
         synchronized (Updater.class) { if (percent >= 0) return; percent = 0; wrong = null; stop = false; }
         final Runnable tell = changed == null ? () -> { } : () -> SwingUtilities.invokeLater(changed);
         if (changed == null && !noCards) Toast.show("avatar_neuro_chick", "正在下載更新", "下載好會自動重開，這段時間照樣可以玩", NeuroSettings.ACCENT);
@@ -231,6 +239,7 @@ final class Updater {
             setPreferredSize(new java.awt.Dimension(230, 58));
         }
         private void press() {
+            if (!Desktop.WIN) return;
             if (percent >= 0) { cancel(); return; }
             final Info i = found;
             if (i != null && !tooOld(i)) { install(i, this::look); look(); return; }
@@ -243,6 +252,11 @@ final class Updater {
             t.setDaemon(true); t.start();
         }
         private void look() {
+            if (!Desktop.WIN) {
+                b.setEnabled(false);
+                says.setText("Update Linux builds manually from source.");
+                return;
+            }
             Info i = found; int p = percent;
             b.setText(Lang.t(p >= 0 ? "取消" : i != null && !tooOld(i) ? "現在更新" : "檢查更新"));
             String s = p >= 97 ? "馬上重開…" : p >= 0 ? p + "%" : wrong != null ? wrong : told != null ? told : i == null ? " " : tooOld(i) ? "這一版太舊，要重新下載整個桌寵" : "";

@@ -120,7 +120,7 @@ public final class Smooth {
 
     /** Called by the engine instead of moving and repainting the window. False: draw it the original way. */
     public static boolean show(Mascot m, TranslucentWindow w) {
-        if (!enabled()) { gone(m); return false; }
+        if (!Desktop.WIN || !enabled()) { gone(m); return false; }
         try {
             Component c = w.asComponent();
             Pet p = pets.get(m);

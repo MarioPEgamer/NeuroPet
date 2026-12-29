@@ -14,6 +14,46 @@ A desktop pet with Neuro, Evil and Vedal (fan-made, not official).
 2. Open the `NeuroPet` folder and double-click `Start.bat`.
 3. In the window that opens the first time, you can press Install to add the small language model (for proper chatting) and the live voice, about 1 GB each. The pet works without them: the recorded lines and the songs have sound.
 
+### Linux (experimental, X11 / XWayland)
+
+The Java desktop pet can be built from source on Linux. It still needs a
+Java **8 desktop JDK** (the original animation engine uses Nashorn) and an
+X11-capable display. On KDE Plasma/Bazzite use XWayland in your Wayland session
+or an X11 session. This does not add a native Wayland surface protocol.
+
+1. Extract the existing NeuroPet Lite package to a folder you can write to,
+   retaining its `conf`, `img`, `lib` and other assets. The bundled Windows
+   Java runtime is not used.
+2. With a Linux Java 8 JDK installed in your home directory, set `JAVA_HOME`
+   to that JDK (or put its `bin` on PATH). Build this source tree:
+   ```sh
+   sh source/build.sh
+   cp source/Neurolings.jar source/package/Start.sh /path/to/NeuroPet/
+   ```
+3. Run `sh /path/to/NeuroPet/Start.sh`. The Linux NeuroPet taskbar window
+   opens Settings, chooses pets, summons, pauses and exits. It starts
+   minimized. KDE Plasma and other StatusNotifierItem-compatible desktops
+   get a native right-click tray menu when Python 3, dbus-python and PyGObject
+   (including GdkPixbuf) are available. Otherwise the AWT tray and normal
+   taskbar controls remain available where supported.
+
+On immutable Fedora/Bazzite systems, a user-local Linux Java 8 JDK avoids
+changing the base OS. Desktop drawing, screen-edge movement and the normal
+pet UI use a Linux X11 renderer with per-pixel ARGB transparency,
+input-only shapes (so transparent pixels do not block clicks), and true
+per-monitor work areas rather than one virtual bounding rectangle. Java 8's
+alpha visual is restored after monitor changes. A compositing display with
+ARGB support is recommended. Windows-specific features
+(application/window awareness and manipulation, screen capture, system-audio
+monitoring, Windows-bundled speech/AI installers, encrypted online API-key
+storage and automatic updates) are not supported by this port. The optional
+local model can be provided by a separately installed Ollama with the URL
+and model configured in Settings. Use the recorded-line fallback, and rebuild
+the JAR manually for updates. The Linux build and synthetic GUI tests were
+run on KDE Plasma/XWayland with uneven stacked monitors; compositor-specific
+visual behavior, native Wayland, audio and Windows-specific features remain
+experimental or unverified.
+
 ### Updating a pet you already have
 
 From v2026.12.29 on, the pet tells you when there is a new version: press "Update now" and it does the rest. You can also look yourself: right-click → Settings → Basics → Check for updates.

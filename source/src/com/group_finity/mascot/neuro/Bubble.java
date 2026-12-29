@@ -516,9 +516,23 @@ public final class Bubble {
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         translucent = gd.isWindowTranslucencySupported(GraphicsDevice.WindowTranslucency.PERPIXEL_TRANSLUCENT);
         if (translucent) win.setBackground(new Color(0, 0, 0, 0));
+        if (!Desktop.WIN && translucent) {
+            win.getRootPane().setOpaque(false);
+            win.getRootPane().setDoubleBuffered(false);
+            win.getLayeredPane().setOpaque(false);
+            win.getLayeredPane().setDoubleBuffered(false);
+            win.addPropertyChangeListener("graphicsConfiguration", e -> SwingUtilities.invokeLater(() -> {
+                if (win.isDisplayable()) {
+                    LinuxWindowAlpha.ensure(win);
+                    win.repaint();
+                }
+            }));
+        }
         if (mockUnseen) win.setOpacity(0f);
         canvas = new Canvas();
         canvas.setOpaque(false);
+        if (!Desktop.WIN) canvas.setDoubleBuffered(false);
+
         win.setContentPane(canvas);
         canvas.addMouseListener(new MouseAdapter() {
             @Override public void mousePressed(MouseEvent e) { if (Bubble.this.onClick != null) Bubble.this.onClick.run(); }
@@ -663,11 +677,31 @@ public final class Bubble {
     }
 
     final class Canvas extends JComponent {
+        private BufferedImage frame;
+
         @Override protected void paintComponent(Graphics g0) {
             Graphics2D g = (Graphics2D) g0.create();
             try {
-                if (translucent) { g.setComposite(AlphaComposite.Clear); g.fillRect(0, 0, getWidth(), getHeight()); g.setComposite(AlphaComposite.SrcOver); }
-                if (style != null && lay != null) Bubble.paint(g, style, lay, w, h, tailX, tailDown, revealCount());
+                if (!Desktop.WIN && translucent && getWidth() > 0 && getHeight() > 0) {
+                    // Composite the entire caption offscreen, then replace the surface
+                    // in one blit. Clearing the XWayland window separately produces
+                    // visible tearing when its typewriter animation repaints.
+                    if (frame == null || frame.getWidth() != getWidth() || frame.getHeight() != getHeight()) {
+                        frame = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_ARGB_PRE);
+                    }
+                    Graphics2D fg = frame.createGraphics();
+                    try {
+                        fg.setComposite(AlphaComposite.Clear);
+                        fg.fillRect(0, 0, frame.getWidth(), frame.getHeight());
+                        fg.setComposite(AlphaComposite.SrcOver);
+                        if (style != null && lay != null) Bubble.paint(fg, style, lay, w, h, tailX, tailDown, revealCount());
+                    } finally { fg.dispose(); }
+                    g.setComposite(AlphaComposite.Src);
+                    g.drawImage(frame, 0, 0, null);
+                } else {
+                    if (translucent) { g.setComposite(AlphaComposite.Clear); g.fillRect(0, 0, getWidth(), getHeight()); g.setComposite(AlphaComposite.SrcOver); }
+                    if (style != null && lay != null) Bubble.paint(g, style, lay, w, h, tailX, tailDown, revealCount());
+                }
             } finally { g.dispose(); }
         }
     }
