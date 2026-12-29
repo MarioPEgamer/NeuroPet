@@ -22,4 +22,4 @@ case $("$JAVA" -version 2>&1) in
     *'version "1.8.'*) ;;
     *) echo "NeuroPet needs Java 8 (the animation engine uses Nashorn)." >&2; exit 1 ;;
 esac
-exec "$JAVA" -Xmx512m -Dfile.encoding=UTF-8 -jar Neurolings.jar "$@"
+exec "$JAVA" -Xmx512m -Dfile.encoding=UTF-8 -Dsun.java2d.opengl=false -Dsun.java2d.xrender=true -jar Neurolings.jar "$@"

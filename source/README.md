@@ -19,7 +19,10 @@ engine and asset licence notices remain unchanged.
 
 Use a Java 8 desktop JDK and X11 (or XWayland). To compile and smoke-test with
 synthetic sprite artwork, run `sh tests/linux-smoke.sh` from this directory
-under an available X11 display, or `xvfb-run -a sh tests/linux-smoke.sh`.
+under a compositor-enabled X11 or XWayland display. The test verifies
+ARGB-capable sprites, transparent frames, native input-region transitions and
+stable visible geometry. Both modes also run pure monitor-geometry regressions
+for uneven stacked displays, side-by-side displays, gaps and reserved areas.
 Use `sh tests/linux-smoke.sh --headless` for the launcher and Windows-only
 safety guards when no display is available. This does not test GUI rendering.
 The tests do not require the release assets, optional downloads or network.
@@ -44,7 +47,9 @@ and feature limitations.
 These files of the engine were changed for NeuroPet in December 2026. The originals are in `engine`, the changed ones in `src`; everything else in `src` is new. 下面這些引擎檔案在 2026 年 12 月改過，原本的在 `engine`，改過的在 `src`；`src` 其他的檔案都是新寫的。
 
 - `com/group_finity/mascot/Main.java`
-- `com/group_finity/mascot/NativeFactory.java` (Linux selects the existing generic X11 renderer)
+- `com/group_finity/mascot/NativeFactory.java` (Linux selects the generic X11 renderer)
+- `com/group_finity/mascot/generic/GenericEnvironment.java` (Linux monitor geometry)
+- `com/group_finity/mascot/generic/GenericTranslucentWindow.java` (Linux ARGB renderer and input-only shapes)
 - `com/group_finity/mascot/Mascot.java`
 - `com/group_finity/mascot/action/ActionBase.java`
 - `com/group_finity/mascot/action/Breed.java`

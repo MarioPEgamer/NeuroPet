@@ -352,10 +352,10 @@ public class Main {
 
     private void createTrayIcon() {
         log.log(Level.INFO, "create a tray icon");
-        // Some X11/XWayland desktops expose no Java-compatible system tray.
-        // The mascot context menu still provides settings and Exit.
-        if (com.sun.jna.Platform.isLinux() && !SystemTray.isSupported()) {
-            log.log(Level.INFO, "System tray unavailable; use the mascot context menu");
+        if (com.sun.jna.Platform.isLinux()) {
+            // KDE's XEmbed tray bridge may not forward all Java mouse events.
+            // Always provide a normal taskbar window as well as a native AWT tray menu.
+            javax.swing.SwingUtilities.invokeLater(() -> createLinuxControls());
             return;
         }
         BufferedImage image = null;
@@ -657,6 +657,77 @@ public class Main {
             log.log(Level.SEVERE, "Failed to create tray icon", e);
             Main.showError(this.languageBundle.getString("FailedDisplaySystemTrayErrorMessage") + "\n" + this.languageBundle.getString("SeeLogForDetails"));
             this.exit();
+        }
+    }
+
+    private JFrame linuxControls;
+
+    private void showLinuxControls() {
+        if (linuxControls == null) createLinuxControls();
+        linuxControls.setVisible(true);
+        linuxControls.setExtendedState(JFrame.NORMAL);
+        linuxControls.toFront();
+    }
+
+    private void createLinuxControls() {
+        if (linuxControls != null) return;
+        linuxControls = new JFrame("NeuroPet");
+        linuxControls.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        linuxControls.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override public void windowClosing(java.awt.event.WindowEvent e) {
+                linuxControls.setExtendedState(JFrame.ICONIFIED);
+            }
+        });
+        try {
+            linuxControls.setIconImage(ImageIO.read(new File("./img/icon.png")));
+        } catch (Exception ignored) { }
+        JPanel controls = new JPanel(new java.awt.GridLayout(0, 1, 8, 8));
+        controls.setBorder(new EmptyBorder(12, 12, 12, 12));
+        JButton settings = new JButton(languageBundle.getString("Settings"));
+        settings.addActionListener(e -> com.group_finity.mascot.neuro.NeuroUi.showSettings("桌寵基本"));
+        JButton choose = new JButton(languageBundle.getString("ChooseShimeji"));
+        choose.addActionListener(e -> neuroChooseShimeji());
+        JButton summon = new JButton(languageBundle.getString("CallShimeji"));
+        summon.addActionListener(e -> createMascot());
+        JButton pause = new JButton(languageBundle.getString("PauseAnimations"));
+        pause.addActionListener(e -> {
+            getManager().togglePauseAll();
+            pause.setText(languageBundle.getString(getManager().isPaused() ?
+                    "ResumeAnimations" : "PauseAnimations"));
+        });
+        JButton exit = new JButton(languageBundle.getString("DismissAll"));
+        exit.addActionListener(e -> exit());
+        for (JButton b : new JButton[]{settings, choose, summon, pause, exit}) controls.add(b);
+        linuxControls.setContentPane(controls);
+        linuxControls.pack();
+        linuxControls.setLocationRelativeTo(null);
+        linuxControls.setVisible(true);
+        linuxControls.setExtendedState(JFrame.ICONIFIED);
+        if (!SystemTray.isSupported()) {
+            log.log(Level.INFO, "System tray unavailable; use the NeuroPet taskbar window");
+            return;
+        }
+        try {
+            java.awt.PopupMenu menu = new java.awt.PopupMenu();
+            java.awt.MenuItem open = new java.awt.MenuItem("NeuroPet");
+            open.addActionListener(e -> javax.swing.SwingUtilities.invokeLater(this::showLinuxControls));
+            java.awt.MenuItem preferences = new java.awt.MenuItem(languageBundle.getString("Settings"));
+            preferences.addActionListener(e -> javax.swing.SwingUtilities.invokeLater(
+                    () -> com.group_finity.mascot.neuro.NeuroUi.showSettings("桌寵基本")));
+            java.awt.MenuItem quit = new java.awt.MenuItem(languageBundle.getString("DismissAll"));
+            quit.addActionListener(e -> javax.swing.SwingUtilities.invokeLater(this::exit));
+            menu.add(open);
+            menu.add(preferences);
+            menu.addSeparator();
+            menu.add(quit);
+            java.awt.Image trayImage = linuxControls.getIconImage();
+            if (trayImage == null) trayImage = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            TrayIcon tray = new TrayIcon(trayImage, "NeuroPet", menu);
+            tray.setImageAutoSize(true);
+            tray.addActionListener(e -> javax.swing.SwingUtilities.invokeLater(this::showLinuxControls));
+            SystemTray.getSystemTray().add(tray);
+        } catch (AWTException | UnsupportedOperationException e) {
+            log.log(Level.INFO, "Tray unavailable; use the NeuroPet taskbar window", e);
         }
     }
 

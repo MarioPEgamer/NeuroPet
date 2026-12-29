@@ -30,19 +30,26 @@ or an X11 session. This does not add a native Wayland surface protocol.
    sh source/build.sh
    cp source/Neurolings.jar source/package/Start.sh /path/to/NeuroPet/
    ```
-3. Run `sh /path/to/NeuroPet/Start.sh`. If the desktop has no compatible
-   tray, right-click on a pet for settings and Exit.
+3. Run `sh /path/to/NeuroPet/Start.sh`. The Linux NeuroPet taskbar window
+   opens Settings, chooses pets, summons, pauses and exits. It starts
+   minimized; a standard tray menu is available where supported.
 
 On immutable Fedora/Bazzite systems, a user-local Linux Java 8 JDK avoids
 changing the base OS. Desktop drawing, screen-edge movement and the normal
-pet UI use the existing generic X11 renderer. Windows-specific features
+pet UI use a Linux X11 renderer with per-pixel ARGB transparency,
+input-only shapes (so transparent pixels do not block clicks), and true
+per-monitor work areas rather than one virtual bounding rectangle. Java 8's
+alpha visual is restored after monitor changes. A compositing display with
+ARGB support is recommended. Windows-specific features
 (application/window awareness and manipulation, screen capture, system-audio
 monitoring, Windows-bundled speech/AI installers, encrypted online API-key
 storage and automatic updates) are not supported by this port. The optional
 local model can be provided by a separately installed Ollama with the URL
 and model configured in Settings. Use the recorded-line fallback, and rebuild
-the JAR manually for updates. Compositor-specific transparency, always-on-top,
-tray and audio behavior need testing on your desktop.
+the JAR manually for updates. The Linux build and synthetic GUI tests were
+run on KDE Plasma/XWayland with uneven stacked monitors; compositor-specific
+visual behavior, native Wayland, audio and Windows-specific features remain
+experimental or unverified.
 
 ### Updating a pet you already have
 

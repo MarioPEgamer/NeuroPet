@@ -63,6 +63,8 @@ enum Addon {
     // These downloads contain Windows executables. An independently installed
     // Ollama can still serve models on Linux, without the bundled installer.
     boolean windowsPackage() { return zipped() || this == EAR; }
+    // A model alone cannot provide the missing desktop-capture backend.
+    boolean unsupportedOnLinux() { return windowsPackage() || this == EYE; }
     private synchronized String[] part() throws IOException { return part == null ? part = row(name()) : part; }
     /** One line of parts.tsv without its name; the addresses (the last) have spaces between them: first one that is quick in China, then where it comes from. */
     private static String[] row(String name) throws IOException {
@@ -139,6 +141,7 @@ enum Addon {
 
     /** Asks the disk or the model program: not on the event thread. */
     boolean installed() {
+        if (!Desktop.WIN && this == EYE) return false;
         if (this == EAR) return Desktop.WIN && server().isFile() && new File(ear(), MODEL_FILE).isFile();
         if (this == MODEL) return Ollama.bundled() || Ollama.has(NeuroCfg.get("LlmModel"));
         if (this == VOICE) return LiveVoice.bundled() || LiveVoice.installed();
@@ -158,8 +161,9 @@ enum Addon {
 
     void install(Runnable changed) { install(null, changed); }
     synchronized void install(final File zip, final Runnable changed) {
-        if (!Desktop.WIN && windowsPackage()) {
-            wrong = "Bundled installer requires Windows; use external Ollama on Linux.";
+        if (!Desktop.WIN && unsupportedOnLinux()) {
+            wrong = this == EYE ? "Screen capture is not available on Linux." :
+                    "Bundled installer requires Windows; use external Ollama on Linux.";
             changed.run();
             return;
         }
@@ -242,7 +246,7 @@ enum Addon {
 
     /** Only what install() has put there. */
     void remove() {
-        if (!Desktop.WIN && windowsPackage()) return;
+        if (!Desktop.WIN && unsupportedOnLinux()) return;
         try {
             if (zipped()) {
                 if (!own()) return;
@@ -308,9 +312,10 @@ enum Addon {
         private void put(JButton... l) { buttons.removeAll(); for (JButton b : l) buttons.add(b); buttons.revalidate(); buttons.repaint(); }
         private void showState() {
             int p = a.percent;
-            if (!Desktop.WIN && a.windowsPackage()) {
+            if (!Desktop.WIN && a.unsupportedOnLinux()) {
                 put();
-                state.setText(a == MODEL ? "Use external Ollama on Linux" : "Windows-only bundle");
+                state.setText(a == MODEL ? "Use external Ollama on Linux" :
+                        a == EYE ? "Screen capture unavailable on Linux" : "Windows-only bundle");
                 state.setForeground(NeuroSettings.MUTED);
                 return;
             }

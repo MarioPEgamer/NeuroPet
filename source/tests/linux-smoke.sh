@@ -23,9 +23,11 @@ fi
 test -f Neurolings.jar
 test "$1" = "-Xmx512m"
 test "$2" = "-Dfile.encoding=UTF-8"
-test "$3" = "-jar"
-test "$4" = "Neurolings.jar"
-test "$5" = "--choose"
+test "$3" = "-Dsun.java2d.opengl=false"
+test "$4" = "-Dsun.java2d.xrender=true"
+test "$5" = "-jar"
+test "$6" = "Neurolings.jar"
+test "$7" = "--choose"
 FAKE
 chmod +x "$tmp/fake/bin/java"
 DISPLAY=:unused JAVA_HOME="$tmp/fake" sh "$tmp/Start.sh" --choose
@@ -34,7 +36,8 @@ if DISPLAY= sh "$tmp/Start.sh" >/dev/null 2>&1; then
     exit 1
 fi
 CP="$SOURCE/Neurolings.jar:$SOURCE/lib/*"
-"${J}javac" -encoding UTF-8 -cp "$CP" -d "$tmp/classes" tests/LinuxSmoke.java
+"${J}javac" -encoding UTF-8 -cp "$CP" -d "$tmp/classes" tests/LinuxSmoke.java tests/MonitorGeometryTest.java
+"${J}java" -Djava.awt.headless=true -cp "$tmp/classes:$CP" com.group_finity.mascot.environment.MonitorGeometryTest
 # Simulate the same Windows files being present in a reused extracted package.
 cd "$tmp"
 mkdir -p ai voice_engine/cpu_voice ear/app
@@ -42,5 +45,5 @@ touch ai/ollama.exe voice_engine/cpu_voice/bert.onnx ear/app/whisper-server.exe
 if [ "${1:-}" = --headless ]; then
     "${J}java" -Djava.awt.headless=true -cp "$tmp/classes:$CP" com.group_finity.mascot.neuro.LinuxSmoke --headless
 else
-    "${J}java" -cp "$tmp/classes:$CP" com.group_finity.mascot.neuro.LinuxSmoke
+    "${J}java" -Dsun.java2d.opengl=false -Dsun.java2d.xrender=true -cp "$tmp/classes:$CP" com.group_finity.mascot.neuro.LinuxSmoke
 fi

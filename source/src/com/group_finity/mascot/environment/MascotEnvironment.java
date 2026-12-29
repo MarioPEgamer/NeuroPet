@@ -6,6 +6,7 @@ package com.group_finity.mascot.environment;
 import com.group_finity.mascot.Main;
 import com.group_finity.mascot.Mascot;
 import com.group_finity.mascot.NativeFactory;
+import com.group_finity.mascot.generic.GenericEnvironment;
 import java.awt.Point;
 
 public class MascotEnvironment {
@@ -19,6 +20,15 @@ public class MascotEnvironment {
         this.impl.init();
     }
 
+    private GenericEnvironment linuxDesktop() {
+        return this.impl instanceof GenericEnvironment && com.sun.jna.Platform.isLinux()
+                ? (GenericEnvironment) this.impl : null;
+    }
+
+    private boolean multiscreen() {
+        return Boolean.parseBoolean(Main.getInstance().getProperties().getProperty("Multiscreen", "true"));
+    }
+
     /** Neuro v3: the work area; in full screen down to the edge of the screen. */
     private Area ground() {
         return com.group_finity.mascot.neuro.Ledges.ground(this.impl.getWorkArea());
@@ -26,6 +36,13 @@ public class MascotEnvironment {
 
     /** Neuro v3: before the first mascot moves in a step of the engine. */
     public void step() {
+        GenericEnvironment linux = this.linuxDesktop();
+        if (linux != null) {
+            Point p = linux.recover(this.mascot.getAnchor(), this.currentWorkArea, this.multiscreen());
+            if (!p.equals(this.mascot.getAnchor())) this.mascot.setAnchor(p);
+            this.currentWorkArea = linux.workAreaAt(p, this.currentWorkArea, this.multiscreen());
+            return;
+        }
         com.group_finity.mascot.neuro.Ledges.step(this.impl.getWorkArea(), this.impl.getScreens());
     }
 
@@ -34,6 +51,12 @@ public class MascotEnvironment {
     }
 
     public Area getWorkArea(Boolean ignoreSettings) {
+        GenericEnvironment linux = this.linuxDesktop();
+        if (linux != null) {
+            this.currentWorkArea = linux.workAreaAt(this.mascot.getAnchor(), this.currentWorkArea,
+                    ignoreSettings.booleanValue() || this.multiscreen());
+            return this.currentWorkArea;
+        }
         if (this.currentWorkArea != null) {
             if (ignoreSettings.booleanValue() || Boolean.parseBoolean(Main.getInstance().getProperties().getProperty("Multiscreen", "true"))) {
                 if (this.currentWorkArea != this.ground() && this.currentWorkArea.toRectangle().contains(this.ground().toRectangle())
@@ -96,7 +119,7 @@ public class MascotEnvironment {
         if (this.getActiveIE().getBottomBorder().isOn(this.mascot.getAnchor())) {
             return this.getActiveIE().getBottomBorder();
         }
-        if (this.getWorkArea().getTopBorder().isOn(this.mascot.getAnchor()) && (!ignoreSeparator || this.isScreenTopBottom())) {
+        if (this.getWorkArea().getTopBorder().isOn(this.mascot.getAnchor()) && this.allowScreenBorder(ignoreSeparator, MonitorGeometry.Side.TOP)) {
             return this.getWorkArea().getTopBorder();
         }
         return NotOnBorder.INSTANCE;
@@ -118,6 +141,8 @@ public class MascotEnvironment {
         if (mockCursor != null) return mockCursor;
         Location c = this.impl.getCursor();
         Area s = this.impl.getScreen();
+        GenericEnvironment linux = this.linuxDesktop();
+        if (linux != null && !linux.containsPhysical(new Point(c.getX(), c.getY()))) return lastCursor;
         if (c.getX() < s.getLeft() - 2 || c.getX() > s.getRight() + 2 || c.getY() < s.getTop() - 2 || c.getY() > s.getBottom() + 2) return lastCursor;
         if (lastCursor.getX() != c.getX() || lastCursor.getY() != c.getY()) {
             Location l = new Location();
@@ -136,13 +161,15 @@ public class MascotEnvironment {
         if (this.getActiveIE().getTopBorder().isOn(this.mascot.getAnchor())) {
             return this.getActiveIE().getTopBorder();
         }
-        if (this.getWorkArea().getBottomBorder().isOn(this.mascot.getAnchor()) && (!ignoreSeparator || this.isScreenTopBottom())) {
+        if (this.getWorkArea().getBottomBorder().isOn(this.mascot.getAnchor()) && this.allowScreenBorder(ignoreSeparator, MonitorGeometry.Side.BOTTOM)) {
             return this.getWorkArea().getBottomBorder();
         }
         return NotOnBorder.INSTANCE;
     }
 
     public Area getScreen() {
+        GenericEnvironment linux = this.linuxDesktop();
+        if (linux != null) return linux.physicalAreaFor(this.getWorkArea());
         return this.impl.getScreen();
     }
 
@@ -155,14 +182,14 @@ public class MascotEnvironment {
             if (this.getActiveIE().getLeftBorder().isOn(this.mascot.getAnchor())) {
                 return this.getActiveIE().getLeftBorder();
             }
-            if (this.getWorkArea().getRightBorder().isOn(this.mascot.getAnchor()) && (!ignoreSeparator || this.isScreenLeftRight())) {
+            if (this.getWorkArea().getRightBorder().isOn(this.mascot.getAnchor()) && this.allowScreenBorder(ignoreSeparator, MonitorGeometry.Side.RIGHT)) {
                 return this.getWorkArea().getRightBorder();
             }
         } else {
             if (this.getActiveIE().getRightBorder().isOn(this.mascot.getAnchor())) {
                 return this.getActiveIE().getRightBorder();
             }
-            if (this.getWorkArea().getLeftBorder().isOn(this.mascot.getAnchor()) && (!ignoreSeparator || this.isScreenLeftRight())) {
+            if (this.getWorkArea().getLeftBorder().isOn(this.mascot.getAnchor()) && this.allowScreenBorder(ignoreSeparator, MonitorGeometry.Side.LEFT)) {
                 return this.getWorkArea().getLeftBorder();
             }
         }
@@ -180,6 +207,16 @@ public class MascotEnvironment {
 
     public void refreshWorkArea() {
         this.getWorkArea(true);
+    }
+
+    private boolean allowScreenBorder(boolean ignoreSeparator, MonitorGeometry.Side side) {
+        GenericEnvironment linux = this.linuxDesktop();
+        if (linux != null) {
+            return !this.multiscreen() || !linux.openEdge(this.getWorkArea(), this.mascot.getAnchor(), side);
+        }
+        if (!ignoreSeparator) return true;
+        return side == MonitorGeometry.Side.TOP || side == MonitorGeometry.Side.BOTTOM
+                ? this.isScreenTopBottom() : this.isScreenLeftRight();
     }
 
     private boolean isScreenTopBottom() {
