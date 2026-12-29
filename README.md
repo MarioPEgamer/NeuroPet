@@ -40,7 +40,7 @@ Full list: [Licence and credits](https://github.com/Weiwei1129/NeuroPet/blob/mai
 
 ### Licence
 
-- **Code** (written or changed for this project, in the `source` folder of the package): [GPL-3.0](LICENSE)
+- **Code** (written or changed for this project): [GPL-3.0](LICENSE). The complete source, with the engine and how to build it, is in [`source`](source)
 - **Sprites** and the pictures derived from them: [CC BY-NC-SA 4.0](licenses/art_CC-BY-NC-SA-4.0.txt), **no commercial use**
 - **Illustrations in the windows**: ChaosFerret's are [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); those made from Paccha's sprites are CC BY-NC-SA 4.0
 
@@ -86,7 +86,7 @@ v2026.12.29 以後，有新版本時桌寵會自己說，按「現在更新」�
 
 ### 授權
 
-- **程式碼**（本專案新增和改寫的，在安裝包的 `source` 資料夾）：[GPL-3.0](LICENSE)
+- **程式碼**（本專案新增和改寫的）：[GPL-3.0](LICENSE)。完整的原始碼、引擎和編譯方法都在 [`source`](source) 資料夾
 - **角色圖**和由它們改畫的圖：[CC BY-NC-SA 4.0](licenses/art_CC-BY-NC-SA-4.0.txt)，**不可商用**
 - **視窗裡的插圖**：ChaosFerret 的是 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)，由 Paccha 角色圖改作的是 CC BY-NC-SA 4.0
 
@@ -132,7 +132,7 @@ v2026.12.29 以后，有新版本时桌宠会自己说，按“现在更新”�
 
 ### 授权
 
-- **代码**（本项目新增和改写的，在安装包的 `source` 文件夹）：[GPL-3.0](LICENSE)
+- **代码**（本项目新增和改写的）：[GPL-3.0](LICENSE)。完整的源代码、引擎和编译方法都在 [`source`](source) 文件夹
 - **角色图**和由它们改画的图：[CC BY-NC-SA 4.0](licenses/art_CC-BY-NC-SA-4.0.txt)，**不可商用**
 - **窗口里的插图**：ChaosFerret 的是 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)，由 Paccha 角色图改作的是 CC BY-NC-SA 4.0
 

@@ -1,0 +1,328 @@
+# What people often want to be reminded of (t) or like and dislike (l), and things that go with both (n), in four languages. Known here: right at once and without the small model.
+# kind ‖ Traditional Chinese (several ways to say it, divided by /) ‖ English ‖ Japanese ‖ Korean.   n goes with 吃 喝 玩 看 買 聽 打 as well (Common.java).
+n ‖ 拉麵 ‖ ramen ‖ ラーメン ‖ 라면
+n ‖ 珍珠奶茶/珍奶/波霸奶茶 ‖ bubble tea ‖ タピオカミルクティー ‖ 버블티
+n ‖ 奶茶 ‖ milk tea ‖ ミルクティー ‖ 밀크티
+n ‖ 手搖飲/飲料/手搖 ‖ drinks ‖ ドリンク ‖ 음료수
+n ‖ 紅茶 ‖ black tea ‖ 紅茶 ‖ 홍차
+n ‖ 綠茶 ‖ green tea ‖ 緑茶 ‖ 녹차
+n ‖ 抹茶 ‖ matcha ‖ 抹茶 ‖ 말차
+n ‖ 咖啡 ‖ coffee ‖ コーヒー ‖ 커피
+n ‖ 拿鐵 ‖ latte ‖ カフェラテ ‖ 라테
+n ‖ 可樂 ‖ cola ‖ コーラ ‖ 콜라
+n ‖ 牛奶/鮮奶 ‖ milk ‖ 牛乳 ‖ 우유
+n ‖ 豆漿 ‖ soy milk ‖ 豆乳 ‖ 두유
+n ‖ 果汁 ‖ juice ‖ ジュース ‖ 주스
+n ‖ 啤酒 ‖ beer ‖ ビール ‖ 맥주
+n ‖ 酒 ‖ alcohol ‖ お酒 ‖ 술
+n ‖ 水 ‖ water ‖ 水 ‖ 물
+n ‖ 巧克力 ‖ chocolate ‖ チョコレート ‖ 초콜릿
+n ‖ 餅乾 ‖ cookies ‖ クッキー ‖ 쿠키
+n ‖ 蛋糕 ‖ cake ‖ ケーキ ‖ 케이크
+n ‖ 布丁 ‖ pudding ‖ プリン ‖ 푸딩
+n ‖ 冰淇淋/冰 ‖ ice cream ‖ アイスクリーム ‖ 아이스크림
+n ‖ 鬆餅 ‖ pancakes ‖ パンケーキ ‖ 팬케이크
+n ‖ 甜甜圈 ‖ donuts ‖ ドーナツ ‖ 도넛
+n ‖ 甜點/點心 ‖ desserts ‖ スイーツ ‖ 디저트
+n ‖ 甜食/甜的/甜的東西 ‖ sweets ‖ 甘いもの ‖ 단것
+n ‖ 辣的/辣/辣的東西 ‖ spicy food ‖ 辛いもの ‖ 매운 음식
+n ‖ 糖果 ‖ candy ‖ キャンディー ‖ 사탕
+n ‖ 洋芋片 ‖ potato chips ‖ ポテトチップス ‖ 감자칩
+n ‖ 零食 ‖ snacks ‖ お菓子 ‖ 과자
+n ‖ 麵包 ‖ bread ‖ パン ‖ 빵
+n ‖ 火鍋 ‖ hot pot ‖ 火鍋 ‖ 훠궈
+n ‖ 燒肉/烤肉 ‖ barbecue ‖ 焼肉 ‖ 고기 구이
+n ‖ 壽司 ‖ sushi ‖ 寿司 ‖ 초밥
+n ‖ 生魚片 ‖ sashimi ‖ 刺身 ‖ 회
+n ‖ 牛排 ‖ steak ‖ ステーキ ‖ 스테이크
+n ‖ 炸雞 ‖ fried chicken ‖ フライドチキン ‖ 치킨
+n ‖ 雞排 ‖ fried chicken cutlet ‖ 台湾フライドチキン ‖ 지파이
+n ‖ 鹹酥雞/鹽酥雞 ‖ popcorn chicken ‖ 台湾からあげ ‖ 대만식 닭튀김
+n ‖ 臭豆腐 ‖ stinky tofu ‖ 臭豆腐 ‖ 취두부
+n ‖ 滷肉飯/魯肉飯 ‖ braised pork rice ‖ ルーローハン ‖ 루러우판
+n ‖ 牛肉麵 ‖ beef noodle soup ‖ 牛肉麺 ‖ 우육면
+n ‖ 小籠包 ‖ soup dumplings ‖ 小籠包 ‖ 샤오롱바오
+n ‖ 水餃/餃子 ‖ dumplings ‖ 餃子 ‖ 만두
+n ‖ 炒飯 ‖ fried rice ‖ チャーハン ‖ 볶음밥
+n ‖ 咖哩/咖哩飯 ‖ curry ‖ カレー ‖ 카레
+n ‖ 漢堡 ‖ burgers ‖ ハンバーガー ‖ 햄버거
+n ‖ 薯條 ‖ fries ‖ フライドポテト ‖ 감자튀김
+n ‖ 披薩/比薩 ‖ pizza ‖ ピザ ‖ 피자
+n ‖ 夏威夷披薩/鳳梨披薩 ‖ pineapple pizza ‖ パイナップルピザ ‖ 파인애플 피자
+n ‖ 義大利麵 ‖ pasta ‖ パスタ ‖ 파스타
+n ‖ 泡麵 ‖ instant noodles ‖ カップ麺 ‖ 컵라면
+n ‖ 章魚燒 ‖ takoyaki ‖ たこ焼き ‖ 타코야키
+n ‖ 關東煮 ‖ oden ‖ おでん ‖ 오뎅
+n ‖ 便當 ‖ lunch box ‖ お弁当 ‖ 도시락
+n ‖ 早餐 ‖ breakfast ‖ 朝ごはん ‖ 아침
+n ‖ 午餐/中餐 ‖ lunch ‖ 昼ごはん ‖ 점심
+n ‖ 晚餐 ‖ dinner ‖ 晩ごはん ‖ 저녁
+n ‖ 宵夜/消夜 ‖ a late-night snack ‖ 夜食 ‖ 야식
+n ‖ 水果 ‖ fruit ‖ 果物 ‖ 과일
+n ‖ 蔬菜/青菜/菜 ‖ vegetables ‖ 野菜 ‖ 채소
+n ‖ 草莓 ‖ strawberries ‖ いちご ‖ 딸기
+n ‖ 芒果 ‖ mango ‖ マンゴー ‖ 망고
+n ‖ 西瓜 ‖ watermelon ‖ すいか ‖ 수박
+n ‖ 香蕉 ‖ bananas ‖ バナナ ‖ 바나나
+n ‖ 蘋果 ‖ apples ‖ りんご ‖ 사과
+n ‖ 葡萄 ‖ grapes ‖ ぶどう ‖ 포도
+n ‖ 鳳梨 ‖ pineapple ‖ パイナップル ‖ 파인애플
+n ‖ 榴槤 ‖ durian ‖ ドリアン ‖ 두리안
+n ‖ 香菜 ‖ cilantro ‖ パクチー ‖ 고수
+n ‖ 青椒 ‖ green peppers ‖ ピーマン ‖ 피망
+n ‖ 苦瓜 ‖ bitter melon ‖ ゴーヤ ‖ 여주
+n ‖ 茄子 ‖ eggplant ‖ なす ‖ 가지
+n ‖ 紅蘿蔔/胡蘿蔔 ‖ carrots ‖ にんじん ‖ 당근
+n ‖ 洋蔥 ‖ onions ‖ 玉ねぎ ‖ 양파
+n ‖ 蔥 ‖ green onions ‖ ねぎ ‖ 파
+n ‖ 蒜頭/大蒜 ‖ garlic ‖ にんにく ‖ 마늘
+n ‖ 起司 ‖ cheese ‖ チーズ ‖ 치즈
+n ‖ 蛋/雞蛋 ‖ eggs ‖ 卵 ‖ 계란
+n ‖ 肉 ‖ meat ‖ 肉 ‖ 고기
+n ‖ 蝦子/蝦 ‖ shrimp ‖ えび ‖ 새우
+n ‖ 海鮮 ‖ seafood ‖ 海鮮 ‖ 해산물
+n ‖ 肥肉 ‖ fatty meat ‖ 脂身 ‖ 비계
+n ‖ 內臟 ‖ organ meat ‖ ホルモン ‖ 내장
+n ‖ 衛生紙 ‖ toilet paper ‖ トイレットペーパー ‖ 휴지
+n ‖ 貓/貓咪/貓貓/小貓 ‖ cats ‖ 猫 ‖ 고양이
+n ‖ 狗/狗狗/小狗 ‖ dogs ‖ 犬 ‖ 강아지
+n ‖ 兔子/兔兔 ‖ rabbits ‖ うさぎ ‖ 토끼
+n ‖ 倉鼠 ‖ hamsters ‖ ハムスター ‖ 햄스터
+n ‖ 鳥/小鳥 ‖ birds ‖ 鳥 ‖ 새
+n ‖ 魚 ‖ fish ‖ 魚 ‖ 생선
+n ‖ 企鵝 ‖ penguins ‖ ペンギン ‖ 펭귄
+n ‖ 熊貓/貓熊 ‖ pandas ‖ パンダ ‖ 판다
+n ‖ 水豚 ‖ capybaras ‖ カピバラ ‖ 카피바라
+n ‖ 狐狸 ‖ foxes ‖ きつね ‖ 여우
+n ‖ 恐龍 ‖ dinosaurs ‖ 恐竜 ‖ 공룡
+n ‖ 蟑螂/小強 ‖ cockroaches ‖ ゴキブリ ‖ 바퀴벌레
+n ‖ 蜘蛛 ‖ spiders ‖ クモ ‖ 거미
+n ‖ 蟲/蟲子/昆蟲/蟲蟲 ‖ bugs ‖ 虫 ‖ 벌레
+n ‖ 蛇 ‖ snakes ‖ ヘビ ‖ 뱀
+n ‖ 蚊子 ‖ mosquitoes ‖ 蚊 ‖ 모기
+n ‖ 老鼠 ‖ mice ‖ ネズミ ‖ 쥐
+n ‖ 鬼 ‖ ghosts ‖ おばけ ‖ 귀신
+n ‖ 下雨天/下雨/雨天 ‖ rainy days ‖ 雨の日 ‖ 비 오는 날
+n ‖ 晴天/出太陽 ‖ sunny days ‖ 晴れの日 ‖ 맑은 날
+n ‖ 打雷 ‖ thunder ‖ 雷 ‖ 천둥
+n ‖ 雪/下雪 ‖ snow ‖ 雪 ‖ 눈
+n ‖ 春天 ‖ spring ‖ 春 ‖ 봄
+n ‖ 夏天 ‖ summer ‖ 夏 ‖ 여름
+n ‖ 秋天 ‖ autumn ‖ 秋 ‖ 가을
+n ‖ 冬天 ‖ winter ‖ 冬 ‖ 겨울
+n ‖ 海/大海/海邊 ‖ the sea ‖ 海 ‖ 바다
+n ‖ 星星 ‖ the stars ‖ 星 ‖ 별
+n ‖ 花 ‖ flowers ‖ 花 ‖ 꽃
+n ‖ 藍色 ‖ blue ‖ 青 ‖ 파란색
+n ‖ 紅色 ‖ red ‖ 赤 ‖ 빨간색
+n ‖ 黑色 ‖ black ‖ 黒 ‖ 검은색
+n ‖ 白色 ‖ white ‖ 白 ‖ 흰색
+n ‖ 粉紅色/粉色 ‖ pink ‖ ピンク ‖ 분홍색
+n ‖ 紫色 ‖ purple ‖ 紫 ‖ 보라색
+n ‖ 綠色 ‖ green ‖ 緑 ‖ 초록색
+n ‖ 黃色 ‖ yellow ‖ 黄色 ‖ 노란색
+n ‖ 橘色/橙色 ‖ orange ‖ オレンジ色 ‖ 주황색
+n ‖ 音樂/歌 ‖ music ‖ 音楽 ‖ 음악
+n ‖ 動漫/動畫/卡通 ‖ anime ‖ アニメ ‖ 애니메이션
+n ‖ 漫畫 ‖ manga ‖ 漫画 ‖ 만화
+n ‖ 小說 ‖ novels ‖ 小説 ‖ 소설
+n ‖ 電影 ‖ movies ‖ 映画 ‖ 영화
+n ‖ 恐怖片/鬼片 ‖ horror movies ‖ ホラー映画 ‖ 공포 영화
+n ‖ 恐怖遊戲 ‖ horror games ‖ ホラーゲーム ‖ 공포 게임
+n ‖ 影集 ‖ TV shows ‖ ドラマ ‖ 드라마
+n ‖ 韓劇 ‖ K-dramas ‖ 韓国ドラマ ‖ 한국 드라마
+n ‖ 遊戲/電動 ‖ video games ‖ ゲーム ‖ 게임
+n ‖ 手遊 ‖ mobile games ‖ スマホゲーム ‖ 모바일 게임
+n ‖ 桌遊 ‖ board games ‖ ボードゲーム ‖ 보드게임
+n ‖ 音遊/節奏遊戲 ‖ rhythm games ‖ 音ゲー ‖ 리듬 게임
+n ‖ 籃球 ‖ basketball ‖ バスケ ‖ 농구
+n ‖ 棒球 ‖ baseball ‖ 野球 ‖ 야구
+n ‖ 足球 ‖ soccer ‖ サッカー ‖ 축구
+n ‖ 排球 ‖ volleyball ‖ バレーボール ‖ 배구
+n ‖ 羽球/羽毛球 ‖ badminton ‖ バドミントン ‖ 배드민턴
+n ‖ 桌球 ‖ table tennis ‖ 卓球 ‖ 탁구
+n ‖ 網球 ‖ tennis ‖ テニス ‖ 테니스
+n ‖ 數學 ‖ math ‖ 数学 ‖ 수학
+n ‖ 英文 ‖ English ‖ 英語 ‖ 영어
+n ‖ 物理 ‖ physics ‖ 物理 ‖ 물리
+n ‖ 化學 ‖ chemistry ‖ 化学 ‖ 화학
+n ‖ 歷史 ‖ history ‖ 歴史 ‖ 역사
+n ‖ 考試 ‖ exams ‖ テスト ‖ 시험
+n ‖ 作業/功課 ‖ homework ‖ 宿題 ‖ 숙제
+n ‖ 星期一/週一/禮拜一 ‖ Mondays ‖ 月曜日 ‖ 월요일
+n ‖ 週末 ‖ weekends ‖ 週末 ‖ 주말
+n ‖ 放假 ‖ days off ‖ 休みの日 ‖ 쉬는 날
+n ‖ 塞車 ‖ traffic jams ‖ 渋滞 ‖ 교통 체증
+n ‖ 廣告 ‖ ads ‖ 広告 ‖ 광고
+n ‖ 噪音/吵/吵鬧 ‖ noise ‖ うるさいの ‖ 시끄러운 것
+n ‖ 人多的地方/人擠人 ‖ crowded places ‖ 人ごみ ‖ 사람 많은 곳
+n ‖ 溫泉 ‖ hot springs ‖ 温泉 ‖ 온천
+n ‖ 機器人 ‖ robots ‖ ロボット ‖ 로봇
+n ‖ 直播 ‖ streams ‖ 配信 ‖ 방송
+n ‖ 比賽 ‖ the match ‖ 試合 ‖ 경기
+n ‖ 日本 ‖ Japan ‖ 日本 ‖ 일본
+n ‖ 台灣/臺灣 ‖ Taiwan ‖ 台湾 ‖ 대만
+n ‖ 初音未來/初音 ‖ Hatsune Miku ‖ 初音ミク ‖ 하츠네 미쿠
+n ‖ 周杰倫 ‖ Jay Chou ‖ ジェイ・チョウ ‖ 주걸륜
+n ‖ 五月天 ‖ Mayday ‖ 五月天 ‖ 메이데이
+n ‖ 原神 ‖ Genshin Impact ‖ 原神 ‖ 원신
+n ‖ 崩鐵/星穹鐵道/崩壞星穹鐵道 ‖ Honkai Star Rail ‖ 崩壊スターレイル ‖ 붕괴 스타레일
+n ‖ 絕區零 ‖ Zenless Zone Zero ‖ ゼンレスゾーンゼロ ‖ 젠레스 존 제로
+n ‖ 鳴潮 ‖ Wuthering Waves ‖ 鳴潮 ‖ 명조
+n ‖ 英雄聯盟 ‖ League of Legends ‖ リーグ・オブ・レジェンド ‖ 리그 오브 레전드
+n ‖ 特戰英豪/特戰/瓦羅蘭 ‖ Valorant ‖ ヴァロラント ‖ 발로란트
+n ‖ 鬥陣特攻 ‖ Overwatch ‖ オーバーウォッチ ‖ 오버워치
+n ‖ 傳說對決 ‖ Arena of Valor ‖ 伝説対決 ‖ 펜타스톰
+n ‖ 楓之谷 ‖ MapleStory ‖ メイプルストーリー ‖ 메이플스토리
+n ‖ 寶可夢 ‖ Pokemon ‖ ポケモン ‖ 포켓몬
+n ‖ 薩爾達/薩爾達傳說 ‖ Zelda ‖ ゼルダの伝説 ‖ 젤다의 전설
+n ‖ 瑪利歐/瑪莉歐/馬力歐 ‖ Mario ‖ マリオ ‖ 마리오
+n ‖ 動物森友會/動森 ‖ Animal Crossing ‖ どうぶつの森 ‖ 동물의 숲
+n ‖ 麥塊/當個創世神 ‖ Minecraft ‖ マインクラフト ‖ 마인크래프트
+n ‖ 艾爾登法環/法環 ‖ Elden Ring ‖ エルデンリング ‖ 엘든 링
+n ‖ 星露谷/星露谷物語 ‖ Stardew Valley ‖ スターデューバレー ‖ 스타듀 밸리
+n ‖ 魔物獵人 ‖ Monster Hunter ‖ モンスターハンター ‖ 몬스터 헌터
+n ‖ 世紀帝國 ‖ Age of Empires ‖ エイジ・オブ・エンパイア ‖ 에이지 오브 엠파이어
+n ‖ 爐石/爐石戰記 ‖ Hearthstone ‖ ハースストーン ‖ 하스스톤
+n ‖ 糖豆人 ‖ Fall Guys ‖ フォールガイズ ‖ 폴가이즈
+n ‖ 麻將 ‖ mahjong ‖ 麻雀 ‖ 마작
+t ‖ 打排位/打牌位/爬分 ‖ play ranked ‖ ランク戦をする ‖ 랭크 게임 하기
+t ‖ 打電動/打遊戲/玩遊戲/打game ‖ play some games ‖ ゲームをする ‖ 게임하기
+t ‖ 解每日/做每日/打每日/清每日 ‖ do the dailies ‖ デイリーをやる ‖ 일일 퀘스트 하기
+t ‖ 清體力/用體力 ‖ use up the stamina ‖ スタミナを消化する ‖ 스태미나 쓰기
+t ‖ 抽卡 ‖ do your pulls ‖ ガチャを引く ‖ 가챠 돌리기
+t ‖ 開台/開直播 ‖ start the stream ‖ 配信を始める ‖ 방송 켜기
+t ‖ 關台/關直播 ‖ end the stream ‖ 配信を終える ‖ 방송 끄기
+t ‖ 看直播 ‖ watch the stream ‖ 配信を見る ‖ 방송 보기
+t ‖ 上班 ‖ go to work ‖ 仕事に行く ‖ 출근하기
+t ‖ 下班 ‖ stop working ‖ 仕事を終える ‖ 퇴근하기
+t ‖ 上課 ‖ go to class ‖ 授業に出る ‖ 수업 듣기
+t ‖ 上學 ‖ go to school ‖ 学校に行く ‖ 학교 가기
+t ‖ 出門 ‖ leave the house ‖ 出かける ‖ 나가기
+t ‖ 回家 ‖ go home ‖ 家に帰る ‖ 집에 가기
+t ‖ 起床 ‖ get up ‖ 起きる ‖ 일어나기
+t ‖ 睡覺/睡 ‖ go to sleep ‖ 寝る ‖ 자러 가기
+t ‖ 洗澡 ‖ take a shower ‖ お風呂に入る ‖ 샤워하기
+t ‖ 洗頭 ‖ wash your hair ‖ 髪を洗う ‖ 머리 감기
+t ‖ 刷牙 ‖ brush your teeth ‖ 歯を磨く ‖ 양치하기
+t ‖ 吃飯 ‖ go and eat ‖ ご飯を食べる ‖ 밥 먹기
+t ‖ 吃藥 ‖ take your medicine ‖ 薬を飲む ‖ 약 먹기
+t ‖ 吃維他命 ‖ take your vitamins ‖ ビタミンを飲む ‖ 비타민 먹기
+t ‖ 喝水/多喝水 ‖ drink some water ‖ 水を飲む ‖ 물 마시기
+t ‖ 休息/休息一下 ‖ take a break ‖ ひと休みする ‖ 잠깐 쉬기
+t ‖ 起來走走/起來走一走/站起來走走/起來動一動/站起來動一動 ‖ get up and walk around ‖ 立って歩く ‖ 일어나서 걷기
+t ‖ 伸展/伸懶腰/拉筋 ‖ stretch ‖ ストレッチする ‖ 스트레칭하기
+t ‖ 讓眼睛休息/休息眼睛/看遠方 ‖ rest your eyes ‖ 目を休める ‖ 눈 쉬게 하기
+t ‖ 點眼藥水 ‖ use your eye drops ‖ 目薬をさす ‖ 안약 넣기
+t ‖ 運動 ‖ work out ‖ 運動する ‖ 운동하기
+t ‖ 健身/健身房 ‖ go to the gym ‖ ジムに行く ‖ 헬스장 가기
+t ‖ 跑步 ‖ go for a run ‖ ランニングする ‖ 달리기하기
+t ‖ 散步 ‖ go for a walk ‖ 散歩する ‖ 산책하기
+t ‖ 倒垃圾/丟垃圾 ‖ take out the trash ‖ ゴミを出す ‖ 쓰레기 버리기
+t ‖ 收衣服 ‖ bring in the laundry ‖ 洗濯物を取り込む ‖ 빨래 걷기
+t ‖ 洗衣服 ‖ do the laundry ‖ 洗濯する ‖ 빨래하기
+t ‖ 晾衣服/曬衣服 ‖ hang up the laundry ‖ 洗濯物を干す ‖ 빨래 널기
+t ‖ 洗碗 ‖ do the dishes ‖ お皿を洗う ‖ 설거지하기
+t ‖ 掃地 ‖ sweep the floor ‖ 床を掃く ‖ 바닥 쓸기
+t ‖ 拖地 ‖ mop the floor ‖ 床を拭く ‖ 바닥 닦기
+t ‖ 打掃/打掃房間/整理房間 ‖ clean your room ‖ 部屋を掃除する ‖ 방 청소하기
+t ‖ 煮飯/做飯/煮晚餐 ‖ cook dinner ‖ ご飯を作る ‖ 밥하기
+t ‖ 關火 ‖ turn off the stove ‖ 火を止める ‖ 불 끄기
+t ‖ 關瓦斯 ‖ turn off the gas ‖ ガスを止める ‖ 가스 끄기
+t ‖ 關燈 ‖ turn off the lights ‖ 電気を消す ‖ 불 끄기
+t ‖ 關冷氣 ‖ turn off the air conditioner ‖ エアコンを消す ‖ 에어컨 끄기
+t ‖ 關電腦/關機 ‖ shut down the computer ‖ パソコンを切る ‖ 컴퓨터 끄기
+t ‖ 關窗戶/關窗 ‖ close the window ‖ 窓を閉める ‖ 창문 닫기
+t ‖ 鎖門 ‖ lock the door ‖ 鍵をかける ‖ 문 잠그기
+t ‖ 澆花 ‖ water the plants ‖ 花に水をやる ‖ 화분에 물 주기
+t ‖ 餵貓/餵貓咪 ‖ feed the cat ‖ 猫にご飯をあげる ‖ 고양이 밥 주기
+t ‖ 餵狗/餵狗狗 ‖ feed the dog ‖ 犬にご飯をあげる ‖ 강아지 밥 주기
+t ‖ 餵魚 ‖ feed the fish ‖ 魚にエサをやる ‖ 물고기 밥 주기
+t ‖ 遛狗/溜狗 ‖ walk the dog ‖ 犬の散歩をする ‖ 강아지 산책시키기
+t ‖ 寫作業/寫功課/做作業/做功課 ‖ do your homework ‖ 宿題をする ‖ 숙제하기
+t ‖ 交作業/交功課 ‖ hand in your homework ‖ 宿題を出す ‖ 숙제 제출하기
+t ‖ 交報告 ‖ hand in the report ‖ レポートを出す ‖ 보고서 제출하기
+t ‖ 念書/唸書/讀書/複習 ‖ study ‖ 勉強する ‖ 공부하기
+t ‖ 看書 ‖ read your book ‖ 本を読む ‖ 책 읽기
+t ‖ 開會/會議 ‖ the meeting ‖ 会議 ‖ 회의
+t ‖ 考試 ‖ the exam ‖ テスト ‖ 시험
+t ‖ 面試 ‖ the interview ‖ 面接 ‖ 면접
+t ‖ 約會 ‖ the date ‖ デート ‖ 데이트
+t ‖ 繳費 ‖ pay the bill ‖ 料金を払う ‖ 요금 내기
+t ‖ 繳電話費 ‖ pay the phone bill ‖ 電話代を払う ‖ 전화 요금 내기
+t ‖ 繳電費 ‖ pay the electric bill ‖ 電気代を払う ‖ 전기 요금 내기
+t ‖ 繳水費 ‖ pay the water bill ‖ 水道代を払う ‖ 수도 요금 내기
+t ‖ 繳房租/付房租 ‖ pay the rent ‖ 家賃を払う ‖ 월세 내기
+t ‖ 繳卡費/繳信用卡 ‖ pay the credit card bill ‖ カードの支払いをする ‖ 카드값 내기
+t ‖ 領包裹/拿包裹/取貨/收包裹 ‖ pick up the package ‖ 荷物を受け取る ‖ 택배 찾기
+t ‖ 寄包裹 ‖ send the package ‖ 荷物を送る ‖ 택배 보내기
+t ‖ 寄信 ‖ send the letter ‖ 手紙を出す ‖ 편지 보내기
+t ‖ 回信/回mail/回email ‖ reply to the email ‖ メールに返信する ‖ 메일 답장하기
+t ‖ 回訊息/回訊 ‖ reply to the message ‖ メッセージに返事する ‖ 메시지 답장하기
+t ‖ 打電話 ‖ make a phone call ‖ 電話をかける ‖ 전화하기
+t ‖ 打電話給你媽/打電話給你媽媽 ‖ call your mom ‖ お母さんに電話する ‖ 엄마한테 전화하기
+t ‖ 打電話給你爸/打電話給你爸爸 ‖ call your dad ‖ お父さんに電話する ‖ 아빠한테 전화하기
+t ‖ 打電話回家 ‖ call home ‖ 家に電話する ‖ 집에 전화하기
+t ‖ 存檔 ‖ save your work ‖ 保存する ‖ 저장하기
+t ‖ 備份 ‖ make a backup ‖ バックアップを取る ‖ 백업하기
+t ‖ 充電/手機充電/充手機 ‖ charge your phone ‖ スマホを充電する ‖ 휴대폰 충전하기
+t ‖ 搶票 ‖ get the tickets ‖ チケットを取る ‖ 티켓 예매하기
+t ‖ 訂票/買票 ‖ book the tickets ‖ チケットを予約する ‖ 표 예매하기
+t ‖ 訂高鐵票/訂高鐵/買高鐵票 ‖ book the train tickets ‖ 新幹線を予約する ‖ 고속철 표 예매하기
+t ‖ 訂便當/訂餐/叫外送/點外送 ‖ order food ‖ 出前を頼む ‖ 배달 시키기
+t ‖ 看醫生 ‖ see the doctor ‖ 病院に行く ‖ 병원 가기
+t ‖ 看牙醫 ‖ see the dentist ‖ 歯医者に行く ‖ 치과 가기
+t ‖ 剪頭髮 ‖ get a haircut ‖ 髪を切りに行く ‖ 머리 자르러 가기
+t ‖ 買菜 ‖ buy groceries ‖ 食材を買う ‖ 장보기
+t ‖ 接小孩 ‖ pick up the kid ‖ 子どもを迎えに行く ‖ 아이 데리러 가기
+t ‖ 泡麵好了 ‖ the noodles are ready ‖ カップ麺ができた ‖ 컵라면 다 됐어
+t ‖ 換床單 ‖ change the sheets ‖ シーツを替える ‖ 침대 시트 갈기
+l ‖ 打電動/打遊戲/玩遊戲 ‖ playing video games ‖ ゲーム ‖ 게임하는 거
+l ‖ 睡覺 ‖ sleeping ‖ 寝ること ‖ 자는 거
+l ‖ 睡午覺/午睡 ‖ napping ‖ 昼寝 ‖ 낮잠
+l ‖ 賴床 ‖ staying in bed ‖ 二度寝 ‖ 늦잠 자는 거
+l ‖ 早起 ‖ getting up early ‖ 早起き ‖ 일찍 일어나는 거
+l ‖ 熬夜 ‖ staying up late ‖ 夜ふかし ‖ 밤새우는 거
+l ‖ 發呆 ‖ daydreaming ‖ ぼーっとすること ‖ 멍때리는 거
+l ‖ 跳舞 ‖ dancing ‖ 踊ること ‖ 춤추는 거
+l ‖ 唱歌 ‖ singing ‖ 歌うこと ‖ 노래하는 거
+l ‖ 畫畫/畫圖/繪畫 ‖ drawing ‖ お絵かき ‖ 그림 그리는 거
+l ‖ 寫程式 ‖ coding ‖ プログラミング ‖ 코딩하는 거
+l ‖ 看書/閱讀/讀書 ‖ reading ‖ 読書 ‖ 책 읽는 거
+l ‖ 聽音樂/聽歌 ‖ listening to music ‖ 音楽を聴くこと ‖ 음악 듣는 거
+l ‖ 看電影 ‖ watching movies ‖ 映画を見ること ‖ 영화 보는 거
+l ‖ 看動漫/看動畫 ‖ watching anime ‖ アニメを見ること ‖ 애니 보는 거
+l ‖ 看直播 ‖ watching streams ‖ 配信を見ること ‖ 방송 보는 거
+l ‖ 騎腳踏車/騎單車 ‖ riding my bike ‖ サイクリング ‖ 자전거 타는 거
+l ‖ 騎車/騎機車 ‖ riding my scooter ‖ バイクに乗ること ‖ 오토바이 타는 거
+l ‖ 爬山/登山 ‖ hiking ‖ 山登り ‖ 등산
+l ‖ 露營 ‖ camping ‖ キャンプ ‖ 캠핑
+l ‖ 釣魚 ‖ fishing ‖ 釣り ‖ 낚시
+l ‖ 游泳 ‖ swimming ‖ 泳ぐこと ‖ 수영
+l ‖ 跑步 ‖ running ‖ ランニング ‖ 달리기
+l ‖ 運動/健身 ‖ working out ‖ 運動 ‖ 운동
+l ‖ 打球 ‖ playing ball ‖ 球技 ‖ 공놀이
+l ‖ 旅行/旅遊/出去玩/出國 ‖ traveling ‖ 旅行 ‖ 여행
+l ‖ 逛街/購物/買東西 ‖ shopping ‖ 買い物 ‖ 쇼핑
+l ‖ 煮飯/做菜/下廚/煮菜 ‖ cooking ‖ 料理 ‖ 요리
+l ‖ 烘焙/做甜點 ‖ baking ‖ お菓子作り ‖ 베이킹
+l ‖ 拍照/攝影 ‖ taking photos ‖ 写真を撮ること ‖ 사진 찍는 거
+l ‖ 開會 ‖ meetings ‖ 会議 ‖ 회의
+l ‖ 上班/工作 ‖ work ‖ 仕事 ‖ 일
+l ‖ 加班 ‖ working overtime ‖ 残業 ‖ 야근
+l ‖ 上課/上學 ‖ school ‖ 学校 ‖ 학교
+l ‖ 寫作業/寫功課 ‖ homework ‖ 宿題 ‖ 숙제
+l ‖ 念書/唸書 ‖ studying ‖ 勉強 ‖ 공부
+l ‖ 洗碗 ‖ washing the dishes ‖ 皿洗い ‖ 설거지
+l ‖ 打掃 ‖ cleaning ‖ 掃除 ‖ 청소
+l ‖ 等人 ‖ waiting for people ‖ 人を待つこと ‖ 사람 기다리는 거
+l ‖ 排隊 ‖ standing in line ‖ 行列 ‖ 줄 서는 거
+l ‖ 打針 ‖ getting shots ‖ 注射 ‖ 주사
+l ‖ 看牙醫 ‖ going to the dentist ‖ 歯医者 ‖ 치과
+l ‖ 看醫生 ‖ going to the doctor ‖ 病院 ‖ 병원
+l ‖ 泡澡 ‖ taking a hot bath ‖ お風呂 ‖ 목욕
+l ‖ 泡溫泉 ‖ hot springs ‖ 温泉 ‖ 온천
+l ‖ 吃辣 ‖ spicy food ‖ 辛いもの ‖ 매운 음식
+l ‖ 擁抱/抱抱 ‖ hugs ‖ ハグ ‖ 안아 주는 거
+l ‖ 一個人/獨處/自己一個人 ‖ being alone ‖ ひとりの時間 ‖ 혼자 있는 거
+l ‖ 被打擾/被吵 ‖ being disturbed ‖ じゃまされること ‖ 방해받는 거
