@@ -1,4 +1,9 @@
-version	2026.12.30-3
+version	2026.12.30-4
+20	fix	zh-TW	兩個人抱抱時頭飾不會再跑掉，烏龜被抓起來時頭飾也不會消失幾幀
+20	fix	zh-CN	两个人抱抱时头饰不会再跑掉，乌龟被抓起来时头饰也不会消失几帧
+20	fix	en	Hats stay on when they hug, and no longer vanish for a moment when you pick up the turtle
+20	fix	ja	ハグのときに帽子がずれたり、カメをつかんだときに帽子が一瞬消えたりしなくなりました
+20	fix	ko	포옹할 때 모자가 어긋나지 않고, 거북이를 집어 들 때 모자가 잠깐 사라지지 않아요
 19	fix	zh-TW	下載小模型、語音和更新時會自動選比較快的來源，有些地方原本要等好幾個小時
 19	fix	zh-CN	下载小模型、语音和更新时会自动选比较快的来源，有些地方原本要等好几个小时
 19	fix	en	Downloads (small AI, voice, updates) now pick the fastest source by themselves. In some places they took hours
