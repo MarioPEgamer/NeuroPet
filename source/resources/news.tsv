@@ -1,4 +1,9 @@
-version	2026.12.30-2
+version	2026.12.30-3
+19	fix	zh-TW	下載小模型、語音和更新時會自動選比較快的來源，有些地方原本要等好幾個小時
+19	fix	zh-CN	下载小模型、语音和更新时会自动选比较快的来源，有些地方原本要等好几个小时
+19	fix	en	Downloads (small AI, voice, updates) now pick the fastest source by themselves. In some places they took hours
+19	fix	ja	小さなAI・音声・更新のダウンロードは、速いほうの配信元を自動で選びます。地域によっては何時間もかかっていました
+19	fix	ko	작은 AI, 음성, 업데이트를 받을 때 더 빠른 곳을 자동으로 골라요. 지역에 따라 몇 시간씩 걸리던 문제
 20	fix	zh-TW	帽子、圍巾、雨傘會亂飄、發抖，做某些動作時還會不見
 20	fix	zh-CN	帽子、围巾、雨伞会乱飘、发抖，做某些动作时还会不见
 20	fix	en	Hats, scarves and umbrellas drifted, shook, and vanished in some poses
