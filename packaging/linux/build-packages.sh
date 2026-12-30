@@ -66,9 +66,6 @@ fi
 # Windows-only parts are not shipped.
 rm -rf "$GAME/jre" "$GAME/source" "$GAME/Start.bat" "$GAME/update"
 cp "$SRC/Neurolings.jar" "$GAME/Neurolings.jar"
-for f in conf/neuro_lines.txt conf/neuro_translations.tsv; do
-    [ -f "$SRC/resources/$(basename "$f")" ] && cp "$SRC/resources/$(basename "$f")" "$GAME/$f" || true
-done
 find "$GAME" -type d -exec chmod 755 {} +
 find "$GAME" -type f -exec chmod 644 {} +
 
