@@ -207,7 +207,7 @@ public final class TalkBox {
             else if (!in.type.matches("remind|memo") && (in.reply == null || !"chat".equals(in.type) && !"look".equals(in.type))) note("牠們理解成：" + NeuroUi.describe(in));
             if (mine != asks) return;                                  // already waiting for the next answer
             waits.stop();
-            String why = in.silent ? LiveVoice.silentBecause() : null;
+            String why = in.silent ? LiveVoice.silentBecause(in.replier) : null;
             status.setText(t(why != null ? why : lookNote(in)));
         }));
     }

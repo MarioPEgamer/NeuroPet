@@ -216,9 +216,24 @@ public final class Smooth {
     public static MouseEvent inPicture(Mascot m, MouseEvent e) {
         Pet p = pets.get(m);
         MascotImage i = m.getImage();
-        if (p == null || !p.shown || i == null) return e;
+        if (p == null) { int[] o = worn.get(m); return o == null ? e : new MouseEvent(e.getComponent(), e.getID(), e.getWhen(), e.getModifiers(), e.getX() - o[0], e.getY() - o[1], e.getXOnScreen(), e.getYOnScreen(), e.getClickCount(), e.isPopupTrigger(), e.getButton()); }
+        if (!p.shown || i == null) return e;
         int x = p.left + e.getX() - ((int) Math.round(p.shownX) - i.getCenter().x), y = p.top + e.getY() - ((int) Math.round(p.shownY) - i.getCenter().y);
         return new MouseEvent(e.getComponent(), e.getID(), e.getWhen(), e.getModifiers(), x, y, e.getXOnScreen(), e.getYOnScreen(), e.getClickCount(), e.isPopupTrigger(), e.getButton());
+    }
+
+    /** For the original way of drawing (smooth motion switched off, or not there: Linux): her picture with what she wears on it, for a window that is larger by ox and oy at the left and the top. */
+    public static final class Worn { public com.group_finity.mascot.image.NativeImage image; public int ox, oy, w, h; }
+    private static final Map<Mascot, int[]> worn = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<Mascot, int[]>());      // so much larger is her window now
+    /** Null: the picture as it is. Called by the engine in every step. */
+    public static Worn worn(Mascot m) {
+        Worn o = null;
+        try {
+            MascotImage i = m.getImage();
+            if (i != null && Wear.any(m)) { int[] px = original(i); Wear.Look l = px == null ? null : Wear.dress(m, i, m.isLookRight(), px, i.getSize().width, i.getSize().height); if (l != null) o = l.whole(); }
+        } catch (Throwable t) { log.log(Level.FINE, "worn", t); }
+        if (o == null) worn.remove(m); else worn.put(m, new int[]{o.ox, o.oy});
+        return o;
     }
 
     // ------------------------------------------------------------------ the drawing side

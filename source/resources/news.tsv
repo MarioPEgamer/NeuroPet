@@ -1,4 +1,24 @@
-version	2026.12.30
+version	2026.12.30-2
+20	fix	zh-TW	帽子、圍巾、雨傘會亂飄、發抖，做某些動作時還會不見
+20	fix	zh-CN	帽子、围巾、雨伞会乱飘、发抖，做某些动作时还会不见
+20	fix	en	Hats, scarves and umbrellas drifted, shook, and vanished in some poses
+20	fix	ja	帽子・マフラー・傘がずれたり震えたり、ポーズによって消えたりしていた
+20	fix	ko	모자, 목도리, 우산이 어긋나고 떨리거나, 어떤 동작에서 사라지던 문제
+21	fix	zh-TW	關掉「流暢動作」之後，帽子和圍巾就完全不見
+21	fix	zh-CN	关掉「流畅动作」之后，帽子和围巾就完全不见
+21	fix	en	With smooth movement switched off, accessories did not show at all
+21	fix	ja	「なめらかな動き」をオフにすると、帽子やマフラーがまったく出なかった
+21	fix	ko	부드러운 움직임을 끄면 모자와 목도리가 아예 안 보이던 문제
+22	fix	zh-TW	選了別的稱呼，牠們有時候還是會叫錯
+22	fix	zh-CN	选了别的称呼，它们有时候还是会叫错
+22	fix	en	They sometimes still said "human" after you picked another name
+22	fix	ja	呼び方を変えても、ときどき前の呼び方のままだった
+22	fix	ko	호칭을 바꿔도 가끔 예전 호칭으로 부르던 문제
+23	fix	zh-TW	更新後如果打不開，會自動換回原本的版本
+23	fix	zh-CN	更新后如果打不开，会自动换回原本的版本
+23	fix	en	If a new version does not start after an update, the old one comes back by itself
+23	fix	ja	更新後に起動しないときは、自動で前の版に戻ります
+23	fix	ko	업데이트 뒤에 실행되지 않으면 자동으로 이전 버전으로 돌아가요
 0	new	zh-TW	十二月三十一日晚上一起倒數，零點放煙火。想先看：右鍵 → 跳舞 → 跨年倒數彩排
 0	new	zh-CN	十二月三十一日晚上一起倒数，零点放烟火。想先看：右键 → 跳舞 → 跨年倒数彩排
 0	new	en	They count down to the New Year with you, with fireworks at midnight. To see it now: right-click → Dance → Rehearse the countdown

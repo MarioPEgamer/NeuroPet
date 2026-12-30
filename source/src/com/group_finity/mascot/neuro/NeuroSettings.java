@@ -865,8 +865,8 @@ final class NeuroSettings {
         number(b, "NeoTtsIdleMinutes", "幾分鐘沒用到就關掉", null, 1, 240, 1);
         b = new Card(p, "NeoTTS 程式");
         text(b, "NeoTtsUrl", "NeoTTS 位址", "預設 http://127.0.0.1:18600", 18);
-        text(b, "NeoTtsVoiceNeuron", "Neuro 的音色名稱", null, 10);
-        text(b, "NeoTtsVoiceEviling", "Evil 的音色名稱", null, 10);
+        text(b, "NeoTtsVoiceNeuron", "Neuro 的音色名稱", "要跟 NeoTTS 裡的音色名稱一樣", 10);
+        text(b, "NeoTtsVoiceEviling", "Evil 的音色名稱", "要跟 NeoTTS 裡的音色名稱一樣", 10);
         text(b, "NeoTtsStartCommand", "自動啟動 NeoTTS 的指令", "留空＝不自動開，只在你自己開著時使用", 18);
         text(b, "NeoTtsFolder", "NeoTTS 資料夾", LiveVoice.bundled() ? "用處理器念的聲音檔案已經附在桌寵的資料夾裡，這裡不用填" : "用處理器念的時候，聲音檔案也是從這裡讀", 18);
     }

@@ -30,9 +30,13 @@ final class Address {
         return i < 0 || i == 4 && own().isEmpty() ? 0 : i;
     }
 
-    private static final Pattern ZH = Pattern.compile("主人(?![公翁])"), JA = Pattern.compile("ご主人(さま|様)?"),
+    private static final Pattern ZH = Pattern.compile("主人(?![公翁])"), JA = Pattern.compile("(?:ご主人|(?<![\\u4e00-\\u9fff])主人(?=さま|様|が|は|の|に|を|も|と|、|！|？|。|$))(さま|様)?"),
         EN_OUR = Pattern.compile("\\b([Oo])ur human\\b"),
         EN_CALL = Pattern.compile("(^|[,.!?…\"] ?|\\b(?:[Hh]ey|[Oo]kay|[Oo]h|[Hh]i|[Hh]ello|[Mm]orning|[Nn]ight) )([Hh])uman(?=[,.!?…]|$)"),
+        // what the small model writes, which does not keep to the ways above: "Thanks human.", "the human", "Human is busy"
+        EN_THE = Pattern.compile("\\b(?:([Tt])he|([Mm])y) human\\b(?! (?:being|race|kind|body|hand|language|world|way|life|error|voice|brain|mind|form|side))"),
+        EN_END = Pattern.compile("(?<![\\w'])(?!(?:only|just|speak|talk|a|an|like|as|be|being|not|no|favou?rite|every|another|any|one|of|some|real|is|am|are|was|were|more|than|other|this|that|which|what|from|to|by|first|best|half|non|almost|so|very|too|your|his|her|their|its|the|my|our|for|with|and|or|each|most|become|became|look|sound|feel|seem|act|still|actually|totally|i'm|you're|we're|they're|he's|she's|it's) )([A-Za-z']+ )([Hh])uman(?=[,.!?…]|$)", Pattern.CASE_INSENSITIVE),
+        EN_DOES = Pattern.compile("(^|[.!?…,]\"? )([Hh])uman(?='s |'ll |'d | (?:is|was|has|will|can|could|should|would|must|might|did|does|just|keeps?|looks?|wants?|needs?|likes?|loves?|forgot|says|said|always|never|still|finally|really)\\b)"),
         KO = Pattern.compile("주인(님)?(이랑|이야|이라|이여|이나|이|은|을|과|아|으로)?(?![가-힣])|주인(님)?(?!공)");
 
     /** {@code s} in {@code lang}, with the word the user has chosen. */
@@ -47,8 +51,12 @@ final class Address {
             return put(ZH, lang.equals("zh-CN") ? mine ? own : T2S.convert(to) : to, s);
         }
         if (lang.equals("en")) {
+            if (which == 3) return s;
             s = put(EN_CALL, m -> m.group(1) + (mine ? own : big(w[2], m.group(2).equals("H"))), s);
-            return put(EN_OUR, m -> mine ? own : big(w[1], m.group(1).equals("O")), s);
+            s = put(EN_OUR, m -> mine ? own : big(w[1], m.group(1).equals("O")), s);
+            s = put(EN_THE, m -> mine ? own : m.group(2) != null ? m.group(2) + "y " + w[2] : big(w[1], m.group(1).equals("T")), s);
+            s = put(EN_DOES, m -> m.group(1) + (mine ? own : big(w[1], m.group(2).equals("H"))), s);
+            return put(EN_END, m -> m.group(1) + (mine ? own : w[2]), s);
         }
         if (lang.equals("ja")) return put(JA, m -> mine ? own : m.group(1) != null ? w[3] : w[4], s);
         if (lang.equals("ko")) return put(KO, m -> { String to = mine ? own : m.group(1) != null || m.group(3) != null ? w[5] : w[6]; return to + particle(to, m.group(2)); }, s);

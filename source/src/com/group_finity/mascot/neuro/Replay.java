@@ -146,10 +146,11 @@ final class Replay {
             for (Mascot m : cast) {
                 Seen k = at(all.get(m), t); if (k == null || k.alpha < 0.05) continue; BufferedImage p = picture(k.picture); double x = (k.x / s - cx) * BIG, y = (k.y / s - cy) * BIG, pw = p.getWidth() * BIG, ph = p.getHeight() * BIG;
                 if (k.alpha < 1) g.setComposite(java.awt.AlphaComposite.SrcOver.derive(Math.min(1, k.alpha)));
-                if (!k.covered && Weather.umbrella()) Wear.umbrella(g, k.picture, k.right, pw, BIG, Math.round(x), Math.round(y));
+                boolean roof = !k.covered && Weather.umbrella() && Wear.umbrella(g, k.picture, k.right, pw, BIG, Math.round(x), Math.round(y), false);
                 BufferedImage own = k.right && k.picture.startsWith("Tuteling/drink_") ? picture(k.picture.replace("/drink_", "/drink_r")) : null;      // the words on the bottle
                 if (own != null) g.drawImage(own, (int) Math.round(x), (int) Math.round(y), (int) pw, (int) ph, null); else if (k.right) g.drawImage(p, (int) Math.round(x + pw), (int) Math.round(y), (int) -pw, (int) ph, null); else g.drawImage(p, (int) Math.round(x), (int) Math.round(y), (int) pw, (int) ph, null);
                 if (!k.covered) Wear.draw(g, k.picture, k.right, pw, BIG, Math.round(x), Math.round(y), wear);
+                if (roof) Wear.umbrella(g, k.picture, k.right, pw, BIG, Math.round(x), Math.round(y), true);
                 g.setComposite(java.awt.AlphaComposite.SrcOver);
             }
             if (now != null) for (Crumb c : (Crumb[]) now[1]) { double cw = c.size / s * BIG; BufferedImage sp = Cookie.sprite(c.bites, c.angle, (int) Math.round(cw)); g.drawImage(sp, (int) Math.round((c.x / s - cx) * BIG - sp.getWidth() / 2.0), (int) Math.round((c.y / s - cy) * BIG - sp.getHeight() / 2.0), null); }

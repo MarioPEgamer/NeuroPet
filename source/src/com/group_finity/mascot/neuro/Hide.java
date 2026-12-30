@@ -35,7 +35,7 @@ public final class Hide {
     private static Spot of(Mascot m) { synchronized (spots) { return spots.get(m); } }
     public static boolean in(Mascot m) { return of(m) != null; }
     static boolean any() { synchronized (spots) { return !spots.isEmpty(); } }
-    static boolean possible() { return (mock != null || com.sun.jna.Platform.isWindows()); }
+    static boolean possible() { return (mock != null || com.sun.jna.Platform.isWindows() && NeuroCfg.on("Smooth")); }      // the original way of drawing cannot leave out what is behind the window
 
     // ------------------------------------------------------------ the windows
 

@@ -150,7 +150,7 @@ final class Updater {
     static String after() throws IOException {
         File f = Own.file("update/done.txt"); if (!f.isFile()) return null;
         String[] c = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).split("\t"); f.delete();
-        Swap.clear(Own.file("update/files")); Own.file("update/swap.jar").delete();
+        Swap.clear(Own.file("update/files")); File sw = Own.file("update/swap.jar"); for (int k = 0; k < 40 && sw.exists() && !sw.delete(); k++) try { Thread.sleep(250); } catch (InterruptedException e) { break; }      // Swap waits until done.txt is gone, and leaves then
         boolean ok = c[0].equals("ok") && compare(version(), c[1]) >= 0;
         String text = ok ? "v" + version() : "已經換回原來的版本，照樣可以用。之後可以在設定裡再試一次";
         if (ok) try { List<String> n = read(new String(Files.readAllBytes(Own.file("update/info.txt").toPath()), StandardCharsets.UTF_8)).notes(); if (!n.isEmpty()) text = "v" + version() + "<br>・" + esc(n, 4); } catch (Exception e) { }

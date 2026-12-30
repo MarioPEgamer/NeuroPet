@@ -106,8 +106,10 @@ public final class LiveVoice {
     static byte[] render(String set, String words) { return ofWords(set, words) != null || make(set, words, true, 90000, 60000, () -> true) ? ofWords(set, words) : null; }
 
     /** For the talk box, after an answer without a voice: why it cannot be heard, or null when it was not meant to be. */
-    static String silentBecause() {
+    static String silentBecause(String set) {
         if (!wanted()) return null;
+        String no = cpu() || !NeoTts.healthy() ? "" : NeoTts.lacks(set);
+        if (!no.isEmpty() && !Brain.gameMode() && !Brain.eco()) return NO_VOICE + no;
         return Brain.gameMode() ? "遊戲模式開著，這句只有文字" : Brain.eco() ? "效能模式開著，這句只有文字" : !trouble.isEmpty() ? "這句沒有聲音：" + trouble : "這句的聲音沒做好，先只有文字";
     }
 
@@ -274,12 +276,13 @@ public final class LiveVoice {
         log.info("voice server stopped");
     }
 
+    private static final String NO_VOICE = "NeoTTS 開著，但裡面沒有這個音色：";
     /** For the settings page. */
     static String status() {
         if (!NeuroCfg.on("Voice")) return "語音關著";
         if (missing()) return "還沒裝即時語音";
         if (!wanted()) return "臨時想的話只顯示文字";
-        if (!cpu()) return NeoTts.healthy() ? "NeoTTS 開著，可以用" : "NeoTTS 沒開，所以牠們只說錄好的台詞";
+        if (!cpu()) { if (!NeoTts.healthy()) return "NeoTTS 沒開，所以牠們只說錄好的台詞"; String no = NeoTts.lacks(null); return no.isEmpty() ? "NeoTTS 開著，可以用" : NO_VOICE + no.replace("<", "&lt;"); }
         if (ready()) return "準備好了";
         if (starting) return "正在準備（十幾秒，剛打開時半分鐘左右）";
         return trouble.isEmpty() ? "還沒開，牠們要用時會自己開" : trouble;

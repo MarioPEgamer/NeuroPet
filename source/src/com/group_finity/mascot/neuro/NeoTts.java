@@ -39,15 +39,49 @@ public final class NeoTts {
         return healthy;
     }
 
-    public static List<String> voices() {
-        List<String> out = new ArrayList<String>();
+    /** The names of its voices, or null when it does not say. */
+    private static List<String> ask() {
         try {
-            Http.Resp r = Http.request("GET", base() + "/v1/voices", null, 800, 4000);
+            Http.Resp r = Http.request("GET", base() + "/v1/voices", null, 800, 3000);
+            if (r.code != 200 || !r.text().trim().startsWith("[")) return null;
+            List<String> out = new ArrayList<String>();
             String t = r.text();
             int i = 0;
             while ((i = t.indexOf("\"name\"", i)) >= 0) { String v = Http.str(t.substring(i), "name"); if (v != null) out.add(v); i += 6; }
-        } catch (Throwable t) { }
-        return out;
+            return out;
+        } catch (Throwable t) { return null; }
+    }
+
+    public static List<String> voices() { List<String> l = ask(); return l == null ? new ArrayList<String>() : l; }
+
+    private static volatile List<String> names = null;
+    private static volatile long namesAt = 0;
+    private static volatile String namesFrom = "";
+    /** As voices(), but asked again only after a while; null when it does not say. */
+    private static List<String> known() {
+        String from = base();
+        if (System.currentTimeMillis() - namesAt > 10000 || !from.equals(namesFrom)) { names = ask(); namesFrom = from; namesAt = System.currentTimeMillis(); }
+        return names;
+    }
+
+    /** The voice as NeoTTS writes it ("Neuro" for "neuro" too), or null when it is not there. */
+    static String match(String want, List<String> there) {
+        for (String v : there) if (v.equals(want)) return v;
+        for (String v : there) if (v.trim().equalsIgnoreCase(want.trim())) return v;
+        return null;
+    }
+
+    /** It is open, but has no voice with the name in the settings: these names. "" when nothing is wrong, or it does not say. set: only hers, null: both. */
+    static String lacks(String set) {
+        List<String> there = known();
+        if (there == null) return "";
+        List<String> no = new ArrayList<String>();
+        for (String s : new String[]{"Neuron", "Eviling"}) {
+            String v = voiceFor(s);
+            if (v == null || set != null && !s.equals("Weuron".equals(set) ? "Neuron" : set) || match(v, there) != null || no.contains(v)) continue;
+            no.add(v);
+        }
+        return String.join(", ", no);
     }
 
     public static String voiceFor(String set) {
@@ -68,6 +102,12 @@ public final class NeoTts {
         try {
             if (!healthy() && !startIfConfigured()) return null;
             lastUse = System.currentTimeMillis();
+            List<String> there = known();
+            if (there != null) {
+                String same = match(voice, there);
+                if (same == null) { log.warning("NeoTTS has no voice \"" + voice + "\", only " + there); return null; }
+                voice = same;
+            }
             String body = buildRequest(Aloud.words(text), voice);
             lastRequest = body;
             Http.Resp r = Http.request("POST", base() + "/v1/audio/speech", body, 1500, 90000);

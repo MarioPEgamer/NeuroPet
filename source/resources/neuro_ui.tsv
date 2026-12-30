@@ -931,3 +931,5 @@ Evil 來討債	Evil wants her cookies	Evil の取り立て	Evil이 빚 받으러
 找不到這個地方，換個寫法試試，例如 Taipei	place not found, try another spelling, like Taipei	その場所が見つかりません。Taipei のように別の書き方を試してください	그곳을 찾지 못했어요. Taipei처럼 다르게 써 보세요	找不到这个地方，换个写法试试，例如 Taipei
 連不上天氣網站	cannot reach the weather site	天気サイトにつながりません	날씨 사이트에 연결할 수 없어요	连不上天气网站
 伴奏	instrumental	伴奏	반주	伴奏
+NeoTTS 開著，但裡面沒有這個音色：{0}	NeoTTS is open, but has no voice with this name: {0}	NeoTTS は開いていますが、この名前の声がありません：{0}	NeoTTS는 켜져 있지만 이 이름의 목소리가 없어요: {0}	NeoTTS 开着，但里面没有这个音色：{0}
+要跟 NeoTTS 裡的音色名稱一樣	The same as the name of the voice in NeoTTS	NeoTTS の中の声の名前と同じにしてください	NeoTTS 안의 목소리 이름과 같아야 해요	要跟 NeoTTS 里的音色名称一样

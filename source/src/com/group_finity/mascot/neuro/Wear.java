@@ -120,18 +120,27 @@ final class Wear {
         return true;
     }
 
-    /** An umbrella over her, leaning on her shoulder: to be drawn before the picture itself. Not for the turtle, not when two are in the picture or she lies. */
-    static boolean umbrella(Graphics2D g, String picture, boolean right, double width, double scale, double ox, double oy) {
+    /** An umbrella over her, leaning on her shoulder: once before the picture itself, for the stick behind her, and once after it (front: only the cloth, which is nearer than her hair). Not for the turtle, not when two are in the picture or she lies. */
+    static boolean umbrella(Graphics2D g, String picture, boolean right, double width, double scale, double ox, double oy, boolean front) {
         String who = picture.startsWith("Eviling") ? "Eviling" : picture.startsWith("Neuron") || picture.startsWith("Weuron") ? "Neuron" : null; float[] h = who == null ? null : head(picture);
         if (h == null || Math.abs(h[2]) > 32 || head(picture + "#b") != null) return false;
-        BufferedImage a = art("umbrella_" + who); if (a == null) return false;
-        double per = ART, wide = a.getWidth(), high = a.getHeight(); while (per / scale > 1.9 && a.getWidth() > 32) { a = half(a); per /= 2; } double w = wide / ART, tall = high / ART;
+        BufferedImage a = front ? cloth(who) : art("umbrella_" + who); if (a == null) return false;
+        double per = ART, wide = a.getWidth(); while (per / scale > 1.9 && a.getWidth() > 32) { a = half(a); per /= 2; } double w = wide / ART;
         AffineTransform t = new AffineTransform(); t.translate(ox + (right ? width - h[0] * scale : h[0] * scale), oy + h[1] * scale); if (right) t.scale(-1, 1);
-        t.scale(scale, scale); t.rotate(Math.toRadians(UMB_TURN + 0.5 * h[2])); t.translate(UMB_X - w / 2, UMB_Y - tall * 0.5); t.scale(1 / per, 1 / per);
+        t.scale(scale, scale); t.rotate(Math.toRadians(UMB_TURN + 0.5 * h[2])); t.translate(UMB_X - w / 2, UMB_Y - UMB_MID); t.scale(1 / per, 1 / per);
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC); g.drawImage(a, t, null); return true;
     }
-    /** degrees; its middle (just under the cloth) from the middle of the brim */
-    static double UMB_TURN = 9, UMB_X = 3, UMB_Y = -1;
+    /** The umbrella without its stick. */
+    private static BufferedImage cloth(String who) {
+        BufferedImage a = art("umbrella_" + who); if (a == null) return null;
+        synchronized (art) {
+            BufferedImage c = art.get("cloth_" + who); if (c != null) return c;
+            c = new BufferedImage(a.getWidth(), a.getHeight(), BufferedImage.TYPE_INT_ARGB_PRE); Graphics2D g = c.createGraphics(); g.drawImage(a, 0, 0, null);
+            g.setComposite(java.awt.AlphaComposite.Clear); g.fillRect(0, 395, c.getWidth(), c.getHeight()); g.fillRect(311, 334, 50, 70); g.dispose(); art.put("cloth_" + who, c); return c;
+        }
+    }
+    /** degrees; the point just under the cloth (so far down in the art) from the middle of the brim: high enough for the stick to be seen */
+    static double UMB_TURN = 20, UMB_X = 14, UMB_Y = -18; private static final double UMB_MID = 55;
 
     /** The hats are drawn for a head held a little to the side. On the turtle they are turned straight and put on by the ends of the brim:
         the middle between them in the picture (x, y), degrees, how far below the place of the brim they are. The same numbers as in tools_src/hats/put_on.py. */
@@ -155,7 +164,7 @@ final class Wear {
         if (m == null || !Weather.umbrella() || covered(m)) return 0;
         String name = Petting.name(m.getImage()), who = name.startsWith("Eviling") ? "Eviling" : name.startsWith("Tuteling") ? null : "Neuron"; float[] h = who == null ? null : head(name);
         if (h == null || Math.abs(h[2]) > 32 || head(name + "#b") != null) return 0;
-        BufferedImage a = art("umbrella_" + who); return a == null ? 0 : (int) Math.max(0, Math.round(top - (h[1] + UMB_Y - a.getHeight() / ART * 0.5) * Songs.scaling()));
+        BufferedImage a = art("umbrella_" + who); return a == null ? 0 : (int) Math.max(0, Math.round(top - (h[1] + UMB_Y - UMB_MID) * Songs.scaling()));
     }
     private static int hat(Mascot m, int top) {
         String what = now; if (what.isEmpty() || what.equals("scarf") || what.equals("lunar") || m == null || covered(m)) return 0;
@@ -168,11 +177,24 @@ final class Wear {
     }
 
     /** A picture with it on; it is larger by ox and oy at the left and the top. */
-    static final class Look { int[] src, px; int w, h, ox, oy; }
+    static final class Look {
+        int[] src, px; int w, h, ox, oy; private Smooth.Worn whole;
+        /** For the original way of drawing: the same as a picture of the engine. */
+        synchronized Smooth.Worn whole() {
+            if (whole == null) {
+                BufferedImage b = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB_PRE); System.arraycopy(px, 0, ((java.awt.image.DataBufferInt) b.getRaster().getDataBuffer()).getData(), 0, w * h);
+                Smooth.Worn n = new Smooth.Worn(); n.image = com.group_finity.mascot.NativeFactory.getInstance().newNativeImage(b); n.ox = ox; n.oy = oy; n.w = w; n.h = h; whole = n;
+            }
+            return whole;
+        }
+    }
+    /** Is there anything to put on her? */
+    static boolean any(Mascot m) { return !now.isEmpty() || Weather.umbrella() && !Clones.isClone(m); }
     private static final Map<Object, Look> looks = new LinkedHashMap<Object, Look>(64, 0.75f, true) {
         private static final long serialVersionUID = 1L;
         @Override protected boolean removeEldestEntry(Map.Entry<Object, Look> e) { return size() > 260; }
     };
+    private static final Pattern CARRIES = Pattern.compile("(?:Neuron|Eviling)/shime3[456]$");
     /** px: the picture, w x h, premultiplied. Null: as it is. Called while drawing. */
     static Look dress(Mascot m, MascotImage img, boolean right, int[] px, int w, int h) {
         String what = now; boolean wet = Weather.umbrella() && !Clones.isClone(m); if (what.isEmpty() && !wet || covered(m)) return null;
@@ -186,10 +208,14 @@ final class Wear {
                     if (name.length() > 0 && head(name) != null) {
                         Look n = new Look(); n.ox = n.oy = pad; n.w = w + 2 * pad; n.h = h + pad;
                         BufferedImage o = new BufferedImage(n.w, n.h, BufferedImage.TYPE_INT_ARGB_PRE); int[] d = ((java.awt.image.DataBufferInt) o.getRaster().getDataBuffer()).getData();
-                        Graphics2D g = o.createGraphics(); boolean any = wet && umbrella(g, name, right, w, s, pad, pad);
+                        Graphics2D g = o.createGraphics(); boolean any = wet && umbrella(g, name, right, w, s, pad, pad, false), roof = any;
                         if (any) { BufferedImage self = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB_PRE); System.arraycopy(px, 0, ((java.awt.image.DataBufferInt) self.getRaster().getDataBuffer()).getData(), 0, w * h); g.drawImage(self, pad, pad, null); }
                         else for (int y = 0; y < h; y++) System.arraycopy(px, y * w, d, (y + pad) * n.w + pad, w);
-                        any |= !what.isEmpty() && draw(g, name, right, w, s, pad, pad, what); g.dispose();
+                        any |= !what.isEmpty() && draw(g, name, right, w, s, pad, pad, what); if (roof) umbrella(g, name, right, w, s, pad, pad, true);
+                        if (any && CARRIES.matcher(name).find()) {                     // the window she carries is in front of a corner of her: also of the hat
+                            int cx = pad + (int) Math.round(55 * s), cy = pad + (int) Math.round(57 * s); g.setComposite(java.awt.AlphaComposite.Clear); g.fillRect(right ? n.w - cx : 0, 0, cx, cy);
+                        }
+                        g.dispose();
                         if (any) { n.src = px; n.px = d; l = n; }
                     }
                 } catch (Throwable t) { log.log(Level.WARNING, "dress", t); }

@@ -15,7 +15,8 @@ import java.util.Set;
 
 /**
  * Puts the files of a new version in the place of the old ones while the pet is closed, and starts it again. Runs by itself, from a copy of the program (update/swap.jar), in the folder of the pet,
- * and uses nothing else of it. The old files go to update/old first; when anything goes wrong all of them are put back.
+ * and uses nothing else of it. The old files go to update/old first; when anything goes wrong all of them are put back. Also when the new version does not come up: it takes update/done.txt away as soon as
+ * it runs (Updater.after); when that does not happen and nothing holds the program any more, the old version is put back and started. A new Java may come along in a folder of its own (java25/), with a Start.bat that uses it.
  *   update/files   the new ones        update/old   the old ones        update/done.txt   how it went, for the pet to tell
  */
 public final class Swap {
@@ -32,10 +33,50 @@ public final class Swap {
         try { closed(here); run(here); how = "ok"; } catch (Throwable t) { how = "" + t; if (out != null) t.printStackTrace(out); }
         say(how);
         Files.write(here.resolve("update/done.txt"), ((how.equals("ok") ? "ok" : "failed") + "\t" + a[0] + "\t" + how.replaceAll("[\\t\\r\\n]+", " ")).getBytes(StandardCharsets.UTF_8));
-        out.close();
         start();
-        if (w != null) Thread.sleep(1500);
+        if (w != null) { Thread.sleep(1500); w.dispose(); }
+        if (how.equals("ok") && !up(here)) {
+            say("the new version does not start");
+            try { back(here); how = "it did not start"; } catch (Throwable t) { how = "not put back " + t; if (out != null) t.printStackTrace(out); }
+            say(how);
+            Files.write(here.resolve(DONE), ("failed\t" + a[0] + "\t" + how.replaceAll("[\\t\\r\\n]+", " ")).getBytes(StandardCharsets.UTF_8));
+            start();
+        }
+        out.close();
         System.exit(0);
+    }
+
+    private static final String DONE = "update/done.txt", KEEP = "update/keep";
+    /** True: the new version is there, or something holds the program and nobody can say (then nothing is touched). False: it is not, and nothing runs. */
+    static boolean up(Path here) throws Exception {
+        long patience = Long.getLong("neuro.swapPatience", 75000), end = System.currentTimeMillis() + patience, last = end + 1200000; int free = 0;
+        while (System.currentTimeMillis() < last) {
+            if (!Files.exists(here.resolve(DONE))) { say("it is up"); return true; }
+            if (System.currentTimeMillis() > end) { free = idle(here) ? free + 1 : 0; if (free >= 3) return !Files.exists(here.resolve(DONE)); }      // (Java that could not start it may show its message: until that is closed it holds the program)
+            Thread.sleep(1000);
+        }
+        say("nobody can say"); return true;
+    }
+    /** Nobody has the program open: it can be renamed. */
+    private static boolean idle(Path here) {
+        Path jar = here.resolve(JAR), aside = here.resolve(JAR + ".aside");
+        try { Files.move(jar, aside, StandardCopyOption.ATOMIC_MOVE); } catch (IOException e) { return false; }
+        for (int i = 0; ; i++) try { Files.move(aside, jar, StandardCopyOption.ATOMIC_MOVE); return true; } catch (IOException e) { if (i > 40) return false; try { Thread.sleep(100); } catch (InterruptedException x) { } }
+    }
+    /** What was replaced, in this order, and which of it was not there before. */
+    private static final List<Path> done = new ArrayList<Path>(); private static final Set<Path> fresh = new HashSet<Path>();
+    /** The old version again, and the settings as they were before the new one saw them. */
+    static void back(Path here) throws IOException {
+        undo(here);
+        Path keep = here.resolve(KEEP); if (Files.isDirectory(keep)) try (java.nio.file.DirectoryStream<Path> d = Files.newDirectoryStream(keep)) { for (Path f : d) put(f, here.resolve("conf").resolve(f.getFileName().toString())); }
+    }
+    private static void undo(Path here) {
+        Path old = here.resolve("update/old"); say("putting back " + done.size());
+        for (int i = done.size() - 1; i >= 0; i--) { Path r = done.get(i); try { if (fresh.contains(r)) Files.deleteIfExists(here.resolve(r)); else if (Files.exists(old.resolve(r))) put(old.resolve(r), here.resolve(r)); } catch (Throwable x) { say("not put back: " + r + " " + x); } }
+    }
+    private static boolean same(Path a, Path b) throws IOException {
+        if (Files.size(a) != Files.size(b)) return false;
+        try (java.io.InputStream x = new java.io.BufferedInputStream(Files.newInputStream(a), 1 << 16); java.io.InputStream y = new java.io.BufferedInputStream(Files.newInputStream(b), 1 << 16)) { for (int c; (c = x.read()) == y.read(); ) if (c < 0) return true; return false; }
     }
 
     static final String WORDS = "sign.txt";
@@ -73,12 +114,14 @@ public final class Swap {
         if (Files.exists(from.resolve(JAR))) all.add(java.nio.file.Paths.get(JAR));             // the program comes last: until then the old version is whole enough to start
         if (all.isEmpty()) throw new IOException("nothing to put there");
         clear(old.toFile());
-        List<Path> done = new ArrayList<Path>(); Set<Path> fresh = new HashSet<Path>();
+        done.clear(); fresh.clear(); clear(here.resolve(KEEP).toFile()); Files.createDirectories(here.resolve(KEEP));
+        for (String f : new String[]{"settings.properties", "songlists.tsv", "songcounts.tsv", "diary.tsv", "cookies.tsv", "memory.txt", "reminders.tsv"}) if (Files.exists(here.resolve("conf").resolve(f))) Files.copy(here.resolve("conf").resolve(f), here.resolve(KEEP).resolve(f));
         try {
             for (Path r : all) {
                 Path to = here.resolve(r), was = old.resolve(r);
                 String song = r.toString().replace('\\', '/');
                 if (song.matches("songs/[^/]+\\.(?:mp3|wma|wav|m4a|lrc)") && Files.exists(to)) { say("kept " + song); continue; }      // the songs are the user's
+                if (Files.exists(to) && same(from.resolve(r), to)) continue;                       // (also: this very Java, which cannot be replaced while it runs)
                 if (Files.exists(to)) { Files.createDirectories(was.getParent()); again(() -> Files.copy(to, was, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES)); } else fresh.add(r);
                 String n = r.toString().replace('\\', '/');
                 if (n.startsWith("voice/") && n.endsWith("/manifest.tsv") && Files.exists(to)) own(from.resolve(r), to);
@@ -87,8 +130,7 @@ public final class Swap {
             }
             say(all.size() + " files, " + fresh.size() + " of them new");
         } catch (Throwable t) {
-            say("putting back " + done.size());
-            for (int i = done.size() - 1; i >= 0; i--) { Path r = done.get(i); try { if (fresh.contains(r)) Files.deleteIfExists(here.resolve(r)); else if (Files.exists(old.resolve(r))) put(old.resolve(r), here.resolve(r)); } catch (Throwable x) { say("not put back: " + r + " " + x); } }
+            undo(here);
             throw t instanceof IOException ? (IOException) t : new IOException(t);
         }
     }

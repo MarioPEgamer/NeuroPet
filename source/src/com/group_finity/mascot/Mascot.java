@@ -317,8 +317,11 @@ implements Serializable {
             if (this.getImage() != null && Smooth.show(this, this.getWindow())) {
                 com.group_finity.mascot.neuro.Brain.follow(this);
             } else if (this.getImage() != null) {
-                this.getWindow().asComponent().setBounds(this.getBounds());
-                this.getWindow().setImage(this.getImage().getImage());
+                Smooth.Worn on = Smooth.worn(this);                               // a hat, a scarf, an umbrella (Neuro v3)
+                Rectangle place = this.getBounds();
+                if (on != null) place = new Rectangle(place.x - on.ox, place.y - on.oy, on.w, on.h);
+                this.getWindow().asComponent().setBounds(place);
+                this.getWindow().setImage(on != null ? on.image : this.getImage().getImage());
                 if (!this.getWindow().asComponent().isVisible()) {
                     this.getWindow().asComponent().setVisible(true);
                 }
